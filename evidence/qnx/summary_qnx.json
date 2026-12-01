@@ -1,0 +1,144 @@
+{
+ "accel": "tcg",
+ "arch": "x86_64",
+ "items": [
+  {
+   "env": "QNX",
+   "id": "qnx_fault_matrix_pass",
+   "source": {
+    "path": "evidence/qnx/fault_matrix_qnx.json",
+    "sum": "rows[*].n_pass"
+   },
+   "value": 360
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_fault_matrix_total",
+   "source": {
+    "path": "evidence/qnx/fault_matrix_qnx.json",
+    "sum": "rows[*].n"
+   },
+   "value": 360
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_fault_rows",
+   "source": {
+    "len": "rows",
+    "path": "evidence/qnx/fault_matrix_qnx.json"
+   },
+   "value": 18
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_fault_rows_all_pass",
+   "source": {
+    "count_where": "rows[*].n_pass == rows[*].n",
+    "path": "evidence/qnx/fault_matrix_qnx.json"
+   },
+   "value": 18
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_features_shown",
+   "source": {
+    "count_where": "features.*.status == 'SHOWN [QNX]'",
+    "path": "evidence/qnx/feature_evidence.json"
+   },
+   "value": 15
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_features_total",
+   "source": {
+    "len": "features",
+    "path": "evidence/qnx/feature_evidence.json"
+   },
+   "value": 15
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_help_trigger",
+   "source": {
+    "key": "help_held.help_trigger",
+    "path": "evidence/qnx/x86_64-tcg-secure/lane.json"
+   },
+   "value": "calibrated_help_head"
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_help_seed",
+   "source": {
+    "key": "help_held.help_seed",
+    "path": "evidence/qnx/x86_64-tcg-secure/lane.json"
+   },
+   "value": 400119
+  },
+  {
+   "env": "QNX vs HOST",
+   "id": "qnx_host_io_agreement",
+   "source": {
+    "key": "per_tick_outputs_agree",
+    "path": "evidence/qnx/io_agreement.json"
+   },
+   "value": "97/97"
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_open_vs_secure_actions",
+   "source": {
+    "len": "",
+    "path": "evidence/qnx/open_vs_secure.json"
+   },
+   "value": 12
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_open_vs_secure_denied_open",
+   "source": {
+    "count_where": "[*].open.outcome == 'denied'",
+    "path": "evidence/qnx/open_vs_secure.json"
+   },
+   "value": 1
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_open_vs_secure_denied_secure",
+   "source": {
+    "count_where": "[*].secure.outcome == 'denied'",
+    "path": "evidence/qnx/open_vs_secure.json"
+   },
+   "value": 9
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_open_vs_secure_denied_open_uid1100",
+   "source": {
+    "count_where": "[*].open_uid1100.outcome == 'denied'",
+    "path": "evidence/qnx/open_vs_secure.json"
+   },
+   "value": 3
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_open_vs_secure_denied_secure_uid1100",
+   "source": {
+    "count_where": "[*].secure_uid1100.outcome == 'denied'",
+    "path": "evidence/qnx/open_vs_secure.json"
+   },
+   "value": 10
+  },
+  {
+   "env": "QNX",
+   "id": "qnx_open_vs_secure_line",
+   "source": {
+    "derived_from": "len + count_where above",
+    "path": "evidence/qnx/open_vs_secure.json"
+   },
+   "value": "same 12 hostile actions as policy_t: open image denied 1, secure image denied 9 (uid 0) / 10 (deployed uid 1100)"
+  }
+ ],
+ "label": "[QNX]",
+ "note": "QNX 8.0 x86_64 guest under QEMU TCG; no aarch64 lane (BSP not installed); no timing.",
+ "schema": "lockstep/qnx-summary/v1"
+}

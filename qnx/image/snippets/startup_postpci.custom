@@ -1,0 +1,11 @@
+# local/snippets/startup_postpci.custom (included in startup.sh before the console devc is started).
+# Lockstep: keep the console driver on UART #1 only, so UART #2 stays with the STS bus driver started in
+# ifs_start.custom (x86_64 devc-ser8250 would otherwise also probe COM2 at 0x2f8).
+#if defined(OPT_ARCH_x86_64)
+#undef __DEVC_OPTS__
+#define __DEVC_OPTS__ 0x3f8,4
+#endif
+# Lockstep secure image: the login shell on the console gets its own type (shell_t) instead of mkqnximage's
+# console_t, because console_t is Lockstep's takeover-console type (qnx/secpol/lockstep.pol). startup.sh starts the
+# shell with `on -T console_t ...` a few lines after this include; cpp renames that token. Only affects startup.sh.
+#define console_t shell_t

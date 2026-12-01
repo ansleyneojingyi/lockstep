@@ -1,0 +1,76 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "falsifier push-cube+tracker_dropout seed 900044",
+ "tags": [
+  "cem",
+  "cube-not-in-target",
+  "falsifier",
+  "push-cube",
+  "tracker-dropout"
+ ],
+ "split": "falsifier",
+ "provenance": {
+  "source": "falsifier",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "search": {
+   "method": "cem",
+   "u": [
+    0.581617,
+    0.647989,
+    0.916481,
+    0.182896,
+    0.0,
+    0.543764,
+    0.711632,
+    0.43894
+   ],
+   "seed": 900044
+  }
+ },
+ "sim": {
+  "seed": 900044,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.1501839842602804,
+    0.1342272926211649
+   ],
+   "cube_yaw": 0.40985743579319067,
+   "target": [
+    0.17688637660710288,
+    0.03355140370575149
+   ],
+   "cube_half": 0.012539102450099883,
+   "cube_mass": 0.05409864072241699,
+   "friction_jitter": 0.8425164338788922
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 137,
+   "kind": "push",
+   "target": "cube",
+   "force": [
+    -0.5217,
+    -0.6993,
+    0.0
+   ],
+   "duration_ticks": 2
+  }
+ ],
+ "faults": [
+  {
+   "tick": 68,
+   "kind": "tracker_dropout",
+   "ticks": 11
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:37707b7bb8cb643d3b9d88fc9d449444965b2575de53553b7ae96c4dfef22916"
+}

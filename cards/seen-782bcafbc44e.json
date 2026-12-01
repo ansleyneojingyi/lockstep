@@ -1,0 +1,70 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (cube-nudge, friction-drop, tracker-latency) seed 610003",
+ "tags": [
+  "cube-nudge",
+  "friction-drop",
+  "from-incident",
+  "timeout-or-miss",
+  "tracker-latency",
+  "verdict-justified"
+ ],
+ "split": "seen",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "seen-610003",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "80e9a85243269615eb8aadc887c73d2cb77d7922240e980b4664855b15640dfe"
+ },
+ "sim": {
+  "seed": 610003,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.1924348539635157,
+    0.09023508894385145
+   ],
+   "cube_yaw": 0.005618191634685602,
+   "target": [
+    0.1744496029790649,
+    -0.11015346719846257
+   ],
+   "cube_half": 0.014074796247504018,
+   "cube_mass": 0.06982624525194245,
+   "friction_jitter": 0.9745648159160173
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 40,
+   "kind": "friction_drop",
+   "scale": 0.30409219059397563,
+   "duration_ticks": 38
+  },
+  {
+   "tick": 94,
+   "kind": "cube_nudge",
+   "velocity": [
+    -0.2090736760555297,
+    -0.04145020582181551,
+    0.0
+   ]
+  }
+ ],
+ "faults": [
+  {
+   "tick": 46,
+   "kind": "tracker_latency",
+   "k": 1,
+   "ticks": 35
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:782bcafbc44e05628160b93588d792b43ab79c6d23e3d523aeb723935e7d1992"
+}

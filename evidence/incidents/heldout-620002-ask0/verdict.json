@@ -1,0 +1,45 @@
+{
+ "verdict": "TOO_LATE",
+ "reason": "Continuing alone succeeded in 0/8 forks; held + oracle takeover succeeded in 1/8. Help could still recover only until tick 260; the ask came at tick 47.",
+ "env": "HOST",
+ "frame0_tick": 0,
+ "ghost_start_tick": 47,
+ "ask_tick": 47,
+ "fork": {
+  "K": 8,
+  "expanded": false,
+  "alone": {
+   "k_success": 0,
+   "K": 8,
+   "q05": 0.0002381738610140739,
+   "q95": 0.20750804168073278
+  },
+  "help": {
+   "k_success": 1,
+   "K": 8,
+   "q05": 0.02246466554825479,
+   "q95": 0.39667316688551524
+  }
+ },
+ "ghost_outcome": {
+  "success": false,
+  "reason": "cube_not_on_table",
+  "end_tick": 400,
+  "fork_replay_ok": true
+ },
+ "episode_outcome": {
+  "success": true,
+  "reason": "success",
+  "ticks": 133
+ },
+ "horizon_tick": 260,
+ "replay_fidelity": {
+  "episode_bit_exact": true,
+  "ghost_bit_exact": true
+ },
+ "log_head": "357c0b69cc8647868e7111d26c860a7f1916a04a6afb5f584528b0ddfa59d6fe",
+ "card_id": "sha256:e1a6db51102c998ae66c51b3bec458be69b611e868e4356f45c32aa99b63e3eb",
+ "seed": 620002,
+ "pool": "heldout",
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4"
+}

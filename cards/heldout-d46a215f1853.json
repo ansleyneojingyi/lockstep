@@ -1,0 +1,64 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (friction-drop, push-gripper) seed 620064",
+ "tags": [
+  "friction-drop",
+  "from-incident",
+  "push-gripper",
+  "timeout-or-miss",
+  "verdict-justified"
+ ],
+ "split": "heldout",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "heldout-620064",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "67da4df8e3ef1eb61d942d5fc54d9b1ef71f40aec74b1b80722d105f087cf93c"
+ },
+ "sim": {
+  "seed": 620064,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.18669175156343812,
+    0.07908888386431892
+   ],
+   "cube_yaw": 1.6530200782728406,
+   "target": [
+    0.1568681002474171,
+    -0.12882160248835398
+   ],
+   "cube_half": 0.012645155432213024,
+   "cube_mass": 0.07013528179763055,
+   "friction_jitter": 1.0027061304969667
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 7,
+   "kind": "push",
+   "target": "gripper",
+   "force": [
+    0.7823238482946357,
+    2.747096586574971,
+    -0.42358832409976377
+   ],
+   "duration_ticks": 2
+  },
+  {
+   "tick": 113,
+   "kind": "friction_drop",
+   "scale": 0.5696725080264178,
+   "duration_ticks": 39
+  }
+ ],
+ "faults": [],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:d46a215f1853e781885e0c8937c3b6b4f6e5318da705fa41913cf43433b7e0db"
+}

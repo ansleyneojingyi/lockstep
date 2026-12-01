@@ -1,0 +1,23 @@
+Lockstep web site
+=================
+
+This site (web/) is part of Lockstep, licensed Apache-2.0.
+
+Third-party material bundled into the built site (web/dist) at build time:
+
+* MuJoCo Menagerie — robotstudio_so101 meshes (STL converted to GLB by render/web_assets.py)
+  Copyright Google DeepMind and contributors. Licensed under the Apache License, Version 2.0.
+  https://github.com/google-deepmind/mujoco_menagerie/tree/main/robotstudio_so101
+  The meshes are not committed to this repository; they are fetched by `make setup`
+  (sim/fetch_assets.py, pinned commit) and converted during `web/build.sh`.
+
+* three.js — MIT License, Copyright 2010-2026 three.js authors. https://threejs.org
+
+* Bricolage Grotesque — SIL Open Font License 1.1 (via @fontsource). Copyright The Bricolage
+  Grotesque Project Authors.
+
+* JetBrains Mono — SIL Open Font License 1.1 (via @fontsource). Copyright The JetBrains Mono
+  Project Authors.
+
+* Pyodide (loaded at runtime from cdn.jsdelivr.net only when you press "Run checks" on /verify) —
+  Mozilla Public License 2.0. Not bundled.

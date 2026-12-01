@@ -1,0 +1,134 @@
+{
+ "model": "ml/artifacts/v1",
+ "lsw_sha256": "a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+ "n_obs": 12000,
+ "sources": {
+  "demos": 4000,
+  "closed_loop_rollouts": 4000,
+  "ood_noise_1std": 4000
+ },
+ "torch_vs_ref": {
+  "members": {
+   "max_abs": 0.03515625,
+   "mean_abs": 6.2769414739917316e-06,
+   "max_rel_to_max1": 0.0008513927459716797,
+   "max_abs_output": 72368.28125,
+   "n_bitwise_equal": 0,
+   "n": 12000
+  },
+  "mean": {
+   "max_abs": 0.01171875,
+   "mean_abs": 3.0964223730839772e-06,
+   "max_rel_to_max1": 8.149445056915283e-05,
+   "max_abs_output": 37514.5859375,
+   "n_bitwise_equal": 0,
+   "n": 12000
+  },
+  "score": {
+   "max_abs": 232.76168406009674,
+   "mean_abs": 0.25233325448240174,
+   "max_rel_to_max1": 1.4144165167984113e-06,
+   "max_abs_output": 927084736.0,
+   "n_bitwise_equal": 0,
+   "n": 12000
+  },
+  "note": "float32 PyTorch (BLAS order, residual form) vs float32 C-order reference"
+ },
+ "torch_vs_ref_by_source": {
+  "demos": {
+   "members": {
+    "max_abs": 2.86102294921875e-06,
+    "mean_abs": 1.312887431352768e-07,
+    "max_rel_to_max1": 2.86102294921875e-06,
+    "max_abs_output": 2.342787742614746,
+    "n_bitwise_equal": 0,
+    "n": 4000
+   },
+   "score": {
+    "max_abs": 1.2618652198703728e-06,
+    "mean_abs": 5.169837628529053e-08,
+    "max_rel_to_max1": 7.713485917462895e-07,
+    "max_abs_output": 2.7242894172668457,
+    "n_bitwise_equal": 0,
+    "n": 4000
+   }
+  },
+  "closed_loop_rollouts": {
+   "members": {
+    "max_abs": 0.03515625,
+    "mean_abs": 1.8533763012618085e-05,
+    "max_rel_to_max1": 0.0008513927459716797,
+    "max_abs_output": 72368.28125,
+    "n_bitwise_equal": 0,
+    "n": 4000
+   },
+   "score": {
+    "max_abs": 232.76168406009674,
+    "mean_abs": 0.7569994146516051,
+    "max_rel_to_max1": 1.175959310817376e-06,
+    "max_abs_output": 927084736.0,
+    "n_bitwise_equal": 0,
+    "n": 4000
+   }
+  },
+  "ood_noise_1std": {
+   "members": {
+    "max_abs": 5.7220458984375e-06,
+    "mean_abs": 1.6577266622183136e-07,
+    "max_rel_to_max1": 2.6226043701171875e-06,
+    "max_abs_output": 13.364934921264648,
+    "n_bitwise_equal": 0,
+    "n": 4000
+   },
+   "score": {
+    "max_abs": 4.140844478861538e-06,
+    "mean_abs": 2.9709722372899675e-07,
+    "max_rel_to_max1": 1.4144165167984113e-06,
+    "max_abs_output": 7.83126163482666,
+    "n_bitwise_equal": 0,
+    "n": 4000
+   }
+  }
+ },
+ "ref_vs_c": {
+  "members": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel_to_max1": 0.0,
+   "max_abs_output": 72368.28125,
+   "n_bitwise_equal": 12000,
+   "n": 12000
+  },
+  "mean": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel_to_max1": 0.0,
+   "max_abs_output": 37514.5859375,
+   "n_bitwise_equal": 12000,
+   "n": 12000
+  },
+  "score": {
+   "max_abs": 0.0,
+   "mean_abs": 0.0,
+   "max_rel_to_max1": 0.0,
+   "max_abs_output": 927084736.0,
+   "n_bitwise_equal": 12000,
+   "n": 12000
+  }
+ },
+ "c_library": "build/host/libls_core.dylib",
+ "torch_vs_c_max_abs_members": 0.03515625,
+ "obs_to_input_ref_vs_c": {
+  "n": 2040,
+  "max_abs": 0.0,
+  "n_bitwise_equal": 2040
+ },
+ "cmd": "python ml/parity.py --model ml/artifacts/v1",
+ "env": "HOST",
+ "python": "3.12.8",
+ "platform": "macOS-26.6-arm64-arm-64bit",
+ "machine": "arm64",
+ "numpy": "2.5.5",
+ "torch": "2.15.0",
+ "mujoco": "4.0.1"
+}

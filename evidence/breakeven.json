@@ -1,0 +1,385 @@
+{
+ "schema": "lockstep/breakeven/v1",
+ "env": "HOST",
+ "split": "detectors_test2",
+ "c_ask": 0.05,
+ "cost_model": "per episode: c_ask * [asked] + 1 * [final outcome failed] (reset-equivalents)",
+ "note": "[HOST] cost(detector) - cost(clock) = extra_failures + c_ask * extra_asks; c_star is where that is 0. Budget 0.25, test2.",
+ "rows": [
+  {
+   "name": "ensemble",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 63,
+   "extra_asks_vs_clock": 7,
+   "c_star": -9.0,
+   "total_cost": 124.85,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask < c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[0]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "tide",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 48,
+   "extra_asks_vs_clock": -8,
+   "c_star": 6.0,
+   "total_cost": 109.1,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask > c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[1]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "knn",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 20,
+   "extra_asks_vs_clock": 8,
+   "c_star": -2.5,
+   "total_cost": 81.9,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask < c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[2]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "stall",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 40,
+   "extra_asks_vs_clock": -52,
+   "c_star": 0.7692307692307693,
+   "total_cost": 98.9,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask > c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[3]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "no_progress",
+   "budget": 0.25,
+   "extra_failures_vs_clock": -3,
+   "extra_asks_vs_clock": 5,
+   "c_star": 0.6,
+   "total_cost": 58.75,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": true,
+   "when": "cheaper than the clock iff c_ask < c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[4]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "reversal",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 64,
+   "extra_asks_vs_clock": 16,
+   "c_star": -4.0,
+   "total_cost": 126.3,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask < c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[5]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "risk",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 0,
+   "extra_asks_vs_clock": 8,
+   "c_star": 0.0,
+   "total_cost": 61.9,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask < c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[6]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "risk_notime",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 10,
+   "extra_asks_vs_clock": -3,
+   "c_star": 3.3333333333333335,
+   "total_cost": 71.35,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask > c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[7]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "askvalue",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 18,
+   "extra_asks_vs_clock": 0,
+   "c_star": null,
+   "total_cost": 79.5,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "same number of asks: cheaper iff fewer final failures",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[8]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "askvalue_notime",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 33,
+   "extra_asks_vs_clock": -8,
+   "c_star": 4.125,
+   "total_cost": 94.1,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask > c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[9]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "random",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 45,
+   "extra_asks_vs_clock": -20,
+   "c_star": 2.25,
+   "total_cost": 105.5,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask > c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[10]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "deadline_or_askvalue",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 2,
+   "extra_asks_vs_clock": 1,
+   "c_star": -2.0,
+   "total_cost": 63.55,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask < c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[11]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "deadline_or_risk",
+   "budget": 0.25,
+   "extra_failures_vs_clock": -10,
+   "extra_asks_vs_clock": 10,
+   "c_star": 1.0,
+   "total_cost": 52.0,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": true,
+   "when": "cheaper than the clock iff c_ask < c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[12]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "gate_a10",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 8,
+   "extra_asks_vs_clock": -48,
+   "c_star": 0.16666666666666666,
+   "total_cost": 67.1,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask > c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[13]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  },
+  {
+   "name": "gate_a05",
+   "budget": 0.25,
+   "extra_failures_vs_clock": 3,
+   "extra_asks_vs_clock": -37,
+   "c_star": 0.08108108108108109,
+   "total_cost": 62.65,
+   "clock_total_cost": 61.5,
+   "cheaper_than_clock_at_c_ask": false,
+   "when": "cheaper than the clock iff c_ask > c_star",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "breakeven[14]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "extra_failures_vs_clock",
+    "extra_asks_vs_clock",
+    "c_star",
+    "total_cost",
+    "clock_total_cost",
+    "cheaper_than_clock_at_c_ask"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+[demo-driver] rt-core up: mode HOLD armed=False attached=True plat=host-shim
+[demo-driver] episode 0: card perturbed-400119 events [('tracker_latency', 20)]
+[demo-driver]   HELP at rt tick 297 (episode tick 34, rt reason OK): operator took over for 40 CMDs, RESOLVE CORRECTED, RELEASE
+[demo-driver] episode 0: success (success) asks=1 gate-hold recoveries=0 episode ticks 94
+[demo-driver] episode 1: card perturbed-400120 events [('push', 54), ('tracker_latency', 68)]
+[demo-driver] episode 1: success (success) asks=0 gate-hold recoveries=0 episode ticks 61
+[demo-driver] episode 2: card perturbed-400121 events [('tracker_latency', 88)]
+[demo-driver] episode 2: success (success) asks=0 gate-hold recoveries=0 episode ticks 50
+[demo-driver] episode 3: card perturbed-400122 events [('tracker_dropout', 110)]
+[demo-driver]   HELP at rt tick 519 (episode tick 32, rt reason OK): operator took over for 40 CMDs, RESOLVE CORRECTED, RELEASE
+[demo-driver]   HELP at rt tick 581 (episode tick 94, rt reason OK): operator took over for 40 CMDs, RESOLVE CORRECTED, RELEASE
+[demo-driver]   HELP at rt tick 644 (episode tick 157, rt reason OK): operator took over for 40 CMDs, RESOLVE CORRECTED, RELEASE
+[demo-driver] episode 3: success (success) asks=3 gate-hold recoveries=0 episode ticks 202
+[demo-driver] episode 4: card perturbed-400123 events [('cube_nudge', 66), ('push', 89), ('tracker_dropout', 118)]
+[demo-driver]   HELP at rt tick 737 (episode tick 42, rt reason OK): operator took over for 40 CMDs, RESOLVE CORRECTED, RELEASE
+[demo-driver] episode 4: success (success) asks=1 gate-hold recoveries=0 episode ticks 97
+[demo-driver] summary: {"act_ok": 290, "asks": 5, "asks_resolved_corrected": 5, "episodes": 5, "episodes_with_ask": 3, "gate_hold_recoveries": 0, "gate_rejections": {"MODE": 254}, "help_total": 5, "outcomes": ["success", "success", "success", "success", "success"], "success": 5, "unsafe_writes": 0}

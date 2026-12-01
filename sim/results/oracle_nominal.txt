@@ -1,0 +1,13 @@
+{
+ "env": "HOST",
+ "dist": "nominal",
+ "n": 500,
+ "k": 500,
+ "rate": 1.0,
+ "seed0": 0,
+ "noise_std": 0.0,
+ "failure_reasons": {},
+ "median_ticks_to_success": 57.0,
+ "mean_regrasps": 0.016,
+ "wall_s": 30.9
+}

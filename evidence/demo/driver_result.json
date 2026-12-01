@@ -1,0 +1,543 @@
+{
+ "args": {
+  "dist": "perturbed",
+  "episodes": 5,
+  "max_recoveries": 2,
+  "require_help": true,
+  "seed0": 400119,
+  "takeover_ticks": 40
+ },
+ "console_ops": {
+  "cmd": 210,
+  "loghead": 1,
+  "release": 10,
+  "resolve": 5,
+  "take": 15
+ },
+ "console_rejected": {},
+ "decision_log": {
+  "kinds": {
+   "BOOT": 1,
+   "CLAMP": 27,
+   "HELP": 5,
+   "LEASE": 11,
+   "MODE": 36,
+   "RESOLVE": 5,
+   "TAKEOVER": 235
+  },
+  "records": 320
+ },
+ "emulator_stats": {
+  "bus_clients": 1,
+  "rx_bad_chk": 0,
+  "rx_garbage": 0,
+  "rx_packets": 3181,
+  "tick": 98,
+  "ticks_advanced": 793,
+  "tx_corrupted": 0,
+  "tx_dropped_bytes": 0,
+  "tx_packets": 6349,
+  "unknown_instr": 0
+ },
+ "env": "HOST",
+ "episodes": [
+  {
+   "asks": [
+    {
+     "emu_tick": 34,
+     "emu_tick_release": 74,
+     "operator_cmds": 40,
+     "oracle_phase_at_release": "transport",
+     "resolution": "CORRECTED",
+     "rt_reason": "OK",
+     "rt_tick": 297,
+     "why": "help"
+    }
+   ],
+   "card": "perturbed-400119",
+   "card_id": "sha256:fe2b71584650677a7144eb4d4b61a6a95b1dc07793197800898c8988eeb0b2ee",
+   "dir": "episodes/00",
+   "dist": "perturbed",
+   "emu_tick_end": 94,
+   "emu_tick_policy_start": 2,
+   "emu_tick_reset": 0,
+   "episode_ticks": 400,
+   "events": [
+    {
+     "kind": "tracker_latency",
+     "tick": 20
+    }
+   ],
+   "final_reason": "success",
+   "index": 0,
+   "init": {
+    "cube_half": 0.012978522657457796,
+    "cube_mass": 0.07842297772630277,
+    "cube_pos": [
+     0.1355222844114842,
+     -0.06977364323714118,
+     0.012978522657457796
+    ],
+    "cube_yaw": 2.9914273168455026,
+    "friction_scale": 0.8440494767483455,
+    "q0": [
+     -0.0430576534758311,
+     -0.5053771745726606,
+     0.5703558882848674,
+     1.4726944812397311,
+     -0.034401365476444,
+     0.2508234444768654
+    ],
+    "target": [
+     0.24113540344135154,
+     -0.06215030991489154,
+     0.0
+    ]
+   },
+   "log": {
+    "first_policy_act": 265,
+    "gate_rejections": [],
+    "help": [
+     {
+      "score_e6": 718959,
+      "seq": 12,
+      "threshold_e6": 677522,
+      "tick": 297
+     }
+    ],
+    "records": 63,
+    "resolve": [
+     {
+      "released": "CORRECTED",
+      "seq": 58,
+      "tick": 337
+     }
+    ]
+   },
+   "outcome": "success",
+   "recoveries": [],
+   "rt_modes_observed": {
+    "HELP": 1,
+    "POLICY": 52
+   },
+   "rt_tick_end": 358,
+   "rt_tick_start": 264,
+   "seed": 400119,
+   "world_frames": 96
+  },
+  {
+   "asks": [],
+   "card": "perturbed-400120",
+   "card_id": "sha256:b030ee53ba0fa9f9206b5240ed3bec2cdb02232eb2bed66389f1ca59dcc590ca",
+   "dir": "episodes/01",
+   "dist": "perturbed",
+   "emu_tick_end": 61,
+   "emu_tick_policy_start": 2,
+   "emu_tick_reset": 0,
+   "episode_ticks": 400,
+   "events": [
+    {
+     "kind": "push",
+     "tick": 54
+    },
+    {
+     "kind": "tracker_latency",
+     "tick": 68
+    }
+   ],
+   "final_reason": "success",
+   "index": 1,
+   "init": {
+    "cube_half": 0.014890944702962223,
+    "cube_mass": 0.07634944826378112,
+    "cube_pos": [
+     0.21489348973314054,
+     0.008945936679526444,
+     0.014890944702962223
+    ],
+    "cube_yaw": 2.8867662979747055,
+    "friction_scale": 1.0929868404427885,
+    "q0": [
+     0.025786242779327076,
+     -0.5198753385639688,
+     0.5425154956919903,
+     1.4771877693661428,
+     0.02733702854187152,
+     0.26295994238935017
+    ],
+    "target": [
+     0.21640274688325878,
+     -0.10304680535612452,
+     0.0
+    ]
+   },
+   "log": {
+    "first_policy_act": 364,
+    "gate_rejections": [],
+    "help": [],
+    "records": 12,
+    "resolve": []
+   },
+   "outcome": "success",
+   "recoveries": [],
+   "rt_modes_observed": {
+    "POLICY": 60
+   },
+   "rt_tick_end": 424,
+   "rt_tick_start": 363,
+   "seed": 400120,
+   "world_frames": 63
+  },
+  {
+   "asks": [],
+   "card": "perturbed-400121",
+   "card_id": "sha256:acd9abb20928d5137df2273ea6c887f5e505ddd51e009bcae27560409adb4b8f",
+   "dir": "episodes/02",
+   "dist": "perturbed",
+   "emu_tick_end": 50,
+   "emu_tick_policy_start": 2,
+   "emu_tick_reset": 0,
+   "episode_ticks": 400,
+   "events": [
+    {
+     "kind": "tracker_latency",
+     "tick": 88
+    }
+   ],
+   "final_reason": "success",
+   "index": 2,
+   "init": {
+    "cube_half": 0.014598019629708699,
+    "cube_mass": 0.024749138032967872,
+    "cube_pos": [
+     0.17545013440983603,
+     0.021701565033081478,
+     0.014598019629708699
+    ],
+    "cube_yaw": 1.059065598020841,
+    "friction_scale": 1.1500040977722545,
+    "q0": [
+     0.004841409244200191,
+     -0.572076952497037,
+     0.5734582329983826,
+     1.4979484822453066,
+     0.022867834033837273,
+     0.25279256226896735
+    ],
+    "target": [
+     0.12280678951319157,
+     0.10717977789922029,
+     0.0
+    ]
+   },
+   "log": {
+    "first_policy_act": 430,
+    "gate_rejections": [],
+    "help": [],
+    "records": 12,
+    "resolve": []
+   },
+   "outcome": "success",
+   "recoveries": [],
+   "rt_modes_observed": {
+    "POLICY": 49
+   },
+   "rt_tick_end": 479,
+   "rt_tick_start": 429,
+   "seed": 400121,
+   "world_frames": 52
+  },
+  {
+   "asks": [
+    {
+     "emu_tick": 32,
+     "emu_tick_release": 72,
+     "operator_cmds": 40,
+     "oracle_phase_at_release": "place",
+     "resolution": "CORRECTED",
+     "rt_reason": "OK",
+     "rt_tick": 519,
+     "why": "help"
+    },
+    {
+     "emu_tick": 94,
+     "emu_tick_release": 135,
+     "operator_cmds": 40,
+     "oracle_phase_at_release": "done",
+     "resolution": "CORRECTED",
+     "rt_reason": "OK",
+     "rt_tick": 581,
+     "why": "help"
+    },
+    {
+     "emu_tick": 157,
+     "emu_tick_release": 197,
+     "operator_cmds": 40,
+     "oracle_phase_at_release": "done",
+     "resolution": "CORRECTED",
+     "rt_reason": "OK",
+     "rt_tick": 644,
+     "why": "help"
+    }
+   ],
+   "card": "perturbed-400122",
+   "card_id": "sha256:590b7dcec1acf81b7c9ff8cc4b172f9ec3260caaeae0c883b007215d6341829d",
+   "dir": "episodes/03",
+   "dist": "perturbed",
+   "emu_tick_end": 202,
+   "emu_tick_policy_start": 2,
+   "emu_tick_reset": 0,
+   "episode_ticks": 400,
+   "events": [
+    {
+     "kind": "tracker_dropout",
+     "tick": 110
+    }
+   ],
+   "final_reason": "success",
+   "index": 3,
+   "init": {
+    "cube_half": 0.015337711177646943,
+    "cube_mass": 0.02798853256507424,
+    "cube_pos": [
+     0.2370568850808025,
+     -0.06748050300428943,
+     0.015337711177646943
+    ],
+    "cube_yaw": 2.5550271345956057,
+    "friction_scale": 1.1081561648838851,
+    "q0": [
+     -0.027839898580983215,
+     -0.5598097648744742,
+     0.5966483269037409,
+     1.552946330021304,
+     -0.019082610456525134,
+     0.3396118208915161
+    ],
+    "target": [
+     0.2358222956156307,
+     0.06288153341893757,
+     0.0
+    ]
+   },
+   "log": {
+    "first_policy_act": 489,
+    "gate_rejections": [],
+    "help": [
+     {
+      "score_e6": 724605,
+      "seq": 102,
+      "threshold_e6": 677522,
+      "tick": 518
+     },
+     {
+      "score_e6": 849710,
+      "seq": 153,
+      "threshold_e6": 677522,
+      "tick": 580
+     },
+     {
+      "score_e6": 1345587,
+      "seq": 204,
+      "threshold_e6": 677522,
+      "tick": 643
+     }
+    ],
+    "records": 162,
+    "resolve": [
+     {
+      "released": "CORRECTED",
+      "seq": 148,
+      "tick": 559
+     },
+     {
+      "released": "CORRECTED",
+      "seq": 199,
+      "tick": 622
+     },
+     {
+      "released": "CORRECTED",
+      "seq": 248,
+      "tick": 684
+     }
+    ]
+   },
+   "outcome": "success",
+   "recoveries": [],
+   "rt_modes_observed": {
+    "HELP": 3,
+    "HOLD": 1,
+    "POLICY": 76
+   },
+   "rt_tick_end": 690,
+   "rt_tick_start": 488,
+   "seed": 400122,
+   "world_frames": 204
+  },
+  {
+   "asks": [
+    {
+     "emu_tick": 42,
+     "emu_tick_release": 82,
+     "operator_cmds": 40,
+     "oracle_phase_at_release": "release",
+     "resolution": "CORRECTED",
+     "rt_reason": "OK",
+     "rt_tick": 737,
+     "why": "help"
+    }
+   ],
+   "card": "perturbed-400123",
+   "card_id": "sha256:4d0b5dc3c5a9ae080e756775c7ea7d365dd4a359d65d45e764de4a1c79817e60",
+   "dir": "episodes/04",
+   "dist": "perturbed",
+   "emu_tick_end": 97,
+   "emu_tick_policy_start": 2,
+   "emu_tick_reset": 0,
+   "episode_ticks": 400,
+   "events": [
+    {
+     "kind": "cube_nudge",
+     "tick": 66
+    },
+    {
+     "kind": "push",
+     "tick": 89
+    },
+    {
+     "kind": "tracker_dropout",
+     "tick": 118
+    }
+   ],
+   "final_reason": "success",
+   "index": 4,
+   "init": {
+    "cube_half": 0.013295999320412309,
+    "cube_mass": 0.0772540324992523,
+    "cube_pos": [
+     0.17277160563919036,
+     0.06795167087934184,
+     0.013295999320412309
+    ],
+    "cube_yaw": 3.1003669011004633,
+    "friction_scale": 1.0341699315718902,
+    "q0": [
+     -0.006112185270836556,
+     -0.5666554521594909,
+     0.611561013113538,
+     1.476067699371221,
+     0.0043942979517357225,
+     0.2993424196712497
+    ],
+    "target": [
+     0.14911541028462363,
+     -0.029595919362628238,
+     0.0
+    ]
+   },
+   "log": {
+    "first_policy_act": 697,
+    "gate_rejections": [],
+    "help": [
+     {
+      "score_e6": 709852,
+      "seq": 266,
+      "threshold_e6": 677522,
+      "tick": 737
+     }
+    ],
+    "records": 61,
+    "resolve": [
+     {
+      "released": "CORRECTED",
+      "seq": 313,
+      "tick": 777
+     }
+    ]
+   },
+   "outcome": "success",
+   "recoveries": [],
+   "rt_modes_observed": {
+    "HELP": 1,
+    "HOLD": 1,
+    "POLICY": 54
+   },
+   "rt_tick_end": 793,
+   "rt_tick_start": 696,
+   "seed": 400123,
+   "world_frames": 99
+  }
+ ],
+ "failures": [],
+ "final_status": {
+  "armed": true,
+  "attached": true,
+  "bus_ok": true,
+  "counters": {
+   "act_ok": 290,
+   "bus_chk_err": 0,
+   "bus_frames_rx": 6349,
+   "bus_frames_tx": 3181,
+   "bus_no_reply": 9,
+   "bus_retries": 6,
+   "clamp_ticks": 103,
+   "ghost_ok": 0,
+   "ghost_rejected": 0,
+   "goal_writes": 793,
+   "help": 5,
+   "policy_spawns": 0,
+   "reject": {
+    "MODE": 254
+   },
+   "takeover_denied": 0,
+   "unsafe_writes": 0
+  },
+  "cube_valid": true,
+  "epoch": 1,
+  "help_pending": false,
+  "log_head": "58092894a566bde9c7df0d7ffe10fa264e92c4c54370b34ba1e2eaec2bd98e56",
+  "log_seq": 320,
+  "mode": "HUMAN",
+  "plat": "host-shim",
+  "q_cmd_urad": [
+   182349,
+   -627884,
+   737300,
+   1453199,
+   335950,
+   682706
+  ],
+  "reason": "OK",
+  "tick": 793
+ },
+ "hello": {
+  "protocol": "lockstep-sts-emu/1"
+ },
+ "log_head": {
+  "head": "58092894a566bde9c7df0d7ffe10fa264e92c4c54370b34ba1e2eaec2bd98e56",
+  "seq": 320
+ },
+ "result": "PASS",
+ "schema": "lockstep/demo-driver/v1",
+ "summary": {
+  "act_ok": 290,
+  "asks": 5,
+  "asks_resolved_corrected": 5,
+  "episodes": 5,
+  "episodes_with_ask": 3,
+  "gate_hold_recoveries": 0,
+  "gate_rejections": {
+   "MODE": 254
+  },
+  "help_total": 5,
+  "outcomes": [
+   "success",
+   "success",
+   "success",
+   "success",
+   "success"
+  ],
+  "success": 5,
+  "unsafe_writes": 0
+ }
+}

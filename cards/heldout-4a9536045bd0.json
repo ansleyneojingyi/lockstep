@@ -1,0 +1,65 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (push-gripper, tracker-latency) seed 620080",
+ "tags": [
+  "from-incident",
+  "push-gripper",
+  "timeout-or-miss",
+  "tracker-latency",
+  "verdict-justified"
+ ],
+ "split": "heldout",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "heldout-620080",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "ad67a3deb0ecc4e6a6bcbb672692e7ad04448936ec3372b9fd486df127c17a5a"
+ },
+ "sim": {
+  "seed": 620080,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.15793788405422618,
+    0.015943211197738637
+   ],
+   "cube_yaw": -1.1600692440692912,
+   "target": [
+    0.16199715362322684,
+    -0.08649940884869733
+   ],
+   "cube_half": 0.013578136822863485,
+   "cube_mass": 0.045713022679657316,
+   "friction_jitter": 0.824290320801192
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 54,
+   "kind": "push",
+   "target": "gripper",
+   "force": [
+    2.3087702765607956,
+    -0.3414908250977447,
+    0.43403879860872085
+   ],
+   "duration_ticks": 3
+  }
+ ],
+ "faults": [
+  {
+   "tick": 17,
+   "kind": "tracker_latency",
+   "k": 1,
+   "ticks": 29
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:4a9536045bd05cc78e71b3138318375e8639f1910c0849c9fdb12561f49e5295"
+}

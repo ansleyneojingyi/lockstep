@@ -1,0 +1,55 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (cube-nudge) seed 620034",
+ "tags": [
+  "cube-nudge",
+  "from-incident",
+  "timeout-or-miss",
+  "verdict-justified"
+ ],
+ "split": "heldout",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "heldout-620034",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "afcf1ef922df1963a0ab394396db2037ec8fad37daa059985034bc4f9b1e0529"
+ },
+ "sim": {
+  "seed": 620034,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.1969069599324651,
+    -0.11738867934744131
+   ],
+   "cube_yaw": 0.6291602570272046,
+   "target": [
+    0.24288531664777238,
+    0.014313885497767341
+   ],
+   "cube_half": 0.015981583307293316,
+   "cube_mass": 0.02315152654878632,
+   "friction_jitter": 0.9747010937814063
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 53,
+   "kind": "cube_nudge",
+   "velocity": [
+    0.23822650861518174,
+    -0.1705729959485665,
+    0.0
+   ]
+  }
+ ],
+ "faults": [],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:04604db9b3788671c0de4b8cf14bec42bada4b748cc6d870aa4796aefd717581"
+}

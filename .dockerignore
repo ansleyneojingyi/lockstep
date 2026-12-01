@@ -1,0 +1,26 @@
+# Docker build context for docker/host.Dockerfile = the repo as git would ship it, minus anything QNX-licensed.
+.git
+.venv
+build
+third_party
+node_modules
+web/node_modules
+web/dist
+web/public
+**/__pycache__
+.pytest_cache
+.DS_Store
+# team notes are never published
+docs/intern*
+# large / regenerable ML outputs (gitignored)
+ml/artifacts/**/model.pt
+ml/artifacts/**/runs
+ml/data/*.npz
+devpost/codelab/qnx-servo-bus-driver/src/build
+# QNX SDP material must never enter the image (licence; NOTICE-QNX.md)
+qnx800
+**/.qnx
+*.ifs
+*.qcow2
+*.img
+*.kev

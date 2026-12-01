@@ -1,0 +1,6 @@
+# This file represents errors that have been encountered.  These errors might be
+# expected.  Alternatively, some of these rules might need to be added to the
+# security policy.
+
+dumper (pid:331792 uid:30 type:dumper_t) failed to access /dev/slog2/stderr
+dumper (pid:331792 uid:30 type:dumper_t) failed to access /dev/slog2/stdout

@@ -1,0 +1,74 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube fell off table (cube-nudge, push-cube, tracker-dropout) seed 610071",
+ "tags": [
+  "cube-fell",
+  "cube-nudge",
+  "from-incident",
+  "push-cube",
+  "tracker-dropout",
+  "verdict-too_late"
+ ],
+ "split": "seen",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "seen-610071",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "41ff579b7738382e20917560259f3c584e5ae66a34ae3b86f08e11f4fc3ff26a"
+ },
+ "sim": {
+  "seed": 610071,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.1464335393298226,
+    0.043581524588937444
+   ],
+   "cube_yaw": 3.008712371115243,
+   "target": [
+    0.15855843171403766,
+    -0.13538837979946255
+   ],
+   "cube_half": 0.015149871223610474,
+   "cube_mass": 0.025066711743803302,
+   "friction_jitter": 1.1602035114287876
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 56,
+   "kind": "push",
+   "target": "cube",
+   "force": [
+    0.5507359093281575,
+    -0.14415056053896452,
+    0.0
+   ],
+   "duration_ticks": 3
+  },
+  {
+   "tick": 58,
+   "kind": "cube_nudge",
+   "velocity": [
+    0.2868938529292783,
+    -0.08456162010099429,
+    0.0
+   ]
+  }
+ ],
+ "faults": [
+  {
+   "tick": 9,
+   "kind": "tracker_dropout",
+   "ticks": 7
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:85f13c93649d995b38394aa2d8e185c678febba544ca9651e6c310e7826eed15"
+}

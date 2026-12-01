@@ -1,0 +1,172 @@
+{
+ "checks": [
+  {
+   "check": "exists:decision_log.jsonl",
+   "detail": "1 file(s)",
+   "ok": true
+  },
+  {
+   "check": "exists:driver_result.json",
+   "detail": "1 file(s)",
+   "ok": true
+  },
+  {
+   "check": "exists:episodes/*/card.json",
+   "detail": "5 file(s)",
+   "ok": true
+  },
+  {
+   "check": "exists:episodes/*/world.f32",
+   "detail": "5 file(s)",
+   "ok": true
+  },
+  {
+   "check": "chain:decision_log.jsonl",
+   "detail": "321 entries, head 60a1c3a41eb7c4f4\u2026",
+   "ok": true
+  },
+  {
+   "check": "driver_result",
+   "detail": "PASS",
+   "ok": true
+  },
+  {
+   "check": "loghead_in_chain:decision_log.jsonl",
+   "detail": "console loghead 58092894a566bde9\u2026 found",
+   "ok": true
+  }
+ ],
+ "commit": null,
+ "config": {
+  "path": "tools/demo_host.yaml",
+  "sha256": "583184a7a9300e4082ea4abf423c4e386a81f83c3f93e03cffb762a4e878ce42"
+ },
+ "dirty": true,
+ "driver": {
+  "args": {
+   "dist": "perturbed",
+   "episodes": 5,
+   "max_recoveries": 2,
+   "require_help": true,
+   "seed0": 400119,
+   "takeover_ticks": 40
+  },
+  "failures": [],
+  "file": "driver_result.json",
+  "result": "PASS",
+  "summary": {
+   "act_ok": 290,
+   "asks": 5,
+   "asks_resolved_corrected": 5,
+   "episodes": 5,
+   "episodes_with_ask": 3,
+   "gate_hold_recoveries": 0,
+   "gate_rejections": {
+    "MODE": 254
+   },
+   "help_total": 5,
+   "outcomes": [
+    "success",
+    "success",
+    "success",
+    "success",
+    "success"
+   ],
+   "success": 5,
+   "unsafe_writes": 0
+  }
+ },
+ "env": "HOST",
+ "failure": null,
+ "processes": [
+  {
+   "argv": [
+    "<repo>/.venv/bin/python",
+    "-m",
+    "sim.bus_emulator",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "5555",
+    "--ctl-port",
+    "5556",
+    "--seed",
+    "1"
+   ],
+   "exit_status": -15,
+   "log": "logs/sim_bus.log",
+   "name": "sim_bus",
+   "role": "service",
+   "stopped_by_supervisor": true
+  },
+  {
+   "argv": [
+    "<repo>/build/host/rt_core",
+    "--bus",
+    "tcp:127.0.0.1:5555",
+    "--run-dir",
+    "/tmp/lockstep-demo",
+    "--log",
+    "<repo>/evidence/demo/decision_log.jsonl",
+    "--sync",
+    "--period-ms",
+    "50"
+   ],
+   "exit_status": 0,
+   "log": "logs/rt_core.log",
+   "name": "rt_core",
+   "role": "service",
+   "stopped_by_supervisor": true
+  },
+  {
+   "argv": [
+    "<repo>/build/host/policy",
+    "--weights",
+    "<repo>/ml/artifacts/v1/policy.lsw",
+    "--calib",
+    "<repo>/ml/artifacts/v1/calib.json",
+    "--run-dir",
+    "/tmp/lockstep-demo"
+   ],
+   "exit_status": -15,
+   "log": "logs/policy.log",
+   "name": "policy",
+   "role": "service",
+   "stopped_by_supervisor": true
+  },
+  {
+   "argv": [
+    "<repo>/.venv/bin/python",
+    "-m",
+    "tools.demo_driver",
+    "--ctl",
+    "127.0.0.1:5556",
+    "--console",
+    "<repo>/build/host/console_cli",
+    "--run-dir",
+    "/tmp/lockstep-demo",
+    "--out",
+    "<repo>/evidence/demo",
+    "--seed0",
+    "400119",
+    "--episodes",
+    "5",
+    "--dist",
+    "perturbed",
+    "--ticks",
+    "400",
+    "--takeover-ticks",
+    "40",
+    "--require-help"
+   ],
+   "exit_status": 0,
+   "log": "logs/driver.log",
+   "name": "driver",
+   "role": "driver",
+   "stopped_by_supervisor": false
+  }
+ ],
+ "result": "PASS",
+ "schema": "lockstep/demo-run/v1",
+ "seed": 1
+}

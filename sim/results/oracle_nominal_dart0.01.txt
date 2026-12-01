@@ -1,0 +1,16 @@
+{
+ "env": "HOST",
+ "dist": "nominal",
+ "n": 200,
+ "k": 197,
+ "rate": 0.985,
+ "seed0": 0,
+ "noise_std": 0.01,
+ "failure_reasons": {
+  "cube_not_in_target": 2,
+  "cube_not_on_table": 1
+ },
+ "median_ticks_to_success": 65.0,
+ "mean_regrasps": 0.065,
+ "wall_s": 39.8
+}

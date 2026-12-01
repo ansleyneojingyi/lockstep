@@ -1,0 +1,52 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (friction-drop) seed 620028",
+ "tags": [
+  "friction-drop",
+  "from-incident",
+  "timeout-or-miss",
+  "verdict-justified"
+ ],
+ "split": "heldout",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "heldout-620028",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "288aef766ab565e651b9e649fa03a1689e6c2c31a802ec79bd10c54a3232e363"
+ },
+ "sim": {
+  "seed": 620028,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.17709248112619597,
+    -0.11850190069477289
+   ],
+   "cube_yaw": -2.0357845077563654,
+   "target": [
+    0.18825908428979626,
+    0.0006764721177959992
+   ],
+   "cube_half": 0.015087511543897567,
+   "cube_mass": 0.04205793920601632,
+   "friction_jitter": 0.8569088298157461
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 96,
+   "kind": "friction_drop",
+   "scale": 0.4199314578839746,
+   "duration_ticks": 55
+  }
+ ],
+ "faults": [],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:f3e4264d4eb01bf3d265a80ce9138298b24fa314893f36886c9cc9bf7ed9af6a"
+}

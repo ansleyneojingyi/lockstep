@@ -1,0 +1,57 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (push-cube) seed 610010",
+ "tags": [
+  "from-incident",
+  "push-cube",
+  "timeout-or-miss",
+  "verdict-justified"
+ ],
+ "split": "seen",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "seen-610010",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "4eea565e80302ed7616673a0d6a852be5c2fc52d2b00a366b52221e0d6891428"
+ },
+ "sim": {
+  "seed": 610010,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.16738547480477245,
+    0.11285992356769593
+   ],
+   "cube_yaw": -0.7358941443015996,
+   "target": [
+    0.1935501164598089,
+    0.012821376003553387
+   ],
+   "cube_half": 0.014997160044632198,
+   "cube_mass": 0.07910455862504182,
+   "friction_jitter": 0.9983532219380136
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 60,
+   "kind": "push",
+   "target": "cube",
+   "force": [
+    -0.8396730496284789,
+    0.03777065287319847,
+    0.0
+   ],
+   "duration_ticks": 4
+  }
+ ],
+ "faults": [],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:f56f9d1470140625c16939382c46a6f5b830251f9de98a8e8bacac9bc048c099"
+}

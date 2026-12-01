@@ -1,0 +1,70 @@
+# Longer runs that do not fit the per-push budget. No QNX bits.
+name: nightly
+
+on:
+  schedule:
+    - cron: "17 3 * * *"     # 03:17 UTC daily
+  workflow_dispatch:
+    inputs:
+      fuzz_seconds:
+        description: libFuzzer budget (seconds)
+        default: "1800"
+
+permissions:
+  contents: read
+
+env:
+  CC: clang
+  MUJOCO_GL: osmesa
+  PYOPENGL_PLATFORM: osmesa
+  PYTHONHASHSEED: "0"
+
+jobs:
+  fuzz-long:
+    name: libFuzzer — STS parser (long)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+        with: {python: "false"}
+      - run: make fuzz CC=clang FUZZ_SECONDS=${{ github.event.inputs.fuzz_seconds || '1800' }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-corpus-and-crashes
+          path: |
+            build/fuzz/corpus/
+            crash-*
+            timeout-*
+          if-no-files-found: ignore
+
+  eval-full:
+    name: full host evaluation + verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+      - run: make core
+      - name: full evaluation (EVAL) — skipped with a message until evalx exists
+        run: |
+          if [ -f evalx/run.py ]; then make eval; else echo "evalx/run.py not present yet"; fi
+      - run: make verify
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-evidence
+          path: evidence/
+          if-no-files-found: ignore
+
+  sanitized-demo:
+    name: host demo with ASan/UBSan binaries
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+      - run: make demo-host SAN=address,undefined SEED=7
+        env:
+          ASAN_OPTIONS: abort_on_error=1:detect_leaks=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1

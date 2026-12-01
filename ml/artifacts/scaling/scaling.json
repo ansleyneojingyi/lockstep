@@ -1,0 +1,210 @@
+{
+ "env": "HOST",
+ "seed_val0": 200000,
+ "n_eval": 200,
+ "steps": 20000,
+ "rows": [
+  {
+   "n_demos": 25,
+   "n_samples": 2050,
+   "lsw_sha256": "7911311f8aeb9aef22978e7ff025e9e75e9b620fac05707c30eca921ff676279",
+   "oob_loss_final": [
+    1.1821589469909668,
+    0.9819653034210205,
+    1.2308741807937622,
+    1.1668847799301147,
+    0.7880504727363586
+   ],
+   "nominal": {
+    "k": 22,
+    "n": 200,
+    "rate": 0.11,
+    "wilson95": [
+     0.07377244460125303,
+     0.1609269099730149
+    ]
+   },
+   "nominal_failure_reasons": {
+    "cube_not_in_target": 178
+   },
+   "perturbed": {
+    "k": 23,
+    "n": 200,
+    "rate": 0.115,
+    "wilson95": [
+     0.07786373232561955,
+     0.16664716898487572
+    ]
+   },
+   "perturbed_failure_reasons": {
+    "cube_not_in_target": 171,
+    "cube_fell_off_table": 6
+   }
+  },
+  {
+   "n_demos": 50,
+   "n_samples": 4192,
+   "lsw_sha256": "0841581597e175011a52759aff86fffa5beeacc9008c4713982e224e96fc6da7",
+   "oob_loss_final": [
+    0.8422864675521851,
+    0.7646337747573853,
+    0.9990037679672241,
+    0.975178599357605,
+    1.1373647451400757
+   ],
+   "nominal": {
+    "k": 54,
+    "n": 200,
+    "rate": 0.27,
+    "wilson95": [
+     0.21323449814685846,
+     0.33543435198668425
+    ]
+   },
+   "nominal_failure_reasons": {
+    "cube_not_in_target": 146
+   },
+   "perturbed": {
+    "k": 53,
+    "n": 200,
+    "rate": 0.265,
+    "wilson95": [
+     0.2086815414710911,
+     0.3301757619262242
+    ]
+   },
+   "perturbed_failure_reasons": {
+    "cube_not_in_target": 143,
+    "cube_fell_off_table": 4
+   }
+  },
+  {
+   "n_demos": 100,
+   "n_samples": 8247,
+   "lsw_sha256": "7cf704050ce054ebc6d55cd22f387bf95a344e8a0905856fbddc32d3b99c4df4",
+   "oob_loss_final": [
+    0.4618355929851532,
+    0.42121824622154236,
+    0.4424593150615692,
+    0.689993143081665,
+    0.6734317541122437
+   ],
+   "nominal": {
+    "k": 126,
+    "n": 200,
+    "rate": 0.63,
+    "wilson95": [
+     0.5612262992405018,
+     0.6938739159014088
+    ]
+   },
+   "nominal_failure_reasons": {
+    "cube_not_in_target": 72,
+    "arm_not_retreated": 2
+   },
+   "perturbed": {
+    "k": 117,
+    "n": 200,
+    "rate": 0.585,
+    "wilson95": [
+     0.5157391490134403,
+     0.6510571455024242
+    ]
+   },
+   "perturbed_failure_reasons": {
+    "cube_not_in_target": 78,
+    "arm_not_retreated": 2,
+    "cube_fell_off_table": 3
+   }
+  },
+  {
+   "n_demos": 200,
+   "n_samples": 16389,
+   "lsw_sha256": "a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+   "oob_loss_final": [
+    0.34521910548210144,
+    0.45270025730133057,
+    0.45018285512924194,
+    0.5641903281211853,
+    0.40685415267944336
+   ],
+   "nominal": {
+    "k": 157,
+    "n": 200,
+    "rate": 0.785,
+    "wilson95": [
+     0.7229769265100339,
+     0.8362812374549242
+    ]
+   },
+   "nominal_failure_reasons": {
+    "cube_not_in_target": 42,
+    "arm_not_retreated": 1
+   },
+   "perturbed": {
+    "k": 148,
+    "n": 200,
+    "rate": 0.74,
+    "wilson95": [
+     0.6750925439746589,
+     0.7958616993642531
+    ]
+   },
+   "perturbed_failure_reasons": {
+    "cube_not_in_target": 45,
+    "cube_fell_off_table": 5,
+    "arm_not_retreated": 1,
+    "cube_not_on_table": 1
+   }
+  },
+  {
+   "n_demos": 400,
+   "n_samples": 33024,
+   "lsw_sha256": "59b5f4dc6949cb983333cdc9690f72a016874748ba34943bae683da02f507c7c",
+   "oob_loss_final": [
+    0.3454116880893707,
+    0.2559594511985779,
+    0.2957097291946411,
+    0.4038308560848236,
+    0.3072194457054138
+   ],
+   "nominal": {
+    "k": 175,
+    "n": 200,
+    "rate": 0.875,
+    "wilson95": [
+     0.8219857499741765,
+     0.9138802552428735
+    ]
+   },
+   "nominal_failure_reasons": {
+    "cube_not_in_target": 23,
+    "arm_not_retreated": 1,
+    "cube_not_on_table": 1
+   },
+   "perturbed": {
+    "k": 171,
+    "n": 200,
+    "rate": 0.855,
+    "wilson95": [
+     0.7995133246921847,
+     0.8971064935799559
+    ]
+   },
+   "perturbed_failure_reasons": {
+    "cube_not_in_target": 23,
+    "cube_fell_off_table": 3,
+    "arm_not_retreated": 2,
+    "cube_not_on_table": 1
+   }
+  }
+ ],
+ "cmd": "python ml/scaling.py",
+ "wall_s": 681.8,
+ "python": "3.12.8",
+ "platform": "macOS-26.6-arm64-arm-64bit",
+ "machine": "arm64",
+ "numpy": "2.5.5",
+ "torch": "2.15.0",
+ "mujoco": "4.0.1"
+}

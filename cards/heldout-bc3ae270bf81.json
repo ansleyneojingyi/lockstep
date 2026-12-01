@@ -1,0 +1,52 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (tracker-latency) seed 620061",
+ "tags": [
+  "from-incident",
+  "timeout-or-miss",
+  "tracker-latency",
+  "verdict-justified"
+ ],
+ "split": "heldout",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "heldout-620061",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "2d87523a33663df687968f3d1efeacb49702af4b2dd7263641ab5880aaefe7d2"
+ },
+ "sim": {
+  "seed": 620061,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.13572416065818263,
+    0.0862301216602367
+   ],
+   "cube_yaw": -2.775606176282677,
+   "target": [
+    0.22300625175963978,
+    -0.10760208537021951
+   ],
+   "cube_half": 0.015719405848951328,
+   "cube_mass": 0.03914623902357041,
+   "friction_jitter": 1.1306336579046175
+  }
+ },
+ "perturbations": [],
+ "faults": [
+  {
+   "tick": 85,
+   "kind": "tracker_latency",
+   "k": 2,
+   "ticks": 31
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:bc3ae270bf81597cd42d7caa8621ca1efadfda499d0c05f3174d6f93e54ea435"
+}

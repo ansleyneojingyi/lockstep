@@ -1,0 +1,65 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (push-cube, tracker-latency) seed 610032",
+ "tags": [
+  "from-incident",
+  "push-cube",
+  "timeout-or-miss",
+  "tracker-latency",
+  "verdict-justified"
+ ],
+ "split": "seen",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "seen-610032",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "4fe2b191e668edfd06d58d0b6d7d15a0d4098a29cc2ef08bdad8c5c27ae66001"
+ },
+ "sim": {
+  "seed": 610032,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.20297123367790984,
+    -0.1148286900729907
+   ],
+   "cube_yaw": -1.6059018101834044,
+   "target": [
+    0.15038836124423413,
+    0.010270465268120752
+   ],
+   "cube_half": 0.015715277937899213,
+   "cube_mass": 0.07167397205494731,
+   "friction_jitter": 0.9511719326982565
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 17,
+   "kind": "push",
+   "target": "cube",
+   "force": [
+    0.5860427133337183,
+    -0.24348580836206143,
+    0.0
+   ],
+   "duration_ticks": 4
+  }
+ ],
+ "faults": [
+  {
+   "tick": 35,
+   "kind": "tracker_latency",
+   "k": 1,
+   "ticks": 26
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:7b8323c68d31f8d6db084149ff1a3184d0c6f2d886a5859600fdcf249d9fd477"
+}
