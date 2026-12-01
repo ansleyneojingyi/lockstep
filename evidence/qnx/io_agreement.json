@@ -1,0 +1,134 @@
+{
+ "act": {
+  "bitwise_equal": 96,
+  "max_abs_diff_rad": 0,
+  "n": 96
+ },
+ "agreement": "198/198",
+ "artefacts_sha256": {
+  "identical": true,
+  "qnx_image_stage": {
+   "calib.json": "08e7ba70e8b1a0eafa63fc10a02d9e200d8414f8abbbf7d85108e53cc0a38807",
+   "help_head.lsh": "3f08dd6c19943d71edd482882f48a5121b759c2247d7a4ea9426eb169b8846d9",
+   "policy.lsw": "a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c"
+  },
+  "repo": {
+   "calib.json": "08e7ba70e8b1a0eafa63fc10a02d9e200d8414f8abbbf7d85108e53cc0a38807",
+   "help_head.lsh": "3f08dd6c19943d71edd482882f48a5121b759c2247d7a4ea9426eb169b8846d9",
+   "policy.lsw": "a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c"
+  }
+ },
+ "first_diff_tick": -1,
+ "first_mismatch": "",
+ "help": {
+  "bitwise_equal": 1,
+  "events_equal": true,
+  "host_events": [
+   {
+    "detector_score": 10.7925491,
+    "score": 0.223090321,
+    "score_w": 0.23146632810433707,
+    "seq": 76,
+    "task_tick": 75,
+    "threshold": 10.603517532348633,
+    "tick": 274,
+    "trigger": "head"
+   }
+  ],
+  "n": 1,
+  "qnx_events": [
+   {
+    "detector_score": 10.7925491,
+    "score": 0.223090321,
+    "score_w": 0.23146632810433707,
+    "seq": 76,
+    "task_tick": 75,
+    "threshold": 10.603517532348633,
+    "tick": 274,
+    "trigger": "head"
+   }
+  ]
+ },
+ "help_seed": 400119,
+ "help_trigger": "calibrated_help_head",
+ "host_args": [
+  "--weights",
+  "ml/artifacts/v1/policy.lsw",
+  "--calib",
+  "ml/artifacts/v1/calib.json",
+  "--max-ticks",
+  "600"
+ ],
+ "host_exit": 3,
+ "host_platform": "darwin",
+ "io_log_sha256": "824529a63beea2277b1235320dce7942980619f745f67fd5c0c5f7e82b17905a",
+ "label": "[QNX] vs [HOST]",
+ "obs_requests": {
+  "equal": 101,
+  "n": 101
+ },
+ "per_tick_outputs_agree": "97/97",
+ "qnx_cmd": "on -T policy_t /proc/boot/policy_io --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --calib /proc/boot/calib.json --max-ticks 600 > /dev/shmem/pol_h.out 2>&1 &",
+ "qnx_run": "evidence/qnx/x86_64-tcg-secure",
+ "ready": {
+  "host": {
+   "deadline_ticks": 275,
+   "detector": "help_head",
+   "help": true,
+   "members": 5,
+   "range_clip": true,
+   "refractory": 20,
+   "te_m": -0.5,
+   "te_mode": "te",
+   "threshold": 10.603517532348633,
+   "window": 3
+  },
+  "qnx": {
+   "deadline_ticks": 275,
+   "detector": "help_head",
+   "help": true,
+   "members": 5,
+   "range_clip": true,
+   "refractory": 20,
+   "te_m": -0.5,
+   "te_mode": "te",
+   "threshold": 10.603517532348633,
+   "window": 3
+  }
+ },
+ "records_replayed": 199,
+ "schema": "lockstep/qnx-io-agreement/v1",
+ "sources_sha256": {
+  "identical_to_host_replay_sources": true,
+  "qnx_build": [
+   "f6e5738aa6005abf17b24fe65d1b88dd0bfc5ada30019c58181ec33d2395817e runtime/policy_main.c",
+   "bda725bd11582389c298efaadfa7bab7a9b8337f664b5a55242daea9b2cb75fe core/sts_proto.c",
+   "98d1969a433d27b0c4bde22c6e43e1c83d4bb2ceb71daab680f74a4b42e2f65b core/sha256.c",
+   "13737c7e00354809322b11491cbd438c69a18cc171126656bb7f7ba2ed2147d6 core/chain.c",
+   "4fd3c2955354c874a95a7a9d2e3a7943c8c715f26332a7204a7b800b26da3faf core/mlp.c",
+   "a7b4aab0b5b3dbf1b527224463bb3044e10449f8be4e56a0fac00e22771d1de8 core/gate.c",
+   "62a8c75b2c2d516593a1d7cab07841fb436a8cc8c13b3e8e8f15a7c0e9a36265 core/ls_api.c",
+   "a76dde371d71f2a7eb15fa43f86f65b10442f566d08297fd043c8cd5be9abf22 core/temporal_ens.c",
+   "265582119c1e40c0e6117a61c31f22f0957b13ee8c6329b0c165ac627bdaf963 core/help_head.c",
+   "bcf93282f9fd552616b04c23158205030c4367466239635ecde0b9e716bbde1a core/chain.h",
+   "234e7f2899633aeb88adafcdf21603395b0524e9023ea03551d53da33714e1a8 core/gate.h",
+   "466d5238adccb13eea588233f905408e8a5899070e1c0dcea917ef66aa5f348b core/help_head.h",
+   "6964879ae46c086a72534afbc878b74639cca9ed7f19c43d1ba275cdf4413593 core/ls_api.h",
+   "71e180da5cd1a16dd91518afc50118ecaba9773ae30f7b89b011963cdb1f3b87 core/ls_math.h",
+   "4795841f7d5791075712189047e0e052fe4572a72980d7260aa655581ec6a0c8 core/ls_msgs.h",
+   "f40925575b04bb29dcbcea1df79114b41f5bfa0267b02437afc217975c419b91 core/ls_types.h",
+   "2ffe432e29b23979fd00f7f5191c2f0879bb4ec275cc90597301607ac3699792 core/mlp.h",
+   "e2bc72411eb7d8cd8da0ff75768a221f9ac2c1c6de2b384bde91d2dd227a1dec core/sha256.h",
+   "c979df709a1a007b3403545f4ff965996c79eaf53c9c2a1c12632780a0256637 core/so101_kin.h",
+   "3b447a1a5fdc326d0652cc551f6cde54967bccabfe93d3af7725744584db8d45 core/so101_limits.h",
+   "94e7f4801629438d267836e03df2128efd07facdbfb8c54ae2a9b9d39c7d046e core/sts_proto.h",
+   "2664ce940335b8d4a9afd2d35d6216b79b3951d8cc5c7363e1cb5d55d7c0fdfb core/temporal_ens.h"
+  ]
+ },
+ "ticks": {
+  "first_act_tick": 199,
+  "last_act_tick": 303
+ },
+ "type_mismatch": 0,
+ "what": "policy_main.c on QNX 8.0 x86_64 (QEMU TCG, secure image) vs the host C build (clang, -ffp-contract=off) fed the identical recorded inputs; every output message compared byte for byte. No timing."
+}

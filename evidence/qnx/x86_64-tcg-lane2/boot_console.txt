@@ -1,0 +1,34 @@
+cSeaBIOS (version rel-1.17.0-0-gb52ca86e094d-prebuilt.qemu.org)
+
+
+iPXE (http://ipxe.org) 00:04.0 CA00 PCI2.10 PnP PMM+3EFD1D10+3EF31D10 CA00
+Press Ctrl-B to configure iPXE (PCI 00:04.0)...                                                                               
+
+
+Booting from ROM..
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+lockstep: starting STS bus UART (16550 COM2, 0x2f8, IRQ 3) as /dev/ser2
+lockstep: rt_core (first bus write = HOLD frame, then /dev/lockstep/* appear)
+lockstep: HOLD asserted; continuing normal start-up
+rt_core: [qnx] HOLD asserted at tick 0 (first frame: hold); services in /dev/lockstep
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+# ---> Starting devb
+---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+---> Starting sshd
+---> Starting misc
+
+To exit QEMU, type <ctrl>a x
+
+Process count:24
+Startup complete

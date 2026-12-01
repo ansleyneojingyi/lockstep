@@ -1,0 +1,45 @@
+{
+ "verdict": "AMBIGUOUS",
+ "reason": "Continuing alone succeeded in 18/32 forks; held + oracle takeover succeeded in 0/32. Not decisive even after expanding the forks.",
+ "env": "HOST",
+ "frame0_tick": 0,
+ "ghost_start_tick": 14,
+ "ask_tick": 14,
+ "fork": {
+  "K": 32,
+  "expanded": true,
+  "alone": {
+   "k_success": 18,
+   "K": 32,
+   "q05": 0.4182595489191948,
+   "q95": 0.6987101477701994
+  },
+  "help": {
+   "k_success": 0,
+   "K": 32,
+   "q05": 6.095971891282023e-05,
+   "q95": 0.057814800529915285
+  }
+ },
+ "ghost_outcome": {
+  "success": false,
+  "reason": "cube_not_in_target",
+  "end_tick": 400,
+  "fork_replay_ok": true
+ },
+ "episode_outcome": {
+  "success": false,
+  "reason": "cube_not_in_target(dist=0.3191m)",
+  "ticks": 400
+ },
+ "horizon_tick": null,
+ "replay_fidelity": {
+  "episode_bit_exact": true,
+  "ghost_bit_exact": true
+ },
+ "log_head": "d56804bc30851ec762e775863300647d26af117c5e95567435a7b07ecfa90e00",
+ "card_id": "sha256:24065b312e1bda79a4ee0b78ca22abfd9163be01280c3429e56e56d68deb3918",
+ "seed": 620094,
+ "pool": "heldout",
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4"
+}

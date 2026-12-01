@@ -1,0 +1,172 @@
+{
+ "arch": "x86_64",
+ "env": "QNX",
+ "image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+ "label": "[QNX]",
+ "reps_per_row": 20,
+ "rows": [
+  {
+   "expected": "HOLD/POLICY_DEATH",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "POLICY_DEATH": 20
+   },
+   "row": "policy_kill"
+  },
+  {
+   "expected": "HOLD/LEASE_EXPIRED",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "LEASE_EXPIRED": 20
+   },
+   "row": "policy_sigstop"
+  },
+  {
+   "expected": "HOLD/BUS_FAULT, 0 unsafe writes",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "BUS_FAULT": 20
+   },
+   "row": "servo_no_reply"
+  },
+  {
+   "expected": "calibrated (unforced) HELP held, policy REPLY-blocked, take+resolve",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "held+reply_blocked+resolved (calibrated_help_head, seed 400119)": 20
+   },
+   "row": "help_held_resolve"
+  },
+  {
+   "expected": "held HELP + reply timeout -> EINTR",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "EINTR": 20
+   },
+   "row": "io_unblock_short"
+  },
+  {
+   "expected": "LIMIT_POS",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "status=-1 reason=LIMIT_POS expected=LIMIT_POS": 20
+   },
+   "row": "out_of_limit"
+  },
+  {
+   "expected": "LIMIT_WORKSPACE",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "status=-1 reason=LIMIT_WORKSPACE expected=LIMIT_WORKSPACE": 20
+   },
+   "row": "workspace"
+  },
+  {
+   "expected": "INVALID",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "status=-1 reason=INVALID expected=INVALID": 20
+   },
+   "row": "nan"
+  },
+  {
+   "expected": "REPLAY_SEQ",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "status=-1 reason=REPLAY_SEQ expected=REPLAY_SEQ": 20
+   },
+   "row": "replay"
+  },
+  {
+   "expected": "STALE_EPOCH",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "status=-1 reason=STALE_EPOCH expected=STALE_EPOCH": 20
+   },
+   "row": "stale_epoch"
+  },
+  {
+   "expected": "floods rejected, newest HELP still held",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "50 floods rejected=yes last_reason=STALE_EPOCH newest_help_still_held=yes": 20
+   },
+   "row": "flood_help"
+  },
+  {
+   "expected": "policy_t open /dev/ser2 denied",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "EPERM": 20
+   },
+   "row": "secpol_policy_bus"
+  },
+  {
+   "expected": "policy_t open takeover denied",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "EPERM": 20
+   },
+   "row": "secpol_policy_takeover"
+  },
+  {
+   "expected": "policy_t socket() denied",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "EPERM": 20
+   },
+   "row": "secpol_policy_socket"
+  },
+  {
+   "expected": "ghost_t open cmd denied",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "EPERM": 20
+   },
+   "row": "secpol_ghost_cmd"
+  },
+  {
+   "expected": "console_t take OK",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "OK": 20
+   },
+   "row": "takeover_console_t"
+  },
+  {
+   "expected": "root shell take denied",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "Operation not permitted": 20
+   },
+   "row": "takeover_root_shell"
+  },
+  {
+   "expected": "class without ability -> NOT_PERMITTED",
+   "n": 20,
+   "n_pass": 20,
+   "observed": {
+    "NOT_PERMITTED": 20
+   },
+   "row": "takeover_console_noable_t"
+  }
+ ],
+ "schema": "lockstep/fault-matrix/v1"
+}

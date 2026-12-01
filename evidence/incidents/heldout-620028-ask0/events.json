@@ -1,0 +1,50 @@
+[
+ {
+  "tick": 258,
+  "type": "HELP",
+  "detail": {
+   "score_w": 0.08189631253480911,
+   "frame0_tick": 0,
+   "latency_ticks": 24,
+   "ask_index": 0
+  }
+ },
+ {
+  "tick": 258,
+  "type": "FORK",
+  "detail": {
+   "K": 8,
+   "alone_success": 0,
+   "help_success": 8,
+   "ghost_start_tick": 258
+  }
+ },
+ {
+  "tick": 282,
+  "type": "TAKEOVER",
+  "detail": {
+   "by": "oracle"
+  }
+ },
+ {
+  "tick": 310,
+  "type": "LRP",
+  "detail": {
+   "meaning": "latest recoverable checkpoint without help"
+  }
+ },
+ {
+  "tick": 322,
+  "type": "RESUME",
+  "detail": {
+   "resolution": "RESUME"
+  }
+ },
+ {
+  "tick": 339,
+  "type": "RECOVERED",
+  "detail": {
+   "outcome": "success"
+  }
+ }
+]

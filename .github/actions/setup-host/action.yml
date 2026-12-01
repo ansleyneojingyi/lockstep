@@ -1,0 +1,46 @@
+name: setup-host
+description: >
+  Lockstep host toolchain on ubuntu-24.04 — clang, headless MuJoCo GL libs (OSMesa/EGL, no GPU),
+  uv + Python from the CPU-only lock, and the pinned MuJoCo Menagerie SO-101 assets. No QNX bits.
+inputs:
+  python:
+    description: install the Python env (false for C-only jobs)
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - name: System packages (clang, OSMesa/EGL for headless MuJoCo)
+      shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq --no-install-recommends clang make libosmesa6 libegl1 libgl1 libglx-mesa0
+        clang --version | head -1
+
+    - name: Install uv (cached by lock file)
+      if: inputs.python == 'true'
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        version: "0.6.14"            # same uv that generated the locks
+        python-version: "3.12"
+        enable-cache: true
+        cache-dependency-glob: requirements-linux-cpu.lock
+
+    - name: Python env from the CPU-only lock
+      if: inputs.python == 'true'
+      shell: bash
+      run: |
+        uv venv --python 3.12 .venv
+        uv pip install --python .venv/bin/python -r requirements-linux-cpu.lock --torch-backend cpu
+        .venv/bin/python -c "import mujoco, torch, numpy; print('mujoco', mujoco.__version__, 'torch', torch.__version__, 'numpy', numpy.__version__)"
+
+    - name: Cache MuJoCo Menagerie (pinned commit)
+      if: inputs.python == 'true'
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: third_party/menagerie
+        key: menagerie-${{ hashFiles('sim/fetch_assets.py') }}
+
+    - name: Fetch assets
+      if: inputs.python == 'true'
+      shell: bash
+      run: make assets

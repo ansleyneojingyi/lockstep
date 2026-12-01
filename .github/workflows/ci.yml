@@ -1,0 +1,184 @@
+# Lockstep host CI. ubuntu-24.04, no QNX bits (QNX SDP is licence-restricted; see NOTICE-QNX.md).
+# Every job maps to a make target so it can be reproduced locally (`make ci` runs the same chain).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CC: clang
+  MUJOCO_GL: osmesa          # headless software GL on CPU-only runners (EGL needs a GPU/vendor ICD)
+  PYOPENGL_PLATFORM: osmesa
+  PYTHONHASHSEED: "0"
+  SOURCE_DATE_EPOCH: "0"     # any archive/tarball we build gets fixed mtimes
+
+jobs:
+  hygiene:
+    name: licence guard (no QNX SDP artefacts, no timing in QNX logs)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: PYTHON=python3 bash tools/licence_guard.sh
+
+  c-host:
+    name: C host build + tests (${{ matrix.name }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: plain,        san: "",                  build: build/host}
+          - {name: asan-ubsan,   san: "address,undefined", build: build/host-san}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+        with: {python: "false"}
+      - name: build
+        run: make core PY=python3 SAN="${{ matrix.san }}" BUILD_DIR="$PWD/${{ matrix.build }}"
+      - name: C tests
+        run: make test-c PY=python3 SAN="${{ matrix.san }}" BUILD_DIR="$PWD/${{ matrix.build }}"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: c-test-results-${{ matrix.name }}
+          path: build/test-results/
+          if-no-files-found: ignore
+
+  fuzz:
+    name: libFuzzer — STS parser (60 s)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+        with: {python: "false"}
+      - run: make fuzz CC=clang FUZZ_SECONDS=60
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-crashes
+          path: |
+            crash-*
+            leak-*
+            timeout-*
+          if-no-files-found: ignore
+
+  python:
+    name: pytest + verify + JUDGE determinism
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+      - name: build host C libs (ctypes bindings need libls_core)
+        run: make core
+      - name: tests (C + pytest; per-test ledger entry)
+        run: make test
+      - name: verify committed evidence (hash chains, SHA256SUMS, recomputed stats)
+        run: make verify
+      - name: JUDGE.md + README numbers + badges regenerate byte-identically
+        run: |
+          make judge readme
+          git diff --exit-code -- docs/JUDGE.md README.md docs/badges/
+      - name: lock files match pyproject.toml
+        run: make lock-check
+      - name: host eval smoke run (when evalx exists)
+        run: |
+          if [ -f evalx/run.py ]; then make eval-smoke; else echo "evalx/run.py not present yet — eval smoke skipped"; fi
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results
+          path: build/test-results/
+          if-no-files-found: ignore
+
+  coverage:
+    # Line coverage on the CI runner, published as an artifact + job summary. The committed number in
+    # evidence/ci/coverage.json (README badge) comes from `make coverage EVIDENCE=1` and is re-derived by `make verify`;
+    # this job shows the same measurement on Linux next to it (platforms can differ by a few lines).
+    name: line coverage (pytest-cov + clang/llvm-cov) [HOST]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+      - name: llvm-cov (matches the runner's clang)
+        run: sudo apt-get install -y -qq --no-install-recommends llvm && llvm-cov --version | head -2
+      - name: host build (the pytest suite also uses build/host)
+        run: make core
+      - name: coverage (C suites + pytest against a --coverage build)
+        run: make coverage
+      - name: job summary
+        if: always()
+        run: |
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          import json, pathlib
+          print("### Line coverage [HOST]\n\n| | this run | committed (evidence/ci/coverage.json) |\n|---|---|---|")
+          ev = pathlib.Path("evidence/ci/coverage.json")
+          com = {i["id"]: i["value"] for i in json.loads(ev.read_text())["items"]} if ev.exists() else {}
+          for lang, cid, name in (("py", "coverage_py_lines_pct", "Python"), ("c", "coverage_c_lines_pct", "C")):
+              p = pathlib.Path(f"build/coverage/{lang}.json")
+              t = json.loads(p.read_text())["totals"] if p.exists() else None
+              now = f"{t['percent_1dp']}% ({t['covered_lines']}/{t['num_statements']})" if t else "not collected"
+              print(f"| {name} | {now} | {com.get(cid, '-')}% |")
+          EOF
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: coverage
+          path: build/coverage/
+          if-no-files-found: ignore
+
+  demo-host:
+    name: end-to-end host demo (real processes, real sockets)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+      - run: make demo-host SEED=1
+      - name: the demo's own outputs verify
+        run: PYTHONPATH=. .venv/bin/python -m tools.verify build/demo
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: demo-host
+          path: build/demo/
+          if-no-files-found: ignore
+
+  provenance:
+    # SLSA-style build provenance for the host artefacts, signed via Sigstore by GitHub's OIDC.
+    # Verify with: gh attestation verify lockstep-host-linux-x86_64.tar.gz -R <owner>/<repo>
+    name: host artefacts + build provenance
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [hygiene, c-host, python]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup-host
+        with: {python: "false"}
+      - run: make core PY=python3
+      - name: reproducible tarball (sorted, fixed mtime/owner)
+        run: |
+          tar --sort=name --mtime="@${SOURCE_DATE_EPOCH}" --owner=0 --group=0 --numeric-owner \
+              -czf lockstep-host-linux-x86_64.tar.gz -C build host
+          sha256sum lockstep-host-linux-x86_64.tar.gz | tee lockstep-host.sha256
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: lockstep-host-linux-x86_64.tar.gz
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lockstep-host-linux-x86_64
+          path: |
+            lockstep-host-linux-x86_64.tar.gz
+            lockstep-host.sha256

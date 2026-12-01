@@ -1,0 +1,486 @@
+{
+ "schema": "lockstep/recgate-summary/v1",
+ "env": "HOST",
+ "note": "[HOST] pre-registered (evalx/preregistration_v2.yaml) conformal recoverability gate vs the clock on fresh pools; every value re-derives from its source (make verify)",
+ "entries": [
+  {
+   "id": "rg_claim",
+   "group": "recoverability gate",
+   "label": "pre-registered verdict (preregistration_v2 claim_rule), detectors_test2",
+   "value": "gate_a10 wins per ask (net rescue per ask CI > 0) but FAILS the 15% rescue guard: not a win",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.claim"
+   }
+  },
+  {
+   "id": "rg_beats_clock",
+   "group": "recoverability gate",
+   "label": "gate_a10 beats the clock (primary test wins AND 15% rescue guard holds)",
+   "value": false,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.beats_clock"
+   }
+  },
+  {
+   "id": "rg_gate_net_rescue_per_ask",
+   "group": "recoverability gate",
+   "label": "gate_a10 (alpha 0.10): net rescues per ask, test2",
+   "value": 0.7156862745098039,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.gate.net_rescue_per_ask"
+   }
+  },
+  {
+   "id": "rg_clock_net_rescue_per_ask",
+   "group": "recoverability gate",
+   "label": "clock (same deadline D*): net rescues per ask, test2",
+   "value": 0.54,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.clock.net_rescue_per_ask"
+   }
+  },
+  {
+   "id": "rg_diff_net_point",
+   "group": "recoverability gate",
+   "label": "gate_a10 minus clock, net rescues per ask (point)",
+   "value": 0.1756862745098039,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.diff_net_rescue_per_ask.point"
+   }
+  },
+  {
+   "id": "rg_diff_net_ci95",
+   "group": "recoverability gate",
+   "label": "gate_a10 minus clock, net rescues per ask: paired-bootstrap 95% CI (primary test)",
+   "value": [
+    0.11370987696834503,
+    0.24330087720498675
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.diff_net_rescue_per_ask.ci95"
+   }
+  },
+  {
+   "id": "rg_primary_wins",
+   "group": "recoverability gate",
+   "label": "primary test: CI lower bound > 0",
+   "value": true,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.diff_net_rescue_per_ask.wins"
+   }
+  },
+  {
+   "id": "rg_guard_ratio",
+   "group": "recoverability gate",
+   "label": "rescues(gate_a10) / rescues(clock)",
+   "value": 0.9024390243902439,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.rescue_guard.ratio"
+   }
+  },
+  {
+   "id": "rg_guard_ratio_ci95",
+   "group": "recoverability gate",
+   "label": "rescue ratio, paired-bootstrap 95% CI (guard: lower bound >= 0.85)",
+   "value": [
+    0.8260869565217391,
+    0.9701602282704127
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.rescue_guard.ratio_ci95"
+   }
+  },
+  {
+   "id": "rg_guard_holds",
+   "group": "recoverability gate",
+   "label": "15% rescue guard holds",
+   "value": false,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.rescue_guard.holds"
+   }
+  },
+  {
+   "id": "rg_gate_asks",
+   "group": "recoverability gate",
+   "label": "gate_a10 asks, test2",
+   "value": 102,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.gate.n_asks"
+   }
+  },
+  {
+   "id": "rg_clock_asks",
+   "group": "recoverability gate",
+   "label": "clock asks, test2",
+   "value": 150,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.clock.n_asks"
+   }
+  },
+  {
+   "id": "rg_gate_rescues",
+   "group": "recoverability gate",
+   "label": "gate_a10 rescues, test2",
+   "value": 74,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.gate.rescues"
+   }
+  },
+  {
+   "id": "rg_clock_rescues",
+   "group": "recoverability gate",
+   "label": "clock rescues, test2",
+   "value": 82,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.clock.rescues"
+   }
+  },
+  {
+   "id": "rg_gate_harms",
+   "group": "recoverability gate",
+   "label": "gate_a10 harms, test2",
+   "value": 1,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.gate.harms"
+   }
+  },
+  {
+   "id": "rg_clock_harms",
+   "group": "recoverability gate",
+   "label": "clock harms, test2",
+   "value": 1,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.clock.harms"
+   }
+  },
+  {
+   "id": "rg_asks_saved",
+   "group": "recoverability gate",
+   "label": "asks saved by the gate (clock asks - gate asks)",
+   "value": 48,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.asks_saved"
+   }
+  },
+  {
+   "id": "rg_rescues_lost",
+   "group": "recoverability gate",
+   "label": "clock rescues on episodes the gate vetoed (rescues lost)",
+   "value": 9,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.rescues_lost"
+   }
+  },
+  {
+   "id": "rg_success_gate",
+   "group": "recoverability gate",
+   "label": "success rate with gate_a10 (Wilson 95%)",
+   "value": {
+    "k": 538,
+    "n": 600,
+    "rate": 0.8966666666666666,
+    "wilson95": [
+     0.869733872677243,
+     0.9185525111852211
+    ]
+   },
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.success_gate"
+   }
+  },
+  {
+   "id": "rg_success_clock",
+   "group": "recoverability gate",
+   "label": "success rate with the clock (Wilson 95%)",
+   "value": {
+    "k": 546,
+    "n": 600,
+    "rate": 0.91,
+    "wilson95": [
+     0.8844172269988464,
+     0.9303661781699191
+    ]
+   },
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.success_clock"
+   }
+  },
+  {
+   "id": "rg_precision_gate",
+   "group": "recoverability gate",
+   "label": "useful-ask precision, gate_a10 (rescues / asks, Wilson 95%)",
+   "value": {
+    "k": 74,
+    "n": 102,
+    "rate": 0.7254901960784313,
+    "wilson95": [
+     0.6318943708450752,
+     0.8027179305398532
+    ]
+   },
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.useful_precision_gate"
+   }
+  },
+  {
+   "id": "rg_precision_clock",
+   "group": "recoverability gate",
+   "label": "useful-ask precision, clock (rescues / asks, Wilson 95%)",
+   "value": {
+    "k": 82,
+    "n": 150,
+    "rate": 0.5466666666666666,
+    "wilson95": [
+     0.4668277632715898,
+     0.6241750139207229
+    ]
+   },
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.useful_precision_clock"
+   }
+  },
+  {
+   "id": "rg_mcnemar",
+   "group": "recoverability gate",
+   "label": "exact McNemar, per-episode final outcome gate_a10 vs clock",
+   "value": {
+    "b": 9,
+    "c": 1,
+    "p_exact": 0.021484375,
+    "b_means": "clock success & gate failure",
+    "c_means": "gate success & clock failure"
+   },
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.mcnemar_vs_clock"
+   }
+  },
+  {
+   "id": "rg_cost_gate",
+   "group": "recoverability gate",
+   "label": "total cost gate_a10 at c_ask = 0.05 (reset-equivalents, 600 episodes)",
+   "value": 67.1,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.cost.total_gate"
+   }
+  },
+  {
+   "id": "rg_cost_clock",
+   "group": "recoverability gate",
+   "label": "total cost clock at c_ask = 0.05",
+   "value": 61.5,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.cost.total_clock"
+   }
+  },
+  {
+   "id": "rg_cost_diff_ci95",
+   "group": "recoverability gate",
+   "label": "per-episode cost difference gate - clock, paired-bootstrap 95% CI",
+   "value": [
+    0.00033333333333333826,
+    0.019835416666666647
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.cost.per_episode_diff_ci95"
+   }
+  },
+  {
+   "id": "rg_breakeven_c_ask",
+   "group": "recoverability gate",
+   "label": "break-even ask cost c_ask*: the gate is cheaper in total iff c_ask > c_ask*",
+   "value": 0.16666666666666666,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.breakeven.c_star"
+   }
+  },
+  {
+   "id": "rg_breakeven_c_ask_ci95",
+   "group": "recoverability gate",
+   "label": "break-even c_ask*, paired-bootstrap 95% CI",
+   "value": [
+    0.05555555555555555,
+    0.2916666666666667
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.breakeven.c_star_ci95"
+   }
+  },
+  {
+   "id": "rg_needs_reset",
+   "group": "recoverability gate",
+   "label": "NEEDS_RESET incidents (vetoed asks) on test2",
+   "value": 48,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.needs_reset.count"
+   }
+  },
+  {
+   "id": "rg_needs_reset_wrong",
+   "group": "recoverability gate",
+   "label": "NEEDS_RESET incidents the clock's executed ask would have rescued",
+   "value": 9,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.needs_reset.clock_would_rescue"
+   }
+  },
+  {
+   "id": "rg_veto_rate_rescued",
+   "group": "recoverability gate",
+   "label": "share of clock-rescued test2 episodes the gate vetoed (alpha-bound check, Wilson 95%)",
+   "value": {
+    "k": 9,
+    "n": 82,
+    "rate": 0.10975609756097561,
+    "wilson95": [
+     0.058827144761389186,
+     0.19561236641137209
+    ]
+   },
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a10.veto_rate_clock_rescued"
+   }
+  },
+  {
+   "id": "rg_D_star",
+   "group": "recoverability gate",
+   "label": "deadline D* (the clock's own, calibrated on cal2 for ask rate <= 0.25)",
+   "value": 100,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frozen.D_star"
+   }
+  },
+  {
+   "id": "rg_q_alpha10",
+   "group": "recoverability gate",
+   "label": "conformal threshold q_0.10 (logit, cross-fitted train scores)",
+   "value": 2.74296498298645,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frozen.q_by_alpha.a010.q"
+   }
+  },
+  {
+   "id": "rg_selected_cal2",
+   "group": "recoverability gate",
+   "label": "detector the unchanged selection rule picks on cal2 (gate shipped by default only if gate_a10)",
+   "value": "gate_a10",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "selection.selected"
+   }
+  },
+  {
+   "id": "rg_a05_net_rescue_per_ask",
+   "group": "recoverability gate",
+   "label": "gate_a05 (secondary, alpha 0.05): net rescues per ask, test2",
+   "value": 0.6902654867256637,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a05.gate.net_rescue_per_ask"
+   }
+  },
+  {
+   "id": "rg_a05_diff_net_ci95",
+   "group": "recoverability gate",
+   "label": "gate_a05 minus clock, net rescues per ask, 95% CI",
+   "value": [
+    0.09801651043384044,
+    0.20888118697042946
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a05.diff_net_rescue_per_ask.ci95"
+   }
+  },
+  {
+   "id": "rg_a05_rescues_lost",
+   "group": "recoverability gate",
+   "label": "gate_a05 rescues lost",
+   "value": 3,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a05.rescues_lost"
+   }
+  },
+  {
+   "id": "rg_a05_needs_reset",
+   "group": "recoverability gate",
+   "label": "gate_a05 NEEDS_RESET incidents",
+   "value": 37,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "primary.gate_a05.needs_reset.count"
+   }
+  }
+ ]
+}

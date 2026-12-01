@@ -1,0 +1,40 @@
+{
+ "file": "ml/artifacts/v2_control/extra_demos.npz",
+ "sha256": "52a8d589faff01f9d690f93a71e51d301c99f2d71d0b6db9fe17a451c7434f7d",
+ "provenance": {
+  "kind": "oracle_demos",
+  "dist": "perturbed",
+  "dart_sigma": 0.01,
+  "seed0": 150000,
+  "n_episodes": 44,
+  "n_steps": 3499,
+  "post_ticks": 10,
+  "horizon": 10,
+  "seeds_tried": 46,
+  "n_rejected": 2,
+  "rejected": [
+   {
+    "seed": 150009,
+    "reason": "cube_not_in_target(dist=0.1053m)"
+   },
+   {
+    "seed": 150041,
+    "reason": "cube_fell_off_table"
+   }
+  ],
+  "mean_regrasps": 0.13636363636363635,
+  "kept_still_success_after_post": 41,
+  "mean_ep_len": 79.52272727272727,
+  "label": "clean oracle label (Oracle.act_with_label), executed = label + DART noise",
+  "input": "ml.ref_forward.obs_to_input (CONTRACTS \u00a75 25-d)",
+  "cmd": "python ml/retrain.py --base ml/artifacts/v1 --episodes build/evalx/interventions --verdicts build/evalx/interventions/verdicts.json --name v2 --control v2_control",
+  "wall_s": 9.0,
+  "env": "HOST",
+  "python": "3.12.8",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "machine": "arm64",
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "mujoco": "4.0.1"
+ }
+}

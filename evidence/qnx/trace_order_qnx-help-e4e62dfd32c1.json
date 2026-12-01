@@ -1,0 +1,102 @@
+{
+ "anchors": {
+  "help_replied": 1868,
+  "help_send": 1862,
+  "policy_ready": 1866,
+  "policy_reply_blocked": 1863,
+  "takeover_resolve": 1865,
+  "takeover_take": 1864
+ },
+ "arch": "x86_64",
+ "checks": {
+  "help_replied_after_resolve": true,
+  "help_send_seen": true,
+  "policy_reply_blocked_after_help_send": true,
+  "policy_stays_reply_blocked_until_resolve": true,
+  "policy_wakes_after_resolve": true,
+  "resolve_after_takeover": true,
+  "takeover_after_block": true
+ },
+ "env": "QNX",
+ "events": [
+  {
+   "actor": "policy",
+   "event": "RUNNING",
+   "i": 1859,
+   "thread": 1
+  },
+  {
+   "actor": "policy",
+   "event": "READY",
+   "i": 1860,
+   "thread": 1
+  },
+  {
+   "actor": "policy",
+   "event": "RUNNING",
+   "i": 1861,
+   "thread": 1
+  },
+  {
+   "actor": "user_event",
+   "event": "ls:help_send",
+   "i": 1862
+  },
+  {
+   "actor": "policy",
+   "event": "REPLY",
+   "i": 1863,
+   "thread": 1
+  },
+  {
+   "actor": "user_event",
+   "event": "ls:takeover_take",
+   "i": 1864
+  },
+  {
+   "actor": "user_event",
+   "event": "ls:takeover_resolve",
+   "i": 1865
+  },
+  {
+   "actor": "policy",
+   "event": "READY",
+   "i": 1866,
+   "thread": 1
+  },
+  {
+   "actor": "policy",
+   "event": "RUNNING",
+   "i": 1867,
+   "thread": 1
+  },
+  {
+   "actor": "user_event",
+   "event": "ls:help_replied",
+   "i": 1868
+  },
+  {
+   "actor": "policy",
+   "event": "READY",
+   "i": 1869,
+   "thread": 1
+  },
+  {
+   "actor": "policy",
+   "event": "RUNNING",
+   "i": 1870,
+   "thread": 1
+  },
+  {
+   "actor": "policy",
+   "event": "READY",
+   "i": 1871,
+   "thread": 1
+  }
+ ],
+ "incident": "qnx-help-e4e62dfd32c1",
+ "label": "[QNX]",
+ "n_events_total": 2284,
+ "schema": "lockstep/trace-order/v1",
+ "source": "tracelogger ring (-r) + TraceEvent(_NTO_TRACE_INSERTUSRSTREVENT) markers; rendered on the target by traceprinter with a format string without timestamps; ORDER ONLY"
+}

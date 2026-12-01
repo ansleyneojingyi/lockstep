@@ -1,0 +1,22 @@
+[
+ {
+  "tick": 342,
+  "type": "HELP",
+  "detail": {
+   "score_w": 0.047277674078941345,
+   "frame0_tick": 0,
+   "latency_ticks": 29,
+   "ask_index": 1
+  }
+ },
+ {
+  "tick": 342,
+  "type": "FORK",
+  "detail": {
+   "K": 8,
+   "alone_success": 8,
+   "help_success": 8,
+   "ghost_start_tick": 342
+  }
+ }
+]

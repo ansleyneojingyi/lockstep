@@ -1,0 +1,36 @@
+{
+ "faults": [
+  {
+   "k": 3,
+   "kind": "tracker_latency",
+   "tick": 68,
+   "ticks": 13
+  }
+ ],
+ "id": "sha256:b030ee53ba0fa9f9206b5240ed3bec2cdb02232eb2bed66389f1ca59dcc590ca",
+ "name": "perturbed-400120",
+ "perturbations": [
+  {
+   "duration_ticks": 2,
+   "force": [
+    0.719330288063436,
+    -0.6115046617489871,
+    0.0
+   ],
+   "kind": "push",
+   "target": "cube",
+   "tick": 54
+  }
+ ],
+ "provenance": {
+  "source": "synthetic"
+ },
+ "schema": "lockstep/scenario-card/v1",
+ "sim": {
+  "seed": 400120
+ },
+ "split": "perturbed",
+ "tags": [
+  "synthetic"
+ ]
+}

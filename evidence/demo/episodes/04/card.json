@@ -1,0 +1,44 @@
+{
+ "faults": [
+  {
+   "kind": "tracker_dropout",
+   "tick": 118,
+   "ticks": 6
+  }
+ ],
+ "id": "sha256:4d0b5dc3c5a9ae080e756775c7ea7d365dd4a359d65d45e764de4a1c79817e60",
+ "name": "perturbed-400123",
+ "perturbations": [
+  {
+   "kind": "cube_nudge",
+   "tick": 66,
+   "velocity": [
+    0.14891813426553463,
+    0.14874947370271974,
+    0.0
+   ]
+  },
+  {
+   "duration_ticks": 2,
+   "force": [
+    0.19394205002946677,
+    0.37204788049608134,
+    0.0
+   ],
+   "kind": "push",
+   "target": "cube",
+   "tick": 89
+  }
+ ],
+ "provenance": {
+  "source": "synthetic"
+ },
+ "schema": "lockstep/scenario-card/v1",
+ "sim": {
+  "seed": 400123
+ },
+ "split": "perturbed",
+ "tags": [
+  "synthetic"
+ ]
+}

@@ -1,0 +1,156 @@
+# Lockstep EVAL pre-registration (owner: EVAL). Frozen BEFORE the final evaluation run:
+# `python -m evalx.run prereg` writes evidence/eval/prereg.lock.json with the sha256 of this file; every later
+# stage refuses to run (release gate = INVALID) if this file no longer matches the lock.
+# All results are [HOST] (in-process So101Env + C MLP + C gate via lspy). No QNX timing anywhere.
+schema: lockstep/eval-prereg/v1
+env: HOST
+
+models:
+  v1: ml/artifacts/v1                 # baseline (ML)
+  v2: ml/artifacts/v2                 # release candidate (ML, HG-DAgger + Sirius weighting)
+  control: ml/artifacts/v2_control    # data-matched control (ML)
+  # evalx_v2 / evalx_control: retrained by evalx.retrain from EVAL-verdict-keyed interventions (ablation)
+policy_side_clip_to_joint_limits: true   # EVAL-1; the as-built (no clip) result is reported separately
+
+seed_pools:                     # disjoint from ML's pools (100k train, 150k extra, 200k val, 250k cal, 300k intervene, 400k eval)
+  detectors_cal: 500000         # threshold/budget calibration for every detector (shadow, no help)
+  detectors_test: 510000        # detector table (shadow, no help)
+  incidents_seen: 610000        # deployed v1 runs whose interventions feed evalx retrain ("seen" incidents)
+  incidents_heldout: 620000     # deployed v1 runs never used for training ("held-out" incidents)
+  card_seeds: 700000            # 10 seeds per card: 700000..700009
+  iid_nominal: 710000           # paired v1/v2 regression on fresh nominal cards
+  iid_perturbed: 720000         # paired v1/v2 regression on fresh perturbed cards
+  falsifier: 800000             # CEM / uniform falsification
+  help_train: 530000            # HELP-IQ: training episodes for learned help heads (nominal 530000.., perturbed 535000..)
+  fork_noise_key: 0xF0C         # fork k reseeds the tracker-noise RNG with PCG64([seed, tick, k, branch, key])
+
+sizes:
+  detectors_cal: {nominal: 150, perturbed: 150}
+  detectors_test: {nominal: 300, perturbed: 300}
+  incidents_seen: 200           # perturbed
+  incidents_heldout: 150        # perturbed
+  iid_nominal: 200
+  iid_perturbed: 200
+  seeds_per_card: 10
+  falsifier_budget: 500         # simulations per search method
+  max_cards_per_split: 20
+
+deployed_help:                  # what an ask does in deployed runs and in branch B of every fork
+  threshold: calib.json         # ML's conformal threshold (alpha 0.1), 3-tick windowed score, refractory 20
+  human_latency_ticks: [10, 40] # 0.5..2 s @20 Hz, uniform integer, seeded per (seed, ask)
+  takeover_ticks: 40            # scripted oracle (sim.oracle) streams CMDs for 2 s, then RESOLVE(RESUME)
+
+ghost_fork:
+  checkpoint_every_ticks: 10
+  K: 8
+  K_expanded: 32                # if the verdict is ambiguous at K
+  tau: 0.5
+  verdict_quantiles: [0.05, 0.95]   # Jeffreys Beta(k+1/2, K-k+1/2)
+  recoverable_quantile: 0.25        # checkpoint recoverable iff Q_0.25[Beta] >= tau (RESCUE)
+  rules: |
+    UNNECESSARY  if Q05(p_alone) >= tau
+    JUSTIFIED    if Q95(p_alone) <  tau and Q05(p_help) >= tau
+    TOO_LATE     if Q95(p_alone) <  tau and Q95(p_help) <  tau
+    AMBIGUOUS    otherwise (after expanding K to 32)
+  horizon: latest checkpoint on the no-help trajectory that is recoverable (binary search, monotonicity assumed)
+
+detectors:
+  list: [ensemble, tide, knn, stall, no_progress, reversal, clock, random]
+  baselines: [clock, random]    # clock = fixed-step (RESCUE decoy, mandatory); random = rate-matched
+  budgets_asks_per_episode: [0.5, 1.0, 2.0]
+  headline_budget: 1.0
+  refractory_ticks: 20
+  window: 3
+  early_window_ticks: 40        # "early" AUROC uses the max score over ticks [0, 40)
+  timely: "ask tick <= recoverability horizon of a failing episode (RESCUE Timely)"
+  bootstrap: {n: 1000, seed: 20261201, paired: true, ci: [2.5, 97.5]}
+cost_model:                     # adapted from RESCUE (arXiv:2610.13516) Eq. 7-8, ask instead of stop-and-reset
+  unit: reset-equivalent (one failed attempt + reset = 1)
+  c_tick: 0.0025                # 1/400: a full time-out episode of execution costs 1 unit
+  c_ask: 0.05                   # human attention per ask
+  failure_retry: "A_pi = (c_tick * mean_ticks + (1 - p)) / p from the never-intervene calibration episodes"
+
+regression:
+  fixed: "v1 <= 0.3 and v2 >= 0.7 (success rate over 10 seeds of a card)"
+  regressed: "v1 >= 0.7 and v2 <= 0.3"
+  still_failing: "v1 <= 0.3 and v2 <= 0.3"
+  unchanged: otherwise
+  test: exact McNemar (two-sided) per card and per iid split; Benjamini-Hochberg q=0.05 across all tests
+  wilson: 95% Wilson score interval
+release_gate:
+  INVALID: "prereg hash mismatch | missing model or calibration | card id mismatch | replay fidelity < N/N | a card with < 10 seeds"
+  FAIL: "any card regressed | any BH-significant decrease (v2 worse) on a card or iid split"
+  PASS: "otherwise (fail-closed: any exception -> INVALID)"
+  known_bad: "v1 with out_mean shifted +0.35 rad on shoulder_lift and elbow_flex must FAIL"
+
+faults:
+  repeats: 20
+  runtime: host-shim (real rt_core / policy / console_cli / adversary processes + sim.bus_emulator over TCP)
+
+# ---------------------------------------------------------------------------------------------------------------
+# HELP-IQ addendum (2026-12-01, locked BEFORE any new detector was scored on detectors_cal/detectors_test).
+# Motivation (found in the first locked run): at 1 ask/episode the ensemble's timely precision was 0.16 vs the
+# fixed-step clock 0.61. Audit of the metric found two counterfactual flaws that apply to EVERY detector:
+#  F1 multi-counting: shadow precision credits every ask of an episode, but in deployment the first ask holds the
+#     robot and hands it to the human, so later shadow asks never happen as recorded. Detectors that re-ask in
+#     long (= failing, time-out) episodes - the clock asks at 100/201/302 - collect up to 3 credits per failure.
+#  F2 single-realisation credit: "timely" = the recorded run failed AND tick <= a horizon found by a monotone
+#     binary search; whether the ask actually changes the outcome is never measured at the ask tick.
+# The original metric is kept unchanged (detectors.precision_at_budget) and reported next to the corrected one.
+help_iq:
+  candidates: [ensemble, tide, knn, stall, no_progress, reversal, risk, risk_notime, askvalue, askvalue_notime, clock, random]
+  # learned heads: tiny ReLU MLP on f_t = [normalised policy input x_t (25), t/400, log1p(windowed ensemble score)]
+  #   risk      label = episode failed (every tick; SAFE arXiv:2506.09937 / ThriftyDAgger arXiv:2109.08273 risk)
+  #   askvalue  label = episode failed AND held ask + oracle from t recovers (ghost fork probes, see below)
+  #   *_notime  same head without the t/400 input (shows what state adds beyond elapsed time)
+  # trained ONLY on help_train episodes; hyper-parameters fixed here, not tuned on cal/test.
+  train_sizes: {nominal: 300, perturbed: 300}
+  label_every_ticks: 20         # branch-B probes every 20 ticks on failing train episodes (no monotonicity assumed)
+  label_K: 4
+  head: {hidden: [32, 32], epochs: 60, lr: 0.003, weight_decay: 0.0001, seed: 0, window: 3}
+  # corrected metric = counterfactual FIRST-ASK evaluation (fixes F1, F2), applied identically to all detectors:
+  #   each detector asks at most once per episode (first crossing; clock = deadline: ask at tick D if still running;
+  #   random = first Bernoulli firing). The ask is EXECUTED counterfactually: restore the shadow run at the ask
+  #   tick and roll out branch B (held for latency ~ U{10..40} from PCG64([seed, tick, 0, 7, key]), 40-tick oracle
+  #   takeover, resume, no further asks) with the ORIGINAL noise stream (common random numbers vs the recorded
+  #   no-help run). Outcome of an episode = branch-B success if asked, else the recorded success.
+  first_ask:
+    budgets_ask_rate: [0.1, 0.25, 0.5]   # fraction of episodes with an ask, calibrated on detectors_cal
+    headline_budget: 0.25                 # ~ failure rate of v1 (0.21) plus slack
+    metrics: [success_rate, delta_success_vs_never, rescues, harms, useful_ask_precision, net_rescue_per_ask]
+    useful_ask: "asked episode whose recorded no-help run failed and whose branch-B run succeeded (rescue)"
+    harm: "asked episode whose recorded no-help run succeeded and whose branch-B run failed"
+    bootstrap: {n: 1000, seed: 20261202, paired: true, ci: [2.5, 97.5]}
+  selection: "the shipped detector is the candidate with the highest net_rescue_per_ask at the headline budget on
+    detectors_CAL (never test); ties -> simpler. Test numbers are reported for every candidate, whatever they are."
+
+# ---------------------------------------------------------------------------------------------------------------
+# EVAL-2 hybrid addendum (2026-12-01). Appended and re-locked (`python -m evalx.run prereg --relock`) BEFORE any
+# hybrid detector was scored on detectors_cal or detectors_test, and before the full INTEG-1 re-run (`evalx.run all
+# --force`, every stage, current data-derived gate library; each stage output records `gate_cfg_sha256`).
+# Motivation (HELP-IQ, previous run): at ask rate 0.25 the deadline/clock had the highest point estimate of net
+# rescues per ask, and at ask rate 0.1 the askvalue head was the only useful detector (a deadline cannot ask that
+# rarely). A hybrid can, in principle, take both. Nothing below was tuned on test.
+help_iq_hybrid:
+  candidates: [deadline_or_askvalue, deadline_or_risk]
+  # rule: ask at the FIRST tick where (head logit > thr) OR (task tick >= D, task still running); the deadline part
+  # fires at most once per task. In the first-ask protocol the ask tick is min(first head crossing, D).
+  deadline_grid: [100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 375, null]   # null = no deadline (pure head)
+  calibration: "for each budget and each D: thr = the head threshold that keeps the cal ask rate <= budget given that
+    every cal episode still running at D is asked (D infeasible if those alone exceed the budget)"
+  d_selection: "for each budget, the D with the highest net_rescue_per_ask on detectors_CAL (first asks executed
+    counterfactually on cal, same protocol as help_iq.first_ask); ties -> larger D (null counts as largest)"
+  evaluation: "test split, corrected first-ask metric, ask rates 0.1/0.25/0.5, paired bootstrap (help_iq.first_ask
+    .bootstrap) with differences vs clock and vs random - identical to every other candidate"
+  shipping: "the help_iq selection rule is applied unchanged to the extended runtime candidate set {ensemble, risk,
+    risk_notime, askvalue, askvalue_notime, deadline_or_askvalue, deadline_or_risk} on CAL at the headline budget
+    (ties -> simpler: ensemble < pure heads < hybrids). If a hybrid is selected it ships as help_head.lsh in the
+    LSHELP02 format (same file name; core/help_head.c + runtime/policy_main.c apply the identical rule); otherwise
+    the selected pure head ships as LSHELP01. The test result is reported either way."
+  caveat: "D is chosen on cal outcomes (one extra degree of freedom vs pure heads), so cal numbers of hybrids are
+    optimistic; only test numbers are reported as results."
+faults_policy_launch: "INTEG-1/EVAL-2: every fault-matrix row launches build/host/policy with --calib
+  ml/artifacts/v1/calib.json, so the shipped help detector (help_head.lsh next to it) is loaded exactly as deployed.
+  Rows that must provoke an ask (help_held_until_resolve, death_while_held) additionally pass --help-head with a
+  copy of the shipped head whose threshold is -1e30 (test double, written to build/evalx/faults/), because a
+  calibrated detector does not ask on demand."

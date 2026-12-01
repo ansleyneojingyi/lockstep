@@ -1,0 +1,65 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube fell off table (push-cube, tracker-latency) seed 610049",
+ "tags": [
+  "cube-fell",
+  "from-incident",
+  "push-cube",
+  "tracker-latency",
+  "verdict-too_late"
+ ],
+ "split": "seen",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "seen-610049",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "8011e2bf4d4449ce3963c9b67c6ea8f123ef8b50044ed44466df3eb98f267d0c"
+ },
+ "sim": {
+  "seed": 610049,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.15451512428622774,
+    -0.11019969092983384
+   ],
+   "cube_yaw": -0.17613272701740418,
+   "target": [
+    0.16746413070880795,
+    0.04796526436875307
+   ],
+   "cube_half": 0.01281564356280413,
+   "cube_mass": 0.02452351400982908,
+   "friction_jitter": 1.1194694056270418
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 10,
+   "kind": "push",
+   "target": "cube",
+   "force": [
+    0.5679878091910839,
+    0.5438327677158673,
+    0.0
+   ],
+   "duration_ticks": 3
+  }
+ ],
+ "faults": [
+  {
+   "tick": 83,
+   "kind": "tracker_latency",
+   "k": 2,
+   "ticks": 19
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:617e60f2621b91602b83cfae913486cc057c1c083ba38b0cfce0431fba64b3cc"
+}

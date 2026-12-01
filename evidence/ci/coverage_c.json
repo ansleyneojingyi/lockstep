@@ -1,0 +1,120 @@
+{
+ "env": "HOST",
+ "files": {
+  "core/chain.c": {
+   "summary": {
+    "covered_lines": 135,
+    "num_statements": 135,
+    "percent_1dp": 100.0
+   }
+  },
+  "core/gate.c": {
+   "summary": {
+    "covered_lines": 309,
+    "num_statements": 312,
+    "percent_1dp": 99.0
+   }
+  },
+  "core/help_head.c": {
+   "summary": {
+    "covered_lines": 120,
+    "num_statements": 130,
+    "percent_1dp": 92.3
+   }
+  },
+  "core/ls_api.c": {
+   "summary": {
+    "covered_lines": 5,
+    "num_statements": 7,
+    "percent_1dp": 71.4
+   }
+  },
+  "core/ls_math.h": {
+   "summary": {
+    "covered_lines": 43,
+    "num_statements": 43,
+    "percent_1dp": 100.0
+   }
+  },
+  "core/mlp.c": {
+   "summary": {
+    "covered_lines": 110,
+    "num_statements": 119,
+    "percent_1dp": 92.4
+   }
+  },
+  "core/sha256.c": {
+   "summary": {
+    "covered_lines": 66,
+    "num_statements": 66,
+    "percent_1dp": 100.0
+   }
+  },
+  "core/sts_proto.c": {
+   "summary": {
+    "covered_lines": 137,
+    "num_statements": 142,
+    "percent_1dp": 96.5
+   }
+  },
+  "core/temporal_ens.c": {
+   "summary": {
+    "covered_lines": 171,
+    "num_statements": 176,
+    "percent_1dp": 97.2
+   }
+  },
+  "runtime/console_cli.c": {
+   "summary": {
+    "covered_lines": 76,
+    "num_statements": 132,
+    "percent_1dp": 57.6
+   }
+  },
+  "runtime/plat_bus.c": {
+   "summary": {
+    "covered_lines": 47,
+    "num_statements": 60,
+    "percent_1dp": 78.3
+   }
+  },
+  "runtime/plat_posix.c": {
+   "summary": {
+    "covered_lines": 316,
+    "num_statements": 329,
+    "percent_1dp": 96.0
+   }
+  },
+  "runtime/policy_main.c": {
+   "summary": {
+    "covered_lines": 196,
+    "num_statements": 230,
+    "percent_1dp": 85.2
+   }
+  },
+  "runtime/rt_core_main.c": {
+   "summary": {
+    "covered_lines": 369,
+    "num_statements": 411,
+    "percent_1dp": 89.8
+   }
+  },
+  "runtime/sts_link.c": {
+   "summary": {
+    "covered_lines": 81,
+    "num_statements": 87,
+    "percent_1dp": 93.1
+   }
+  }
+ },
+ "lang": "C",
+ "platform": "Darwin-arm64",
+ "schema": "lockstep/coverage-report/v1",
+ "scope": "lines in core/*.{c,h} and runtime/*.{c,h}; union over every compiled unit, never-run units at 0% (C suites + pytest-driven binaries and the ctypes library)",
+ "tool": "clang --coverage + llvm-cov gcov (Apple LLVM version 21.0.0)",
+ "totals": {
+  "covered_lines": 2181,
+  "num_statements": 2379,
+  "percent_1dp": 91.7
+ }
+}

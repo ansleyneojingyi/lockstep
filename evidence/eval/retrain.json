@@ -1,0 +1,37 @@
+{
+ "dataset": {
+  "dir": "build/evalx/interventions",
+  "n_episodes": 200,
+  "n_asks": 99,
+  "verdicts": {
+   "JUSTIFIED": 45,
+   "UNNECESSARY": 8,
+   "TOO_LATE": 41,
+   "AMBIGUOUS": 5
+  },
+  "ml_retrain_cmd": "python -m ml.retrain --base ml/artifacts/v1 --episodes build/evalx/interventions --verdicts build/evalx/interventions/verdicts.json --name v2 --control v2_control"
+ },
+ "trained": {
+  "cmd": "python -m ml.retrain --base ml/artifacts/v1 --episodes build/evalx/interventions --verdicts build/evalx/interventions/verdicts.json --name v2 --control v2_control",
+  "v2_lsw_sha256": "ce10ea09fe0b6da70fa160ecaa34f8f9eb46b3b261c767ab4c7c6a8b3f996814",
+  "control_lsw_sha256": "8708d58f89b0ab8f7d789aed20f501a7264599804def7eaa013150ac45ec6ae6",
+  "intervention_stats": {
+   "episodes": 200,
+   "correction_ticks": 3374,
+   "robot_ticks": 16362,
+   "robot_ticks_zeroed": 874,
+   "dropped_insane": 823,
+   "verdicts": {
+    "UNNECESSARY": 8,
+    "JUSTIFIED": 45,
+    "TOO_LATE": 41,
+    "AMBIGUOUS": 5
+   },
+   "verdict_source": {
+    "evalx": 99
+   }
+  }
+ },
+ "env": "HOST",
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4"
+}

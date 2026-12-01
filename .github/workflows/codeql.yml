@@ -1,0 +1,56 @@
+# CodeQL static analysis (GitHub code scanning) for the C core/runtime and the Python tooling. No QNX bits:
+# the C is analysed through the repo's real host build (`make core`: core/ + runtime/, the same sources qnx/build.sh
+# cross-compiles with qcc), traced by CodeQL's manual build mode. Python needs no build.
+name: codeql
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "41 4 * * 1"     # weekly, Monday 04:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: CodeQL (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write    # upload SARIF to code scanning
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {language: c-cpp,  build-mode: manual}
+          - {language: python, build-mode: none}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: github/codeql-action/init@1fc58d04a4d4374f921bdac573c3811c240f9c26 # v4.39.2
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+          queries: security-and-quality
+          config: |
+            paths-ignore:
+              - third_party
+              - web
+              - build
+      - if: matrix.build-mode == 'manual'
+        name: system packages (clang, make)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends clang make
+      - if: matrix.build-mode == 'manual'
+        name: real host build (core/ + runtime/ via make core), traced by CodeQL
+        run: make core PY=python3 CC=clang
+      - uses: github/codeql-action/analyze@1fc58d04a4d4374f921bdac573c3811c240f9c26 # v4.39.2
+        with:
+          category: "/language:${{ matrix.language }}"

@@ -1,0 +1,29 @@
+{
+ "env": "HOST",
+ "items": [
+  {
+   "env": "HOST",
+   "id": "coverage_py_lines_pct",
+   "label": "[HOST] Python line coverage under `make coverage` (scope: see the source report)",
+   "source": {
+    "file": "evidence/ci/coverage_py.json",
+    "path": "totals.percent_1dp"
+   },
+   "unit": "%",
+   "value": 51.7
+  },
+  {
+   "env": "HOST",
+   "id": "coverage_c_lines_pct",
+   "label": "[HOST] C line coverage under `make coverage` (scope: see the source report)",
+   "source": {
+    "file": "evidence/ci/coverage_c.json",
+    "path": "totals.percent_1dp"
+   },
+   "unit": "%",
+   "value": 91.7
+  }
+ ],
+ "note": "Written by `make coverage EVIDENCE=1` (tools/coverage.py). Each item declares its raw source like evidence/summary.json; `make verify` re-derives it and recomputes the percentage from the line counts. [HOST] only.",
+ "schema": "lockstep/coverage/v1"
+}

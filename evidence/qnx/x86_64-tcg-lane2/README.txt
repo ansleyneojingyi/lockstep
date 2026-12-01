@@ -1,0 +1,1 @@
+PRE-FIX, SUPERSEDED. Image built with --secpol=no before QNX-SEC-1 (custom ability created with default domains) and before the data-derived gate envelope (core/so101_limits.h). Its outcomes are not current claims; current claims: evidence/qnx/x86_64-tcg-secure/ and evidence/qnx/fault_matrix_qnx.json.

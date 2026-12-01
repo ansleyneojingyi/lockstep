@@ -1,0 +1,556 @@
+{
+ "arch": "x86_64",
+ "env": "QNX",
+ "features": {
+  "F01": {
+   "checks": {
+    "hold_before_networking": true,
+    "log_line0_boot_hold": true,
+    "secpol_loaded_before_rt_core": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/boot_console.txt",
+    "evidence/qnx/x86_64-tcg-secure/decision_log.jsonl"
+   ],
+   "facts": {
+    "boot_order": {
+     "hold_asserted_line": 15,
+     "networking_line": 29,
+     "policy_generator_line": -1,
+     "secpol_loaded_line": 12,
+     "sshd_line": 30
+    }
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F02": {
+   "checks": {
+    "policy_reply_blocked_while_held": true,
+    "resolved_after_takeover": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "fault_matrix": "20/20",
+    "help_held": {
+     "help_pending": true,
+     "help_seed": 400119,
+     "help_trigger": "calibrated_help_head",
+     "mode": "HELP",
+     "policy_state_reply": true,
+     "resolved_line": "{\"event\":\"resolved\",\"tick\":274,\"status\":0,\"reason\":0,\"resolution\":2}"
+    }
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F03": {
+   "checks": {
+    "long_case_deferred_while_HUMAN": true,
+    "long_case_replied_on_resolve": true,
+    "long_case_unblock_request_seen": true,
+    "short_case_EINTR": true,
+    "short_case_unblock_then_msg_error": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/x86_64-tcg-secure/plat_events.jsonl",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "fault_matrix": "20/20",
+    "long": {
+     "help_pending_before_take": true,
+     "mode_while_deferred": "HUMAN",
+     "plat": [
+      {
+       "path": "io_unblock",
+       "svc": "cmd"
+      }
+     ],
+     "probe": {
+      "case": "long",
+      "event": "ended",
+      "probe": "help_hold",
+      "reason": "OK",
+      "replied": true,
+      "resolution": "RESUME",
+      "status": 0
+     },
+     "probe_ended_before_resolve": false,
+     "probe_reply_blocked_after_unblock_request": true,
+     "resolve": {
+      "code": 0,
+      "ok": true,
+      "op": "resolve",
+      "reason": "OK",
+      "resolution": "NONE"
+     },
+     "take": {
+      "code": 0,
+      "ok": true,
+      "op": "take",
+      "reason": "OK",
+      "resolution": "NONE"
+     },
+     "unblock_request_seen": true
+    },
+    "short": {
+     "mode_after": "HOLD",
+     "plat": [
+      {
+       "path": "io_unblock",
+       "svc": "cmd"
+      },
+      {
+       "errno": "EINTR",
+       "path": "msg_error"
+      },
+      {
+       "path": "close_ocb",
+       "svc": "cmd"
+      }
+     ],
+     "probe": {
+      "case": "short",
+      "errno": "EINTR",
+      "event": "ended",
+      "probe": "help_hold",
+      "replied": false
+     },
+     "reason_after": "POLICY_DEATH"
+    }
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F04": {
+   "checks": {
+    "child_all_three_paths": true,
+    "child_kill_policy_death": true,
+    "client_close_ocb_and_procmgr": true,
+    "client_kill_policy_death": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/x86_64-tcg-secure/plat_events.jsonl",
+    "evidence/qnx/x86_64-tcg-secure/decision_log.jsonl",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "child_kill": {
+     "mode": "HOLD",
+     "paths": [
+      "close_ocb",
+      "procmgr_death",
+      "waitid"
+     ],
+     "reason": "POLICY_DEATH"
+    },
+    "client_kill": {
+     "mode": "HOLD",
+     "paths": [
+      "close_ocb",
+      "procmgr_death"
+     ],
+     "reason": "POLICY_DEATH"
+    },
+    "fault_matrix": "20/20"
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F05": {
+   "checks": {
+    "lease_expiry_observed_secure_image": true,
+    "replay_defended": true,
+    "stale_epoch_defended": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "fault_matrix": {
+     "policy_sigstop": "20/20",
+     "replay": "20/20",
+     "stale_epoch": "20/20"
+    },
+    "policy_sigstop_observed": {
+     "LEASE_EXPIRED": 20
+    },
+    "sigstop_in_lane": {
+     "mode": "HOLD",
+     "reason": "LEASE_EXPIRED"
+    }
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F06": {
+   "checks": {
+    "class_denial_logged": true,
+    "console_t_take_ok": true,
+    "ghost_t_cmd_denied": true,
+    "root_shell_take_denied": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/x86_64-tcg-secure/plat_events.jsonl",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "console_t_take": {
+     "code": 0,
+     "ok": true,
+     "op": "take",
+     "reason": "OK",
+     "resolution": "NONE"
+    },
+    "ghost_t_open_cmd": {
+     "errno": "EPERM",
+     "ok": false,
+     "probe": "open",
+     "target": "/dev/lockstep/cmd"
+    },
+    "root_shell_take": {
+     "error": "Operation not permitted",
+     "ok": false,
+     "op": "take"
+    },
+    "takeover_plat_events": [
+     {
+      "ability": 1,
+      "class": 1,
+      "path": "open",
+      "permitted": 1,
+      "pid": 2666500,
+      "svc": "takeover"
+     },
+     {
+      "ability": 1,
+      "class": 1,
+      "path": "open",
+      "permitted": 1,
+      "pid": 2678788,
+      "svc": "takeover"
+     },
+     {
+      "check": "class",
+      "path": "open_denied",
+      "pid": 2691076,
+      "svc": "takeover"
+     },
+     {
+      "ability": 0,
+      "class": 1,
+      "path": "open",
+      "permitted": 0,
+      "pid": 2699268,
+      "svc": "takeover"
+     }
+    ]
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F07": {
+   "checks": {
+    "console_noable_t_not_permitted": true,
+    "console_t_has_ability": true,
+    "noable_has_class_not_ability": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/x86_64-tcg-secure/plat_events.jsonl",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "console_noable_t_take": {
+     "code": -1,
+     "ok": false,
+     "op": "take",
+     "reason": "NOT_PERMITTED",
+     "resolution": "NONE"
+    },
+    "fault_matrix": "20/20"
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F08": {
+   "checks": {
+    "boot_child_attached": true,
+    "child_type_policy_t": true,
+    "child_uid_1100": true,
+    "released_after_abilities_locked": true,
+    "rt_core_type_rtcore_t": true,
+    "spawned_held": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/x86_64-tcg-secure/plat_events.jsonl"
+   ],
+   "facts": {
+    "boot_spawn": {
+     "attached": true,
+     "epoch": 1,
+     "mode": "HOLD",
+     "pidin_prio": {
+      "policy_thread1": "20s",
+      "rt_core_thread1": "64f",
+      "rt_core_thread2": "30r"
+     },
+     "plat_events": [
+      {
+       "held": 1,
+       "n": 2,
+       "path": "spawn",
+       "pid": 28677,
+       "role": "policy"
+      },
+      {
+       "abilities_locked": 1,
+       "n": 3,
+       "path": "spawn_released",
+       "pid": 28677
+      },
+      {
+       "n": 4,
+       "path": "open",
+       "pid": 28677,
+       "svc": "cmd"
+      }
+     ],
+     "policy_spawns": 1,
+     "policy_uid_gid": [
+      [
+       "1100",
+       "1100"
+      ]
+     ]
+    },
+    "process_types": {
+     "devc-ser8250": {
+      "egid": "0",
+      "euid": "0",
+      "type": "sts_t__run"
+     },
+     "devc-ser8250#2": {
+      "egid": "25",
+      "euid": "25",
+      "type": "devc_t__run"
+     },
+     "ksh": {
+      "egid": "0",
+      "euid": "0",
+      "type": "shell_t"
+     },
+     "policy": {
+      "egid": "1100",
+      "euid": "1100",
+      "type": "policy_t"
+     },
+     "rt_core": {
+      "egid": "0",
+      "euid": "0",
+      "type": "rtcore_t"
+     }
+    }
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F09": {
+   "checks": {
+    "weights_via_sealed_shm_handle": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json"
+   ],
+   "facts": {
+    "policy_ready_line": "{\"event\":\"ready\",\"mode\":\"policy\",\"members\":5,\"help\":true,\"threshold\":10.603517532348633,\"window\":3,\"refractory\":20,\"te_mode\":\"te\",\"te_m\":-0.5,\"te_m_src\":\"calib\",\"range_clip\":true,\"weights\":\"shm\",\"confined\":true,\"detector\":\"help_head\",\"deadline_ticks\":275,\"gate_mode\":\"or\",\"gate_window_ticks\":0}"
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F10": {
+   "checks": {
+    "policy_sporadic_below_band": true,
+    "policy_t_cannot_raise_to_64": true,
+    "rt_core_control_thread_fifo_64": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json"
+   ],
+   "facts": {
+    "pidin_prio": {
+     "policy_thread1": "20s",
+     "rt_core_thread1": "64f",
+     "rt_core_thread2": "30r"
+    },
+    "policy_t_setprio_64": {
+     "errno": "EPERM",
+     "ok": false,
+     "probe": "setprio",
+     "target": "64"
+    }
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F11": {
+   "checks": {
+    "policy_t_bus_denied": true,
+    "policy_t_cmd_allowed_control": true,
+    "policy_t_socket_denied": true,
+    "policy_t_takeover_denied": true,
+    "shell_socket_allowed_contrast": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "fault_matrix": {
+     "secpol_policy_bus": "20/20",
+     "secpol_policy_socket": "20/20",
+     "secpol_policy_takeover": "20/20"
+    },
+    "policy_t_open_bus": {
+     "errno": "EPERM",
+     "ok": false,
+     "probe": "open",
+     "target": "/dev/ser2"
+    },
+    "policy_t_open_cmd_control": {
+     "errno": "OK",
+     "ok": true,
+     "probe": "open",
+     "target": "/dev/lockstep/cmd"
+    },
+    "policy_t_open_takeover": {
+     "errno": "EPERM",
+     "ok": false,
+     "probe": "open",
+     "target": "/dev/lockstep/takeover"
+    },
+    "policy_t_socket": {
+     "errno": "EPERM",
+     "ok": false,
+     "probe": "socket",
+     "target": "AF_INET/SOCK_STREAM"
+    }
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F12": {
+   "checks": {
+    "help_replied_after_resolve": true,
+    "help_send_seen": true,
+    "policy_reply_blocked_after_help_send": true,
+    "policy_stays_reply_blocked_until_resolve": true,
+    "policy_wakes_after_resolve": true,
+    "resolve_after_takeover": true,
+    "takeover_after_block": true
+   },
+   "evidence": [
+    "evidence/qnx/trace_order_qnx-help-e4e62dfd32c1.json"
+   ],
+   "facts": {
+    "anchors": {
+     "help_replied": 1868,
+     "help_send": 1862,
+     "policy_ready": 1866,
+     "policy_reply_blocked": 1863,
+     "takeover_resolve": 1865,
+     "takeover_take": 1864
+    },
+    "incident": "qnx-help-e4e62dfd32c1"
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F13": {
+   "checks": {
+    "all_five_paths": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json"
+   ],
+   "facts": {
+    "ls_dev_lockstep": "/dev/lockstep/cmd /dev/lockstep/ghost /dev/lockstep/log /dev/lockstep/status /dev/lockstep/takeover"
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F14": {
+   "checks": {
+    "bus_fault_hold": true,
+    "bus_frames_flowing": true,
+    "zero_unsafe_writes": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/fault_matrix_qnx.json"
+   ],
+   "facts": {
+    "bus_fault": {
+     "mode": "HOLD",
+     "reason": "BUS_FAULT",
+     "unsafe_writes": 0
+    },
+    "fault_matrix": "20/20",
+    "uart": "x86_64: QEMU pc COM2 (16550, 0x2f8 IRQ 3), devc-ser8250 -E -F -u2 -> /dev/ser2"
+   },
+   "status": "SHOWN [QNX]"
+  },
+  "F15": {
+   "checks": {
+    "quarantine_accepted": true,
+    "read_faults_after_revoke": true,
+    "weights_mapped_before": true
+   },
+   "evidence": [
+    "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "evidence/qnx/x86_64-tcg-secure/decision_log.jsonl"
+   ],
+   "facts": {
+    "note": "ls_probe (policy_t) maps the sealed weights handle exactly like the policy, the console QUARANTINEs (rt_core: shm_revoke), the probe then reads its existing mapping again",
+    "quarantine_reply": {
+     "code": 0,
+     "ok": true,
+     "op": "quarantine",
+     "reason": "OK",
+     "resolution": "NONE"
+    },
+    "weights_revoke": {
+     "after_quarantine": {
+      "event": "read_after_revoke",
+      "probe": "weights_revoke",
+      "signal": "SIGSEGV",
+      "woken": true
+     },
+     "mapped": {
+      "event": "mapped",
+      "magic_ok": true,
+      "probe": "weights_revoke"
+     }
+    }
+   },
+   "status": "SHOWN [QNX]"
+  }
+ },
+ "image": "secure",
+ "label": "[QNX]",
+ "lane": "evidence/qnx/x86_64-tcg-secure",
+ "schema": "lockstep/qnx-feature-evidence/v1",
+ "summary": {
+  "F01": "SHOWN [QNX]",
+  "F02": "SHOWN [QNX]",
+  "F03": "SHOWN [QNX]",
+  "F04": "SHOWN [QNX]",
+  "F05": "SHOWN [QNX]",
+  "F06": "SHOWN [QNX]",
+  "F07": "SHOWN [QNX]",
+  "F08": "SHOWN [QNX]",
+  "F09": "SHOWN [QNX]",
+  "F10": "SHOWN [QNX]",
+  "F11": "SHOWN [QNX]",
+  "F12": "SHOWN [QNX]",
+  "F13": "SHOWN [QNX]",
+  "F14": "SHOWN [QNX]",
+  "F15": "SHOWN [QNX]"
+ }
+}

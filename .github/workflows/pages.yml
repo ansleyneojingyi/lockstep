@@ -1,0 +1,53 @@
+# Static site (web/, FRONT owns) -> GitHub Pages. Needs repo Settings -> Pages -> Source: "GitHub Actions"
+# (one-time, by the repo owner; see docs/CLOUD.md). Uses committed evidence/ only — nothing is computed here.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", "evidence/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: web/ present?
+        id: has_web
+        run: |
+          if [ -f web/package.json ]; then echo "yes=true" >> "$GITHUB_OUTPUT";
+          else echo "::error::web/package.json not present yet (FRONT owns web/) — nothing to deploy"; exit 1; fi
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: build (make site)
+        run: make site
+        env:
+          # project pages are served under /<repo>/; web/vite.config reads LOCKSTEP_BASE (FRONT)
+          LOCKSTEP_BASE: /${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,100 @@
+# Lockstep security policy — hand-written rules (QNX-SEC). Language: QNX 8.0 secpol
+#   https://www.qnx.com/developers/docs/8.0/com.qnx.doc.security.system/topic/manual/secpol_language.html
+#
+# How this file is used (docs/QNX_BUILD.md §2):
+#   * open image   (LS_SECPOL=open):   this file alone is the base policy; secpolgenerate runs every type
+#                                        unrestricted and records what each one actually used.
+#   * secure image (LS_SECPOL=secure): qnx/secpol/merge.py combines the generated system policy
+#                                        (qnx/secpol/generated/<arch>.pol, the rules for mkqnximage's own types)
+#                                        with THIS file. For the Lockstep types this file is authoritative: the
+#                                        generated rules for them are dropped, and merge.py refuses to emit any
+#                                        rule that would give policy_t / ghost_t a channel to the bus (sts_t) or the
+#                                        network stack, or give anything but console_t the takeover permission.
+#
+# The claim we make: rt_core's paths, the bus UART and the network stack are separated by ONE secpol policy that
+# is enforced at three places — kernel channel connect (allow X Y:channel connect), path attach (allow_attach),
+# and rt_core's own custom-class check at open (class lockstep). These are not independent barriers.
+
+# ---------------------------------------------------------------- types
+type rtcore_t;          # rt_core: owns the bus, the gate, the /dev/lockstep/* resource manager
+type policy_t;          # learned policy: may only talk to rt_core's cmd path
+type ghost_t;           # counterfactual ghost: may only observe via /dev/lockstep/ghost
+type console_t;         # human / oracle console: lockstep{takeover} class permission + lockstep/takeover ability
+type console_noable_t;  # NEGATIVE-TEST type: has the class permission but NOT the ability -> NOT_PERMITTED
+type sts_t;             # devc-ser8250 / devc-serpl011 serving /dev/ser2 (the STS bus UART)
+type recorder_t;        # reads /dev/lockstep/log and /dev/lockstep/status
+
+# ---------------------------------------------------------------- custom class + ability
+# rt_core looks these up with secpol_get_permission(NULL, "lockstep", perm, 0) and checks the client with
+# secpol_check_permission(&info, <rt_core's own type>, perm) at open: cmd->act, ghost->replay, takeover->takeover
+# (runtime/plat_qnx.c ls_open). The takeover path additionally needs the custom ability (ConnectClientInfoAble).
+class lockstep { act help takeover release quarantine replay };
+ability lockstep/takeover;
+
+# rt_core spawns its children by DERIVED name (secpol_posix_spawnattr_settypeid(NULL, &attr, "policy", 0)), so
+# this file — not the binary — decides which type the policy runs as.
+derive_type rtcore_t policy policy_t;
+derive_type rtcore_t ghost ghost_t;
+# No process creation for the policy. Spawning is an unprivileged ability (abilities reference: spawn /
+# PROCMGR_AID_SPAWN, "normally privileged: No"), so leaving it out of policy_t's grants does NOT stop posix_spawn()
+# (seen on target: the open-vs-secure lane's spawn_process row was allowed before this rule). Instead every child of
+# policy_t is REQUIRED to change to policy_spawn_denied_t (default_spawn_type, secpol language reference), and
+# policy_t holds no settypeid for it; per the abilities reference (settypeid) "a process may not even spawn a
+# process ... if it lacks the ability" -> posix_spawn() fails with EPERM (shown on target, uid 0 and uid 1100).
+# policy_spawn_denied_t is declared only as that target: it has no rules and nothing ever runs as it.
+type policy_spawn_denied_t;
+default_spawn_type policy_t policy_spawn_denied_t;
+# fork() is unprivileged too and keeps the type, so no type rule can stop it. rt_core denies + locks FORK (and SPAWN,
+# SETUID, ...) on the policy it spawns (runtime/plat_qnx.c), but an ability the security policy configured is LOCKED,
+# and procnto's default -bl makes procmgr_ability() calls on locked abilities succeed without changing them
+# (procnto reference, -bl). Seen on target: the deployed policy still showed `fork RNLI` after rt_core's DENY|LOCK.
+# `unlock` (secpol language reference, "Unlocking abilities") leaves fork changeable, so rt_core's per-child DENY|LOCK
+# takes effect: the deployed policy shows `fork --LI` (pidin abilities; recorded by the open-vs-secure lane).
+# It grants nothing new: fork is enabled by default for every process.
+allow policy_t self:ability { nonroot unlock fork };
+
+# ---------------------------------------------------------------- paths (who may register what)
+allow_attach rtcore_t /dev/lockstep/cmd;
+allow_attach rtcore_t /dev/lockstep/takeover;
+allow_attach rtcore_t /dev/lockstep/status;
+allow_attach rtcore_t /dev/lockstep/ghost;
+allow_attach rtcore_t /dev/lockstep/log;
+allow_attach sts_t /dev/ser2;
+
+# ---------------------------------------------------------------- channels (who may talk to whom)
+# Ability form (`channel_connect:<server type>`), which is what secpolgenerate reported as needed on the open
+# image even with the equivalent `allow X Y:channel connect` permission rules present.
+# `nonroot` keeps the grant for the policy that rt_core spawns with uid/gid 1100.
+allow rtcore_t self:ability { channel_connect:sts_t };      # only rt_core reaches the arm bus
+allow policy_t self:ability { nonroot channel_connect:rtcore_t };
+allow ghost_t self:ability { nonroot channel_connect:rtcore_t };
+allow console_t self:ability { channel_connect:rtcore_t };
+allow console_noable_t self:ability { channel_connect:rtcore_t };
+allow recorder_t self:ability { channel_connect:rtcore_t };
+# Deliberately ABSENT (merge.py enforces it): policy_t / ghost_t -> sts_t (open("/dev/ser2") => EPERM),
+# policy_t / ghost_t -> the io-sock stack's channel types (socket() => EPERM), and the privileged abilities
+# (priority, io, setuid, settypeid, signal, ...). An absent grant only denies PRIVILEGED abilities; spawn/fork are
+# unprivileged and are handled above (default_spawn_type) and by rt_core's per-child DENY|LOCK (runtime/plat_qnx.c).
+# Signals: policy_t has no `signal` ability, so the deployed policy (uid 1100) cannot signal rt_core (uid 0): EPERM.
+# A policy_t process running as uid 0 CAN signal rt_core: kill() needs no ability when the real/effective uid
+# matches the receiver's (kill() reference), and secpol has no deny rule to remove that. The deployed policy never
+# runs as uid 0 (rt_core spawns it with spawn_setuid:1100), which is what keeps that row closed.
+
+# ---------------------------------------------------------------- custom class grants (object = rt_core's type)
+allow policy_t rtcore_t:lockstep act;
+allow policy_t rtcore_t:lockstep help;
+allow ghost_t rtcore_t:lockstep replay;
+allow console_t rtcore_t:lockstep takeover;
+allow console_t rtcore_t:lockstep release;
+allow console_t rtcore_t:lockstep quarantine;
+allow console_t rtcore_t:lockstep act;
+allow console_noable_t rtcore_t:lockstep takeover;
+allow recorder_t rtcore_t:lockstep replay;
+
+# ---------------------------------------------------------------- abilities (Lockstep-specific part)
+# The rest of each Lockstep type's abilities comes from what secpolgenerate observed on the open image
+# (merge.py keeps observed abilities for rtcore_t / sts_t / console_t only after filtering, see there).
+allow console_t self:ability { lockstep/takeover };
+# Priority cap for the policy: policy_t gets NO priority ability, so it cannot raise itself into rt_core's
+# control band (>= 64; checked on target with `ls_probe setprio 64` as policy_t). rt_core additionally spawns it
+# SCHED_SPORADIC below the band and denies+locks PROCMGR_AID_PRIORITY on the held child.

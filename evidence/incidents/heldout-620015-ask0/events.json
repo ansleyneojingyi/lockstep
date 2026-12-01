@@ -1,0 +1,43 @@
+[
+ {
+  "tick": 224,
+  "type": "HELP",
+  "detail": {
+   "score_w": 0.08242154121398926,
+   "frame0_tick": 0,
+   "latency_ticks": 28,
+   "ask_index": 0
+  }
+ },
+ {
+  "tick": 224,
+  "type": "FORK",
+  "detail": {
+   "K": 8,
+   "alone_success": 8,
+   "help_success": 8,
+   "ghost_start_tick": 224
+  }
+ },
+ {
+  "tick": 252,
+  "type": "TAKEOVER",
+  "detail": {
+   "by": "oracle"
+  }
+ },
+ {
+  "tick": 292,
+  "type": "RESUME",
+  "detail": {
+   "resolution": "RESUME"
+  }
+ },
+ {
+  "tick": 306,
+  "type": "RECOVERED",
+  "detail": {
+   "outcome": "success"
+  }
+ }
+]

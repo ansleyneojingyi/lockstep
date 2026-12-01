@@ -1,0 +1,23 @@
+{
+ "faults": [
+  {
+   "kind": "tracker_dropout",
+   "tick": 110,
+   "ticks": 3
+  }
+ ],
+ "id": "sha256:590b7dcec1acf81b7c9ff8cc4b172f9ec3260caaeae0c883b007215d6341829d",
+ "name": "perturbed-400122",
+ "perturbations": [],
+ "provenance": {
+  "source": "synthetic"
+ },
+ "schema": "lockstep/scenario-card/v1",
+ "sim": {
+  "seed": 400122
+ },
+ "split": "perturbed",
+ "tags": [
+  "synthetic"
+ ]
+}

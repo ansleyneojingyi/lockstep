@@ -1,0 +1,51 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "cube not in target (tracker-dropout) seed 610048",
+ "tags": [
+  "from-incident",
+  "timeout-or-miss",
+  "tracker-dropout",
+  "verdict-too_late"
+ ],
+ "split": "seen",
+ "provenance": {
+  "source": "incident",
+  "incident_id": "seen-610048",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "log_head": "7744b2c47e4d643cd71ac503b665e8054bca41f8f61bd4b5640c867d8af860b2"
+ },
+ "sim": {
+  "seed": 610048,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.16991865796940284,
+    -0.1137913522158692
+   ],
+   "cube_yaw": 3.0249448509455235,
+   "target": [
+    0.17476416462618224,
+    0.030723040320121034
+   ],
+   "cube_half": 0.012252946068433399,
+   "cube_mass": 0.040783767666983176,
+   "friction_jitter": 0.8448021446094498
+  }
+ },
+ "perturbations": [],
+ "faults": [
+  {
+   "tick": 63,
+   "kind": "tracker_dropout",
+   "ticks": 9
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:520c5c961089b884c2bba65281358da4c942a327761eb110cfe9cb0972869fb5"
+}
