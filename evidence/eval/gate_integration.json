@@ -1,0 +1,115 @@
+{
+ "env": "HOST",
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4",
+ "gate": {
+  "gate_cfg": {
+   "qmin": [
+    -1.91986,
+    -1.7453293,
+    -1.69,
+    -1.658063,
+    -2.7438473,
+    -0.174533
+   ],
+   "qmax": [
+    1.91986,
+    1.7453293,
+    1.69,
+    1.658063,
+    2.8412063,
+    1.7453292
+   ],
+   "pos_margin": 0.05,
+   "vmax_tick": [
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+   ],
+   "vreject_tick": [
+    0.280018,
+    0.331979,
+    0.561996,
+    0.412236,
+    3.358442,
+    1.683178
+   ],
+   "ws_min": [
+    0.057655,
+    -0.230837,
+    -0.050851
+   ],
+   "ws_max": [
+    0.363397,
+    0.271685,
+    0.137228
+   ],
+   "base_pos": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lease_ms": 500,
+   "auto_arm": 0
+  },
+  "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4",
+  "envelope": "data-derived (core/so101_limits.h, core/gen_limits.py)",
+  "lib": "build/host/libls_core.dylib",
+  "lib_sha256": "d1f8347eb86f2d467da490c5d4a16df3ecacdedaa0c03a5680c17850ee02a52b",
+  "lib_sha256_note": "identifies this build only (debug info and paths change it on every rebuild); not a reproducibility anchor: gate_cfg_sha256 is",
+  "sources_sha256": {
+   "core/gate.c": "a7b4aab0b5b3dbf1b527224463bb3044e10449f8be4e56a0fac00e22771d1de8",
+   "core/gate.h": "234e7f2899633aeb88adafcdf21603395b0524e9023ea03551d53da33714e1a8",
+   "core/so101_limits.h": "3b447a1a5fdc326d0652cc551f6cde54967bccabfe93d3af7725744584db8d45",
+   "core/so101_kin.h": "c979df709a1a007b3403545f4ff965996c79eaf53c9c2a1c12632780a0256637"
+  }
+ },
+ "integ1": "every [HOST] stage output in build/evalx/ was produced by `python -m evalx.run all --force` with this gate configuration (ls_gate_default_cfg of the loaded library, data-derived envelope); evalx.evidence refuses to assemble otherwise",
+ "finding": "EVAL-1: without a policy-side clip to the MJCF joint ranges the C gate hard-rejects (LIMIT_POS) chunks whose late rows overshoot the gripper's closed limit; the gate then disarms and the arm holds until a human releases it.",
+ "iid": {
+  "iid_nominal": {
+   "no_clip": {
+    "k": 40,
+    "n": 200,
+    "rate": 0.2,
+    "wilson95": [
+     0.15045200926098115,
+     0.2608551865653788
+    ]
+   },
+   "with_clip": {
+    "k": 156,
+    "n": 200,
+    "rate": 0.78,
+    "wilson95": [
+     0.7176120008170632,
+     0.8318346164116674
+    ]
+   },
+   "episodes_with_gate_hard_reject_no_clip": 136
+  },
+  "iid_perturbed": {
+   "no_clip": {
+    "k": 42,
+    "n": 200,
+    "rate": 0.21,
+    "wilson95": [
+     0.15928412069979,
+     0.2716461685990246
+    ]
+   },
+   "with_clip": {
+    "k": 154,
+    "n": 200,
+    "rate": 0.77,
+    "wilson95": [
+     0.7069169563469642,
+     0.8229065674093119
+    ]
+   },
+   "episodes_with_gate_hard_reject_no_clip": 127
+  }
+ }
+}

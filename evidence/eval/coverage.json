@@ -1,0 +1,259 @@
+{
+ "schema": "lockstep/coverage/v1",
+ "env": "HOST",
+ "source": {
+  "cards": "evidence/ci/v1_vs_v2.json",
+  "catalogue": "sim/cards.py"
+ },
+ "note": "Descriptive coverage of the release gate's scenario cards (perturbation kinds and pairs of kinds), with the candidate model's per-card outcome. Not a claim that the suite is sufficient.",
+ "n_cards": 60,
+ "kinds": [
+  "push-cube",
+  "push-gripper",
+  "friction-drop",
+  "cube-nudge",
+  "tracker-dropout",
+  "tracker-latency"
+ ],
+ "per_kind": {
+  "push-cube": {
+   "cards": 33,
+   "by_split": {
+    "seen": 9,
+    "heldout": 5,
+    "falsifier": 19
+   },
+   "outcomes": {
+    "fixed": 6,
+    "regressed": 0,
+    "still_failing": 20,
+    "unchanged": 7
+   }
+  },
+  "push-gripper": {
+   "cards": 11,
+   "by_split": {
+    "seen": 6,
+    "heldout": 5
+   },
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 5,
+    "unchanged": 6
+   }
+  },
+  "friction-drop": {
+   "cards": 29,
+   "by_split": {
+    "seen": 6,
+    "heldout": 6,
+    "falsifier": 17
+   },
+   "outcomes": {
+    "fixed": 3,
+    "regressed": 0,
+    "still_failing": 18,
+    "unchanged": 8
+   }
+  },
+  "cube-nudge": {
+   "cards": 13,
+   "by_split": {
+    "seen": 7,
+    "heldout": 6
+   },
+   "outcomes": {
+    "fixed": 1,
+    "regressed": 0,
+    "still_failing": 6,
+    "unchanged": 6
+   }
+  },
+  "tracker-dropout": {
+   "cards": 30,
+   "by_split": {
+    "seen": 5,
+    "heldout": 7,
+    "falsifier": 18
+   },
+   "outcomes": {
+    "fixed": 6,
+    "regressed": 0,
+    "still_failing": 14,
+    "unchanged": 10
+   }
+  },
+  "tracker-latency": {
+   "cards": 21,
+   "by_split": {
+    "seen": 12,
+    "heldout": 9
+   },
+   "outcomes": {
+    "fixed": 4,
+    "regressed": 0,
+    "still_failing": 10,
+    "unchanged": 7
+   }
+  }
+ },
+ "pairs": {
+  "push-cube+push-gripper": {
+   "cards": 1,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 0,
+    "unchanged": 1
+   }
+  },
+  "push-cube+friction-drop": {
+   "cards": 19,
+   "outcomes": {
+    "fixed": 2,
+    "regressed": 0,
+    "still_failing": 13,
+    "unchanged": 4
+   }
+  },
+  "push-cube+cube-nudge": {
+   "cards": 4,
+   "outcomes": {
+    "fixed": 1,
+    "regressed": 0,
+    "still_failing": 2,
+    "unchanged": 1
+   }
+  },
+  "push-cube+tracker-dropout": {
+   "cards": 20,
+   "outcomes": {
+    "fixed": 3,
+    "regressed": 0,
+    "still_failing": 13,
+    "unchanged": 4
+   }
+  },
+  "push-cube+tracker-latency": {
+   "cards": 8,
+   "outcomes": {
+    "fixed": 1,
+    "regressed": 0,
+    "still_failing": 5,
+    "unchanged": 2
+   }
+  },
+  "push-gripper+friction-drop": {
+   "cards": 3,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 1,
+    "unchanged": 2
+   }
+  },
+  "push-gripper+cube-nudge": {
+   "cards": 3,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 3,
+    "unchanged": 0
+   }
+  },
+  "push-gripper+tracker-dropout": {
+   "cards": 1,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 0,
+    "unchanged": 1
+   }
+  },
+  "push-gripper+tracker-latency": {
+   "cards": 6,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 3,
+    "unchanged": 3
+   }
+  },
+  "friction-drop+cube-nudge": {
+   "cards": 2,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 0,
+    "unchanged": 2
+   }
+  },
+  "friction-drop+tracker-dropout": {
+   "cards": 17,
+   "outcomes": {
+    "fixed": 3,
+    "regressed": 0,
+    "still_failing": 10,
+    "unchanged": 4
+   }
+  },
+  "friction-drop+tracker-latency": {
+   "cards": 6,
+   "outcomes": {
+    "fixed": 1,
+    "regressed": 0,
+    "still_failing": 3,
+    "unchanged": 2
+   }
+  },
+  "cube-nudge+tracker-dropout": {
+   "cards": 5,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 2,
+    "unchanged": 3
+   }
+  },
+  "cube-nudge+tracker-latency": {
+   "cards": 7,
+   "outcomes": {
+    "fixed": 0,
+    "regressed": 0,
+    "still_failing": 4,
+    "unchanged": 3
+   }
+  },
+  "tracker-dropout+tracker-latency": {
+   "cards": 5,
+   "outcomes": {
+    "fixed": 2,
+    "regressed": 0,
+    "still_failing": 1,
+    "unchanged": 2
+   }
+  }
+ },
+ "coverage": {
+  "kinds_covered": 6,
+  "kinds_total": 6,
+  "pairs_covered": 15,
+  "pairs_total": 15
+ },
+ "holes": {
+  "kinds": [],
+  "pairs": []
+ },
+ "thin_pairs": {
+  "min_cards": 3,
+  "pairs": [
+   "friction-drop+cube-nudge",
+   "push-cube+push-gripper",
+   "push-gripper+tracker-dropout"
+  ]
+ },
+ "never_fixed": [
+  "push-gripper"
+ ]
+}

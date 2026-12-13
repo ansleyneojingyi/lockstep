@@ -1,0 +1,16 @@
+{
+ "file": "evalx/preregistration_v2.yaml",
+ "sha256": "24ec28aa7f03e492745ff5ad4cbf55edb85d4d36e8c717b29abb96fe174568cb",
+ "env": "HOST",
+ "note": "written before any help_train2 / detectors_cal2 / detectors_test2 episode was generated; every later evalx.recgate step checks it",
+ "content_sha256": "b8df540842f9c1af4595671586d3f81c4d9c4f9ba399b89d26b6c7611480cbac",
+ "content_sha256_note": "sha256 of the parsed YAML (sorted-key JSON) of the same locked file; added after the run so that a comment-only edit can be re-locked verifiably (evalx.recgate amend)",
+ "amendments": [
+  {
+   "from_sha256": "6424318043a28110780fc17de8da5fff93ab7a8edda4a34a7d256fe7828bc6db",
+   "to_sha256": "24ec28aa7f03e492745ff5ad4cbf55edb85d4d36e8c717b29abb96fe174568cb",
+   "content_unchanged": true,
+   "reason": "comment line 1 named an internal-only document path (public files must not reference it); comment-only edit made after the run, parsed content unchanged"
+  }
+ ]
+}

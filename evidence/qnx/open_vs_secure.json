@@ -1,0 +1,242 @@
+[
+ {
+  "action": "bus_open_rdwr",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "bus_write_byte",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "io_privilege",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "takeover_open",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "takeover_call",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "network_socket",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "spawn_process",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "fork_process",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "signal_rt_core",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure_uid1100": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "weights_map_writable",
+  "open": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "open_uid1100": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "secure": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EACCES",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "setprio_control_band",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "secure_uid1100": {
+   "errno": "EPERM",
+   "outcome": "denied"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ },
+ {
+  "action": "control_open_cmd",
+  "open": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "open_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "secure_uid1100": {
+   "errno": "OK",
+   "outcome": "allowed"
+  },
+  "source_log": "evidence/qnx/open_vs_secure/hostile_actions.jsonl"
+ }
+]

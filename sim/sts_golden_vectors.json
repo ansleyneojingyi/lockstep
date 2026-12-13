@@ -1,0 +1,42 @@
+{
+ "schema": "lockstep/sts-golden/v1",
+ "checksum": "CHK = ~(ID + LEN + INSTR_or_ERR + sum(params)) & 0xFF",
+ "vectors": [
+  {
+   "name": "ping id1",
+   "hex": "FF FF 01 02 01 FB"
+  },
+  {
+   "name": "read id1 present_position len2",
+   "hex": "FF FF 01 04 02 38 02 BE"
+  },
+  {
+   "name": "write id1 goal 2048",
+   "hex": "FF FF 01 05 03 2A 00 08 C4"
+  },
+  {
+   "name": "sync_read 0x38 len6 ids1..6",
+   "hex": "FF FF FE 0A 82 38 06 01 02 03 04 05 06 22"
+  },
+  {
+   "name": "sync_write goals all 2048",
+   "hex": "FF FF FE 16 83 2A 02 01 00 08 02 00 08 03 00 08 04 00 08 05 00 08 06 00 08 F7"
+  },
+  {
+   "name": "status id1 pos 2048",
+   "hex": "FF FF 01 04 00 00 08 F2"
+  },
+  {
+   "name": "read tracker",
+   "hex": "FF FF 20 04 02 00 16 C3"
+  },
+  {
+   "name": "read target",
+   "hex": "FF FF 21 04 02 00 0C CC"
+  },
+  {
+   "name": "torque off id3",
+   "hex": "FF FF 03 04 03 28 00 CD"
+  }
+ ]
+}

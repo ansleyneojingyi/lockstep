@@ -1,0 +1,12 @@
+READY
+{"event":"ready","mode":"policy","members":5,"help":true,"threshold":0.67752248048782349,"window":3,"refractory":20,"te_mode":"te","te_m":-0.5,"te_m_src":"calib","range_clip":true,"weights":"file","confined":true}
+{"event":"help","tick":297,"seq":287,"score":0.804190516,"score_w":0.71895984808603919,"threshold":0.67752248048782349}
+{"event":"resolved","tick":297,"status":0,"reason":0,"resolution":2}
+{"event":"help","tick":518,"seq":446,"score":0.98835659,"score_w":0.72460542122522986,"threshold":0.67752248048782349}
+{"event":"resolved","tick":518,"status":0,"reason":0,"resolution":2}
+{"event":"help","tick":580,"seq":467,"score":0.864212871,"score_w":0.84971076250076294,"threshold":0.67752248048782349}
+{"event":"resolved","tick":580,"status":0,"reason":0,"resolution":2}
+{"event":"help","tick":643,"seq":488,"score":1.27230203,"score_w":1.3455871343612671,"threshold":0.67752248048782349}
+{"event":"resolved","tick":643,"status":0,"reason":0,"resolution":2}
+{"event":"help","tick":737,"seq":534,"score":0.691459775,"score_w":0.70985279480616248,"threshold":0.67752248048782349}
+{"event":"resolved","tick":737,"status":0,"reason":0,"resolution":2}

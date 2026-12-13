@@ -1,0 +1,55 @@
+# Host demo process graph for tools/demo_host.py (`make demo-host`). Integrator-owned (DEVOPS-2, RTML-1 item 5).
+# Real processes over real sockets: STS bus emulator (TCP) <-> rt_core <-> policy (host-shim Unix sockets),
+# and an operator (tools/demo_driver.py) that uses only the emulator control channel and console_cli --json.
+# Placeholders: {python} {root} {build_dir} {run_dir} {out_dir} {seed} + vars below (override: --set k=v).
+
+vars:
+  run_dir: /tmp/lockstep-demo          # LS_RUN_DIR: host-shim Unix sockets (CONTRACTS §4); keep short (AF_UNIX)
+  out_dir: "{root}/build/demo"        # never touches committed evidence; `make demo-host EVIDENCE=1` -> evidence/demo
+  model: "{root}/ml/artifacts/v1"
+  # Perturbed cards 400119..400123 (held-out eval range, ML-1 item 4). Chosen because the in-process shadow runner
+  # (C MLP + TE + calib.json help rule) asks for help on 400119/400122/400123 and succeeds unaided on 400120/400121,
+  # so one run shows both; the real loop is asynchronous and may differ -- run.json records what actually happened.
+  card_seed0: "400119"
+  episodes: "5"
+  ticks: "400"
+  takeover_ticks: "40"
+
+free_ports: ["127.0.0.1:5555", "127.0.0.1:5556"]   # STS bus + control side-channel (CONTRACTS §2, §3)
+timeout_s: 600
+
+processes:
+  - name: sim_bus                       # MuJoCo SO-101 plant behind the STS byte protocol + control channel
+    owner: SIM (sim/bus_emulator.py)
+    requires: ["sim/bus_emulator.py", "third_party/menagerie/robotstudio_so101/so101.xml"]
+    cmd: ["{python}", "-m", "sim.bus_emulator", "--host", "127.0.0.1", "--port", "5555",
+          "--ctl-port", "5556", "--seed", "{seed}"]
+    ready: {tcp: "127.0.0.1:5556"}
+    ready_timeout_s: 60
+
+  - name: rt_core                       # real-time core: gate, lease, HOLD, held-reply HELP; 20 Hz logical tick
+    owner: SYS (runtime/rt_core_main.c)
+    requires: ["build/host/rt_core"]
+    cmd: ["{build_dir}/rt_core", "--bus", "tcp:127.0.0.1:5555", "--run-dir", "{run_dir}",
+          "--log", "{out_dir}/decision_log.jsonl", "--sync", "--period-ms", "50"]
+    ready: {path: "{run_dir}/cmd"}
+
+  - name: policy                        # C MLP ensemble + ACT temporal ensembling; asks via held reply
+    owner: SYS (runtime/policy_main.c) + ML (weights, calib)
+    requires: ["build/host/policy", "ml/artifacts/v1/policy.lsw", "ml/artifacts/v1/calib.json"]
+    cmd: ["{build_dir}/policy", "--weights", "{model}/policy.lsw", "--calib", "{model}/calib.json",
+          "--run-dir", "{run_dir}"]
+    ready: {log: "^READY"}
+
+  - name: driver                        # operator: resets cards, arms, answers HELP with oracle takeovers
+    role: driver
+    owner: integrator (tools/demo_driver.py) using SYS console_cli and SIM oracle
+    requires: ["tools/demo_driver.py", "build/host/console_cli"]
+    cmd: ["{python}", "-m", "tools.demo_driver", "--ctl", "127.0.0.1:5556",
+          "--console", "{build_dir}/console_cli", "--run-dir", "{run_dir}", "--out", "{out_dir}",
+          "--seed0", "{card_seed0}", "--episodes", "{episodes}", "--dist", "perturbed", "--ticks", "{ticks}",
+          "--takeover-ticks", "{takeover_ticks}", "--require-help"]
+
+expect_files: ["decision_log.jsonl", "driver_result.json", "episodes/*/card.json", "episodes/*/world.f32"]
+chain_logs: ["decision_log.jsonl"]
+driver_result: driver_result.json      # merged into run.json; its log_head must be a record of the chain

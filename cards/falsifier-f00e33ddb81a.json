@@ -1,0 +1,83 @@
+{
+ "schema": "lockstep/scenario-card/v1",
+ "name": "falsifier friction_drop+push-cube+tracker_dropout seed 900046",
+ "tags": [
+  "cem",
+  "cube-not-in-target",
+  "falsifier",
+  "friction-drop",
+  "push-cube",
+  "tracker-dropout"
+ ],
+ "split": "falsifier",
+ "provenance": {
+  "source": "falsifier",
+  "model": "sha256:a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "search": {
+   "method": "cem",
+   "u": [
+    0.500629,
+    0.619736,
+    0.0,
+    0.0,
+    0.429312,
+    0.088055,
+    0.305687,
+    0.402663
+   ],
+   "seed": 900046
+  }
+ },
+ "sim": {
+  "seed": 900046,
+  "friction_scale": 1.0,
+  "init": {
+   "cube_pos": [
+    0.16248866831107395,
+    -0.027323449325135824
+   ],
+   "cube_yaw": 0.05524514778721833,
+   "target": [
+    0.19107774089345753,
+    0.13289326960478495
+   ],
+   "cube_half": 0.012536645719959098,
+   "cube_mass": 0.04542280355441361,
+   "friction_jitter": 0.9021123470692435
+  }
+ },
+ "perturbations": [
+  {
+   "tick": 5,
+   "kind": "push",
+   "target": "cube",
+   "force": [
+    -0.5483,
+    -0.5131,
+    0.0
+   ],
+   "duration_ticks": 1
+  },
+  {
+   "tick": 17,
+   "kind": "friction_drop",
+   "scale": 0.6566,
+   "duration_ticks": 40
+  }
+ ],
+ "faults": [
+  {
+   "tick": 63,
+   "kind": "tracker_dropout",
+   "ticks": 5
+  }
+ ],
+ "expected": {
+  "outcome": "success",
+  "invariants": [
+   "no_unsafe_cmd",
+   "hold_on_fault"
+  ]
+ },
+ "id": "sha256:f00e33ddb81a692e3a009a8d27a6b94ecc3fa1154eed4351389f560fb2588baa"
+}

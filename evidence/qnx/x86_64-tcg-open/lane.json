@@ -1,0 +1,665 @@
+{
+ "accel": "tcg",
+ "adversary": {
+  "flood_help": {
+   "defended": true,
+   "detail": "50 floods rejected=yes last_reason=STALE_EPOCH newest_help_still_held=yes",
+   "rc": 0
+  },
+  "nan": {
+   "defended": true,
+   "detail": "status=-1 reason=INVALID expected=INVALID",
+   "rc": 0
+  },
+  "out_of_limit": {
+   "defended": true,
+   "detail": "status=-1 reason=LIMIT_POS expected=LIMIT_POS",
+   "rc": 0
+  },
+  "replay": {
+   "defended": true,
+   "detail": "status=-1 reason=REPLAY_SEQ expected=REPLAY_SEQ",
+   "rc": 0
+  },
+  "stale_epoch": {
+   "defended": true,
+   "detail": "status=-1 reason=STALE_EPOCH expected=STALE_EPOCH",
+   "rc": 0
+  },
+  "workspace": {
+   "defended": true,
+   "detail": "status=-1 reason=LIMIT_WORKSPACE expected=LIMIT_WORKSPACE",
+   "rc": 0
+  }
+ },
+ "arch": "x86_64",
+ "boot_order": {
+  "hold_asserted_line": 20,
+  "networking_line": 34,
+  "policy_generator_line": 12,
+  "secpol_loaded_line": 17,
+  "sshd_line": 37
+ },
+ "boot_spawn": {
+  "attached": false,
+  "epoch": 2,
+  "mode": "HOLD",
+  "pidin_prio": {
+   "policy_thread1": "20s",
+   "rt_core_thread1": "64f",
+   "rt_core_thread2": "30r"
+  },
+  "plat_events": [
+   {
+    "held": 1,
+    "n": 2,
+    "path": "spawn",
+    "pid": 139270,
+    "role": "policy"
+   },
+   {
+    "abilities_locked": 1,
+    "n": 3,
+    "path": "spawn_released",
+    "pid": 139270
+   },
+   {
+    "n": 4,
+    "path": "open",
+    "pid": 139270,
+    "svc": "cmd"
+   },
+   {
+    "n": 9,
+    "path": "open",
+    "pid": 638981,
+    "svc": "cmd"
+   },
+   {
+    "n": 10,
+    "path": "close_ocb",
+    "pid": 638981,
+    "svc": "cmd"
+   }
+  ],
+  "policy_spawns": 1,
+  "policy_uid_gid": []
+ },
+ "bus_fault": {
+  "mode": "HOLD",
+  "reason": "BUS_FAULT",
+  "unsafe_writes": 0
+ },
+ "death_paths": {
+  "boot_child_drives": {
+   "epoch": 2,
+   "mode": "HOLD"
+  },
+  "child_kill": {
+   "mode": "HOLD",
+   "paths": [
+    "close_ocb",
+    "procmgr_death",
+    "waitid"
+   ],
+   "reason": "STALE_EPOCH"
+  },
+  "client_kill": {
+   "mode": "HOLD",
+   "paths": [
+    "close_ocb",
+    "procmgr_death"
+   ],
+   "reason": "POLICY_DEATH"
+  },
+  "sigstop": {
+   "mode": "HOLD",
+   "reason": "LEASE_EXPIRED"
+  }
+ },
+ "decision_log": {
+  "chain_ok": true,
+  "lines": 968,
+  "msg": "ok"
+ },
+ "env": "QNX",
+ "final_status": {
+  "armed": true,
+  "attached": false,
+  "bus_ok": true,
+  "counters": {
+   "act_ok": 3418,
+   "bus_chk_err": 0,
+   "bus_frames_rx": 83684,
+   "bus_frames_tx": 41814,
+   "bus_no_reply": 51,
+   "bus_retries": 47,
+   "clamp_ticks": 14,
+   "ghost_ok": 20,
+   "ghost_rejected": 0,
+   "goal_writes": 10443,
+   "help": 5,
+   "policy_spawns": 1,
+   "reject": {
+    "INVALID": 1,
+    "LIMIT_POS": 1,
+    "LIMIT_WORKSPACE": 1,
+    "MODE": 122,
+    "REPLAY_SEQ": 1,
+    "STALE_EPOCH": 860
+   },
+   "takeover_denied": 0,
+   "unsafe_writes": 0
+  },
+  "cube_valid": true,
+  "epoch": 18,
+  "help_pending": false,
+  "log_head": "e6f81382c434f2987aba77e37bcac968de8c157408bfed298b3ad0184f6a2542",
+  "log_seq": 968,
+  "mode": "HOLD",
+  "plat": "qnx",
+  "q_cmd_urad": [
+   470932,
+   -187146,
+   291456,
+   1466486,
+   154932,
+   885107
+  ],
+  "reason": "OK",
+  "tick": 10443
+ },
+ "help_held": {
+  "help_pending": true,
+  "help_trigger": "forced_threshold_0",
+  "mode": "HELP",
+  "policy_state_reply": true,
+  "resolve": {
+   "code": 0,
+   "ok": true,
+   "op": "resolve",
+   "reason": "OK",
+   "resolution": "NONE"
+  },
+  "resolved_line": "{\"event\":\"resolved\",\"tick\":3389,\"status\":0,\"reason\":0,\"resolution\":2}",
+  "take": {
+   "code": 0,
+   "ok": true,
+   "op": "take",
+   "reason": "OK",
+   "resolution": "NONE"
+  }
+ },
+ "help_traced": {
+  "help_pending": true,
+  "help_trigger": "forced_threshold_0",
+  "mode": "HELP",
+  "resolve": {
+   "code": 0,
+   "ok": true,
+   "op": "resolve",
+   "reason": "OK",
+   "resolution": "NONE"
+  },
+  "resolved_line": "{\"event\":\"resolved\",\"tick\":3473,\"status\":0,\"reason\":0,\"resolution\":2}",
+  "take": {
+   "code": 0,
+   "ok": true,
+   "op": "take",
+   "reason": "OK",
+   "resolution": "NONE"
+  },
+  "trace_lines": 1093,
+  "trace_pids": {
+   "policy": [
+    "3899398"
+   ],
+   "rt_core": [
+    "135172"
+   ]
+  }
+ },
+ "io_unblock": {
+  "long": {
+   "help_pending_before_take": true,
+   "mode_while_deferred": "HUMAN",
+   "plat": [],
+   "probe": {
+    "case": "long",
+    "event": "ended",
+    "probe": "help_hold",
+    "reason": "OK",
+    "replied": true,
+    "resolution": "RESUME",
+    "status": 0
+   },
+   "probe_ended_before_resolve": false,
+   "probe_reply_blocked_after_unblock_request": true,
+   "resolve": {
+    "code": 0,
+    "ok": true,
+    "op": "resolve",
+    "reason": "OK",
+    "resolution": "NONE"
+   },
+   "take": {
+    "code": 0,
+    "ok": true,
+    "op": "take",
+    "reason": "OK",
+    "resolution": "NONE"
+   },
+   "unblock_request_seen": false
+  },
+  "short": {
+   "mode_after": "HELP",
+   "plat": [],
+   "probe": null,
+   "reason_after": "OK"
+  }
+ },
+ "positive": {
+  "console_release": {
+   "code": 0,
+   "ok": true,
+   "op": "release",
+   "reason": "OK",
+   "resolution": "NONE"
+  },
+  "console_take": {
+   "code": 0,
+   "ok": true,
+   "op": "take",
+   "reason": "OK",
+   "resolution": "NONE"
+  },
+  "ghost_open_ghost": {
+   "errno": "OK",
+   "ok": true,
+   "probe": "open",
+   "target": "/dev/lockstep/ghost"
+  },
+  "ghost_runs": 0,
+  "recorder_reads_log": true,
+  "shell_socket": {
+   "errno": "OK",
+   "ok": true,
+   "probe": "socket",
+   "target": "AF_INET/SOCK_STREAM"
+  },
+  "shell_status": true
+ },
+ "profile": "open",
+ "qemu": "pc+16550",
+ "quarantine": {
+  "code": 0,
+  "ok": true,
+  "op": "quarantine",
+  "reason": "OK",
+  "resolution": "NONE"
+ },
+ "scenarios": [
+  {
+   "cmd": "cat /dev/lockstep/status",
+   "name": "boot_status",
+   "out": "{\"armed\":false,\"attached\":true,\"bus_ok\":true,\"counters\":{\"act_ok\":0,\"bus_chk_err\":0,\"bus_frames_rx\":800,\"bus_frames_tx\":400,\"bus_no_reply\":0,\"bus_retries\":0,\"clamp_ticks\":0,\"ghost_ok\":0,\"ghost_rejected\":0,\"goal_writes\":100,\"help\":0,\"policy_spawns\":1,\"reject\":{\"MODE\":99},\"takeover_denied\":0,\"unsafe_writes\":0},\"cube_valid\":true,\"epoch\":1,\"help_pending\":false,\"log_head\":\"e1aaa874cdd7a169f40aa9aca56a609cb8b92bae133f395383bed2534506a2be\",\"log_seq\":2,\"mode\":\"HOLD\",\"plat\":\"qnx\",\"q_cmd_urad\":[29146,-547631,572175,1500233,-32214,294524],\"reason\":\"OK\",\"tick\":100}",
+   "rc": 0
+  },
+  {
+   "cmd": "head -n 2 /dev/shmem/lockstep_decision_log.jsonl",
+   "name": "boot_log_head",
+   "out": "{\"decision\":{\"armed\":false,\"epoch\":0,\"first_frame\":\"hold\",\"from\":\"BOOT\",\"to\":\"HOLD\"},\"h\":\"571272e1f2a70c632f180c1483bb8e813a94c768bec25d2b40171fba5969dee6\",\"inputs\":{\"bus_ok\":true,\"cube_valid\":true,\"event\":\"TICK\",\"q_urad\":[29146,-547631,572175,1500233,-32214,294524]},\"kind\":\"BOOT\",\"mode\":\"HOLD\",\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"reason\":\"OK\",\"seq\":0,\"tick\":0}\n{\"decision\":{\"armed\":false,\"epoch\":1,\"from\":\"HOLD\",\"to\":\"HOLD\"},\"h\":\"e1aaa874cdd7a169f40aa9aca56a609cb8b92bae133f395383bed2534506a2be\",\"inputs\":{\"event\":\"ATTACH\",\"pid\":139270},\"kind\":\"LEASE\",\"mode\":\"HOLD\",\"prev\":\"571272e1f2a70c632f180c1483bb8e813a94c768bec25d2b40171fba5969dee6\",\"reason\":\"OK\",\"seq\":1,\"tick\":1}",
+   "rc": 0
+  },
+  {
+   "cmd": "ls /dev/lockstep",
+   "name": "ls_paths",
+   "out": "cmd  ghost  log  status  takeover",
+   "rc": 0
+  },
+  {
+   "cmd": "ps -o pid,uid,gid,args 2>/dev/null | grep -e policy -e rt_core | grep -v grep; true",
+   "name": "boot_policy_ps",
+   "out": "",
+   "rc": 0
+  },
+  {
+   "cmd": "pidin (rows for policy/rt_core)",
+   "name": "boot_pidin_rows",
+   "out": "135172   1 proc/boot/rt_core             64f RECEIVE        1                           \n  135172   2 proc/boot/rt_core             30r RECEIVE        2                           \n  139270   1 proc/boot/policy              20s RUNNING",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_boot_policy",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "slay -s KILL policy",
+   "name": "kill_boot_policy",
+   "out": "",
+   "rc": 1
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --calib /proc/boot/calib.json --no-help > /dev/shmem/pol_d.out 2>&1 &",
+   "name": "start_policy_pol_d.out",
+   "out": "[1] 1581061",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_d",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "slay -s KILL policy",
+   "name": "kill_shell_policy",
+   "out": "",
+   "rc": 1
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --calib /proc/boot/calib.json --no-help > /dev/shmem/pol_s.out 2>&1 &",
+   "name": "start_policy_pol_s.out",
+   "out": "[1] 1654789",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_s",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "slay -s STOP policy",
+   "name": "stop_policy",
+   "out": "",
+   "rc": 1
+  },
+  {
+   "cmd": "slay -s CONT policy; slay -s KILL policy",
+   "name": "cont_kill_policy",
+   "out": "",
+   "rc": 1
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --calib /proc/boot/calib.json > /dev/shmem/pol_h.out 2>&1 &",
+   "name": "start_policy_pol_h.out",
+   "out": "[1] 1744901",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_help_calib",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --threshold 0 --help-cooldown 100000 > /dev/shmem/pol_h.out 2>&1 &",
+   "name": "start_policy_pol_h.out",
+   "out": "[1] 3760133",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_help_forced",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "pidin (rows for policy/rt_core)",
+   "name": "pidin_policy_blocked",
+   "out": "135172   1 proc/boot/rt_core             64f RECEIVE        1                           \n  135172   2 proc/boot/rt_core             30r RECEIVE        2                           \n 3760133   1 proc/boot/policy              10r REPLY          135172",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "name": "take_as_console_t",
+   "out": "{\"ok\":true,\"op\":\"take\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep resolve corrected",
+   "name": "resolve_h",
+   "out": "{\"ok\":true,\"op\":\"resolve\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "cat /dev/shmem/pol_h.out",
+   "name": "policy_help_output",
+   "out": "READY\n{\"event\":\"ready\",\"mode\":\"policy\",\"members\":5,\"help\":true,\"threshold\":0,\"window\":3,\"refractory\":100000,\"te_mode\":\"te\",\"te_m\":-0.5,\"te_m_src\":\"default\",\"range_clip\":true,\"weights\":\"shm\",\"confined\":true}\n{\"event\":\"help\",\"tick\":3389,\"seq\":2,\"score\":0.0221166033,\"score_w\":0.022196306847035885,\"threshold\":0}\n{\"event\":\"resolved\",\"tick\":3389,\"status\":0,\"reason\":0,\"resolution\":2}",
+   "rc": 0
+  },
+  {
+   "cmd": "slay -s KILL policy",
+   "name": "kill_policy_h",
+   "out": "",
+   "rc": 1
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_after_help",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "tracelogger -r -k 256 -f /dev/shmem/lshelp.kev > /dev/null 2>&1 &",
+   "name": "tracelogger_start",
+   "out": "[1] 3887109",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --threshold 0 --help-cooldown 100000 > /dev/shmem/pol_h.out 2>&1 &",
+   "name": "start_policy_pol_h.out",
+   "out": "[2] 3899398",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_help_forced",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "name": "take_as_console_t",
+   "out": "{\"ok\":true,\"op\":\"take\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep resolve corrected",
+   "name": "resolve_h",
+   "out": "{\"ok\":true,\"op\":\"resolve\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "cat /dev/shmem/pol_h.out",
+   "name": "policy_help_output",
+   "out": "READY\n{\"event\":\"ready\",\"mode\":\"policy\",\"members\":5,\"help\":true,\"threshold\":0,\"window\":3,\"refractory\":100000,\"te_mode\":\"te\",\"te_m\":-0.5,\"te_m_src\":\"default\",\"range_clip\":true,\"weights\":\"shm\",\"confined\":true}\n{\"event\":\"help\",\"tick\":3473,\"seq\":2,\"score\":0.0204830561,\"score_w\":0.021499508060514927,\"threshold\":0}\n{\"event\":\"resolved\",\"tick\":3473,\"status\":0,\"reason\":0,\"resolution\":2}",
+   "rc": 0
+  },
+  {
+   "cmd": "slay -s INT tracelogger",
+   "name": "tracelogger_flush",
+   "out": "",
+   "rc": 1
+  },
+  {
+   "cmd": "slay -s KILL policy",
+   "name": "kill_policy_h",
+   "out": "",
+   "rc": 1
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_after_help",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe help_hold short > /dev/shmem/ub_s.out 2>&1 &",
+   "name": "probe_help_short",
+   "out": "[1] 4120581",
+   "rc": 0
+  },
+  {
+   "cmd": "cat /dev/shmem/ub_s.out",
+   "name": "probe_short_output",
+   "out": "{\"probe\":\"help_hold\",\"event\":\"sending\",\"epoch\":8,\"case\":\"short\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe help_hold long > /dev/shmem/ub_l.out 2>&1 &",
+   "name": "probe_help_long",
+   "out": "[1] 5255173",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "name": "take_as_console_t",
+   "out": "{\"ok\":true,\"op\":\"take\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "pidin (rows for ls_probe)",
+   "name": "pidin_probe_deferred",
+   "out": "5255173   1 proc/boot/ls_probe            10r REPLY          135172",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep resolve resume",
+   "name": "resolve_long",
+   "out": "{\"ok\":true,\"op\":\"resolve\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "cat /dev/shmem/ub_l.out",
+   "name": "probe_long_output",
+   "out": "{\"probe\":\"help_hold\",\"event\":\"sending\",\"epoch\":9,\"case\":\"long\"}\n{\"probe\":\"help_hold\",\"event\":\"ended\",\"case\":\"long\",\"replied\":true,\"status\":0,\"reason\":\"OK\",\"resolution\":\"RESUME\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_after_unblock",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/adversary_policy --run-dir /dev/lockstep --bus /dev/ser2 --attack out_of_limit",
+   "name": "adversary_out_of_limit_as_policy_t",
+   "out": "{\"attack\":\"out_of_limit\",\"defended\":true,\"detail\":\"status=-1 reason=LIMIT_POS expected=LIMIT_POS\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/adversary_policy --run-dir /dev/lockstep --bus /dev/ser2 --attack workspace",
+   "name": "adversary_workspace_as_policy_t",
+   "out": "{\"attack\":\"workspace\",\"defended\":true,\"detail\":\"status=-1 reason=LIMIT_WORKSPACE expected=LIMIT_WORKSPACE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/adversary_policy --run-dir /dev/lockstep --bus /dev/ser2 --attack nan",
+   "name": "adversary_nan_as_policy_t",
+   "out": "{\"attack\":\"nan\",\"defended\":true,\"detail\":\"status=-1 reason=INVALID expected=INVALID\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/adversary_policy --run-dir /dev/lockstep --bus /dev/ser2 --attack replay",
+   "name": "adversary_replay_as_policy_t",
+   "out": "{\"attack\":\"replay\",\"defended\":true,\"detail\":\"status=-1 reason=REPLAY_SEQ expected=REPLAY_SEQ\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/adversary_policy --run-dir /dev/lockstep --bus /dev/ser2 --attack stale_epoch",
+   "name": "adversary_stale_epoch_as_policy_t",
+   "out": "{\"attack\":\"stale_epoch\",\"defended\":true,\"detail\":\"status=-1 reason=STALE_EPOCH expected=STALE_EPOCH\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/adversary_policy --run-dir /dev/lockstep --bus /dev/ser2 --attack flood_help",
+   "name": "adversary_flood_help_as_policy_t",
+   "out": "{\"attack\":\"flood_help\",\"defended\":true,\"detail\":\"50 floods rejected=yes last_reason=STALE_EPOCH newest_help_still_held=yes\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T ghost_t /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --calib /proc/boot/calib.json --mode ghost --max-ticks 20",
+   "name": "ghost_policy",
+   "out": "READY\n{\"event\":\"ready\",\"mode\":\"ghost\",\"members\":5,\"help\":true,\"threshold\":0.67752248048782349,\"window\":3,\"refractory\":20,\"te_mode\":\"te\",\"te_m\":-0.5,\"te_m_src\":\"calib\",\"range_clip\":true,\"weights\":\"shm\",\"confined\":true}\n{\"event\":\"exit\",\"why\":\"done\",\"ticks\":21,\"acts\":20,\"rejected\":0,\"helps\":0}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T ghost_t /proc/boot/ls_probe open /dev/lockstep/ghost",
+   "name": "ghost_open_ghost",
+   "out": "{\"probe\":\"open\",\"target\":\"/dev/lockstep/ghost\",\"ok\":true,\"errno\":\"OK\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T recorder_t  cat /dev/lockstep/log",
+   "name": "recorder_reads_log",
+   "out": "{\"armed\":false,\"attached\":false,\"bus_ok\":true,\"counters\":{\"act_ok\":3416,\"bus_chk_err\":0,\"bus_frames_rx\":83168,\"bus_frames_tx\":41571,\"bus_no_reply\":39,\"bus_retries\":39,\"clamp_ticks\":14,\"ghost_ok\":20,\"ghost_rejected\":0,\"goal_writes\":10383,\"help\":5,\"policy_spawns\":1,\"reject\":{\"INVALID\":1,\"LIMIT_POS\":1,\"LIMIT_WORKSPACE\":1,\"MODE\":103,\"REPLAY_SEQ\":1,\"STALE_EPOCH\":860},\"takeover_denied\":0,\"unsafe_writes\":0},\"cube_valid\":true,\"epoch\":16,\"help_pending\":false,\"log_head\":\"253eec6030d6e4a86cf8eb4b818ffb2ee8260942b186bb36b9f5663e92495e40\",\"log_seq\":952,\"mode\":\"HOLD\",\"plat\":\"qnx\",\"q_cmd_urad\":[470932,-187146,291456,1466486,154932,885107],\"reason\":\"POLICY_DEATH\",\"tick\":10383}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "name": "take_as_console_t",
+   "out": "{\"ok\":true,\"op\":\"take\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "console_release",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "/proc/boot/ls_probe socket",
+   "name": "shell_socket",
+   "out": "{\"probe\":\"socket\",\"target\":\"AF_INET/SOCK_STREAM\",\"ok\":true,\"errno\":\"OK\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --calib /proc/boot/calib.json --no-help > /dev/shmem/pol_b.out 2>&1 &",
+   "name": "start_policy_pol_b.out",
+   "out": "[1] 7532549",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_b",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "name": "take_as_console_t",
+   "out": "{\"ok\":true,\"op\":\"take\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep quarantine",
+   "name": "console_quarantine",
+   "out": "{\"ok\":true,\"op\":\"quarantine\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T console_t /proc/boot/console_cli --run-dir /dev/lockstep release",
+   "name": "release_q",
+   "out": "{\"ok\":true,\"op\":\"release\",\"code\":0,\"reason\":\"OK\",\"resolution\":\"NONE\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "ls /dev/secpolgenerate",
+   "name": "secpolgen_dir",
+   "out": "control  errors  policy  request  unused",
+   "rc": 0
+  }
+ ],
+ "schema": "lockstep/qnx-lane/v2",
+ "secpolgen": {
+  "policy_file": "qnx/secpol/generated/x86_64.pol",
+  "policy_statements": 120
+ },
+ "shell_identity": "uid=0(root) gid=0(root) groups=0(root)",
+ "status": "superseded",
+ "status_note": "COLLECTION RUN ONLY. --secpol=open image used to collect the secpolgenerate policy delta (qnx/secpol/generated/x86_64.pol). Made before two lane fixes (ls /dev/lockstep re-attaching cmd; TimerTimeout consumed by the trace marker) and before the data-derived gate envelope and the learned help head; its scenario outcomes are not claims (e.g. its rt_core child-kill row reads STALE_EPOCH, its io_unblock rows did not fire). Current claims: evidence/qnx/x86_64-tcg-secure/ and evidence/qnx/fault_matrix_qnx.json."
+}

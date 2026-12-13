@@ -1,0 +1,10 @@
+{
+ "env": "HOST",
+ "model_lsw_sha256": "a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+ "n_inputs": 500,
+ "n_bitwise_equal": 500,
+ "parity_check": "bit-identical on 500/500 inputs",
+ "compared": "lspy.Mlp (core/mlp.c) vs lspy.mlp_forward_ref: members, mean chunk, help score",
+ "inputs": "policy inputs recorded during EVAL deployed runs (build/evalx/incidents/seen)",
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4"
+}

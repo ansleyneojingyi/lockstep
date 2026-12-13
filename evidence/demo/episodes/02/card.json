@@ -1,0 +1,24 @@
+{
+ "faults": [
+  {
+   "k": 2,
+   "kind": "tracker_latency",
+   "tick": 88,
+   "ticks": 29
+  }
+ ],
+ "id": "sha256:acd9abb20928d5137df2273ea6c887f5e505ddd51e009bcae27560409adb4b8f",
+ "name": "perturbed-400121",
+ "perturbations": [],
+ "provenance": {
+  "source": "synthetic"
+ },
+ "schema": "lockstep/scenario-card/v1",
+ "sim": {
+  "seed": 400121
+ },
+ "split": "perturbed",
+ "tags": [
+  "synthetic"
+ ]
+}

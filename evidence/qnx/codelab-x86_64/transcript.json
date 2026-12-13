@@ -1,0 +1,215 @@
+{
+ "accel": "tcg",
+ "arch": "x86_64",
+ "boot_a_extra_option": "-serial tcp:127.0.0.1:57770",
+ "boot_b_extra_option": "-chardev socket,id=sts,host=127.0.0.1,port=57778,reconnect-ms=1000 -serial chardev:sts",
+ "env": "QNX",
+ "image": "mkqnximage --type=qemu --arch=x86_64 (defaults, secpol no) + sts-rm/stsctl/servo_wave in /proc/boot (qnx/mkimage_codelab.sh)",
+ "label": "[QNX]",
+ "plain_serial_reconnected": false,
+ "qcc_build_output": "mkdir -p build/qnx-x86_64\nqcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -o build/qnx-x86_64/sts-rm sts_rm.c bus.c sts.c -lsocket   \nqcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -o build/qnx-x86_64/stsctl stsctl.c bus.c sts.c -lsocket   \nqcc -Vgcc_ntox86_64 -O2 -Wall -Wextra -Werror -o build/qnx-x86_64/servo_wave servo_wave.c\nmkdir -p build/qnx-aarch64le\nqcc -Vgcc_ntoaarch64le -O2 -Wall -Wextra -Werror -o build/qnx-aarch64le/sts-rm sts_rm.c bus.c sts.c -lsocket   \nqcc -Vgcc_ntoaarch64le -O2 -Wall -Wextra -Werror -o build/qnx-aarch64le/stsctl stsctl.c bus.c sts.c -lsocket   \nqcc -Vgcc_ntoaarch64le -O2 -Wall -Wextra -Werror -o build/qnx-aarch64le/servo_wave servo_wave.c",
+ "qemu": "pc+16550 (COM2 = second -serial)",
+ "qemu_version": "QEMU emulator version 11.1.3",
+ "chardev_reconnect_option_reconnected": true,
+ "schema": "lockstep/qnx-codelab-lane/v1",
+ "steps": [
+  {
+   "cmd": "ls /dev/ser*",
+   "out": "/dev/ser1  /dev/ser2",
+   "rc": 0,
+   "step": "8"
+  },
+  {
+   "cmd": "cd /tmp && cp /proc/boot/stsctl /proc/boot/sts-rm /proc/boot/servo_wave /tmp/ && ls /tmp",
+   "out": "keep_files  servo_wave  sts-rm  sts-rm.out  stsctl",
+   "rc": 0,
+   "step": "9"
+  },
+  {
+   "cmd": "./stsctl -b /dev/ser2 scan 8",
+   "out": "found id 1\nfound id 2\nfound id 3\nfound id 4\nfound id 5\nfound id 6\n6 servo(s) answered",
+   "rc": 0,
+   "step": "9"
+  },
+  {
+   "cmd": "./stsctl -b /dev/ser2 hexping 1",
+   "out": "sent: FF FF 01 02 01 FB\ngot:  FF FF 01 02 00 FC",
+   "rc": 0,
+   "step": "9"
+  },
+  {
+   "cmd": "./sts-rm -b /dev/ser2 > /tmp/sts-rm.out 2>&1 &",
+   "out": "[1] 348162",
+   "rc": 0,
+   "step": "9"
+  },
+  {
+   "cmd": "cat /tmp/sts-rm.out",
+   "out": "sts-rm: /dev/sts/servo1\nsts-rm: /dev/sts/servo2\nsts-rm: /dev/sts/servo3\nsts-rm: /dev/sts/servo4\nsts-rm: /dev/sts/servo5\nsts-rm: /dev/sts/servo6\nsts-rm: /dev/sts/bus\nsts-rm: 6 servo(s) on /dev/ser2",
+   "rc": 0,
+   "step": "9"
+  },
+  {
+   "cmd": "ls -l /dev/sts",
+   "out": "total 0\ncrw-rw-rw-  1 root root 0,   1 bus\ncrw-rw-rw-  1 root root 0,   1 servo1\ncrw-rw-rw-  1 root root 0,   1 servo2\ncrw-rw-rw-  1 root root 0,   1 servo3\ncrw-rw-rw-  1 root root 0,   1 servo4\ncrw-rw-rw-  1 root root 0,   1 servo5\ncrw-rw-rw-  1 root root 0,   1 servo6",
+   "rc": 0,
+   "step": "9"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "id=1 pos=2048 speed=0 load=0 err=0x00",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "echo goal 2600 > /dev/sts/servo1",
+   "out": "",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "id=1 pos=2088 speed=800 load=552 err=0x00",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "id=1 pos=2128 speed=800 load=512 err=0x00",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "echo torque 0 > /dev/sts/servo2",
+   "out": "",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "echo goal 3000 > /dev/sts/servo2",
+   "out": "",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "cat /dev/sts/servo2",
+   "out": "id=2 pos=2048 speed=0 load=0 err=0x00",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "cat /dev/sts/bus",
+   "out": "tx=13 rx=13 timeouts=0 retries=0 chk_errors=0 resync_bytes=0 stray=0",
+   "rc": 0,
+   "step": "10"
+  },
+  {
+   "cmd": "echo hello > /dev/sts/bus",
+   "out": "",
+   "rc": 1,
+   "step": "10"
+  },
+  {
+   "cmd": "./servo_wave /dev/sts/servo1",
+   "out": "goal 2448 -> pos 2448 after 4 reads\ngoal 1648 -> pos 1648 after 20 reads\ngoal 2048 -> pos 2048 after 10 reads",
+   "rc": 0,
+   "step": "11"
+  },
+  {
+   "cmd": "cat /dev/sts/bus",
+   "out": "tx=50 rx=50 timeouts=0 retries=0 chk_errors=0 resync_bytes=0 stray=0",
+   "rc": 0,
+   "step": "11"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "cat: /dev/sts/servo1: Connection timed out",
+   "rc": 1,
+   "step": "12-reconnect-plain"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "cat: /dev/sts/servo1: Connection timed out",
+   "rc": 1,
+   "step": "12-reconnect-plain"
+  },
+  {
+   "cmd": "(host) sts_emu.py -v output, first lines",
+   "out": "sts-emu listening on 127.0.0.1:57770 servos=[1, 2, 3, 4, 5, 6]\nsts-emu: client connected from 127.0.0.1:57774\nsts-emu: req id=1 instr=0x01 params=\nsts-emu: req id=2 instr=0x01 params=",
+   "rc": 0,
+   "step": "emu_a_log_head"
+  },
+  {
+   "cmd": "cd /tmp && cp /proc/boot/stsctl /proc/boot/sts-rm /proc/boot/servo_wave /tmp/",
+   "out": "",
+   "rc": 0,
+   "step": "12-setup"
+  },
+  {
+   "cmd": "./sts-rm -b /dev/ser2 > /tmp/sts-rm.out 2>&1 &",
+   "out": "[1] 315394",
+   "rc": 0,
+   "step": "12-setup"
+  },
+  {
+   "cmd": "cat /tmp/sts-rm.out",
+   "out": "sts-rm: /dev/sts/servo1\nsts-rm: /dev/sts/servo2\nsts-rm: /dev/sts/servo3\nsts-rm: /dev/sts/servo4\nsts-rm: /dev/sts/servo5\nsts-rm: /dev/sts/servo6\nsts-rm: /dev/sts/bus\nsts-rm: 6 servo(s) on /dev/ser2",
+   "rc": 0,
+   "step": "12-setup"
+  },
+  {
+   "cmd": "echo goal 2600 > /dev/sts/servo1",
+   "out": "",
+   "rc": 0,
+   "step": "12.2"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "id=1 pos=2088 speed=800 load=552 err=0x00",
+   "rc": 0,
+   "step": "12.2"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "id=1 pos=2168 speed=800 load=472 err=0x00",
+   "rc": 0,
+   "step": "12.2"
+  },
+  {
+   "cmd": "cat /dev/sts/servo1",
+   "out": "id=1 pos=2208 speed=800 load=432 err=0x00",
+   "rc": 0,
+   "step": "12.2"
+  },
+  {
+   "cmd": "cat /dev/sts/bus",
+   "out": "tx=11 rx=10 timeouts=0 retries=1 chk_errors=1 resync_bytes=0 stray=0",
+   "rc": 0,
+   "step": "12.2"
+  },
+  {
+   "cmd": "cat /dev/sts/servo3",
+   "out": "cat: /dev/sts/servo3: Connection timed out",
+   "rc": 1,
+   "step": "12.3"
+  },
+  {
+   "cmd": "cat /dev/sts/bus",
+   "out": "tx=14 rx=10 timeouts=3 retries=3 chk_errors=1 resync_bytes=0 stray=0",
+   "rc": 0,
+   "step": "12.3"
+  },
+  {
+   "cmd": "./servo_wave /dev/sts/servo1 > /tmp/wave.out 2>&1 & slay sts-rm; sleep 2; cat /tmp/wave.out",
+   "out": "[2] 385042\nservo_wave: GET_STATE: No such process",
+   "rc": 0,
+   "step": "12.4"
+  },
+  {
+   "cmd": "pidin -p sts-rm | tail -n +2 | wc -l; echo target still answering",
+   "out": "0\ntarget still answering",
+   "rc": 0,
+   "step": "12.4"
+  }
+ ]
+}

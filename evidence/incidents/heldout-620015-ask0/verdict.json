@@ -1,0 +1,45 @@
+{
+ "verdict": "UNNECESSARY",
+ "reason": "Continuing alone succeeded in 8/8 forks; held + oracle takeover succeeded in 8/8. The policy would have managed without help.",
+ "env": "HOST",
+ "frame0_tick": 0,
+ "ghost_start_tick": 224,
+ "ask_tick": 224,
+ "fork": {
+  "K": 8,
+  "expanded": false,
+  "alone": {
+   "k_success": 8,
+   "K": 8,
+   "q05": 0.792491958319267,
+   "q95": 0.9997618261389859
+  },
+  "help": {
+   "k_success": 8,
+   "K": 8,
+   "q05": 0.792491958319267,
+   "q95": 0.9997618261389859
+  }
+ },
+ "ghost_outcome": {
+  "success": true,
+  "reason": "success",
+  "end_tick": 292,
+  "fork_replay_ok": true
+ },
+ "episode_outcome": {
+  "success": true,
+  "reason": "success",
+  "ticks": 310
+ },
+ "horizon_tick": null,
+ "replay_fidelity": {
+  "episode_bit_exact": true,
+  "ghost_bit_exact": true
+ },
+ "log_head": "65f979a77244e0a9e444bf3de67753a224f7dd34a143cb863eff6e2bb6ce9ebc",
+ "card_id": "sha256:9964b5ac2c0d73e43b86b6b928eb4658498b140aa6e3786b1fa4b2e8f590d1af",
+ "seed": 620015,
+ "pool": "heldout",
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4"
+}

@@ -1,0 +1,603 @@
+{
+ "env": "HOST",
+ "files": {
+  "core/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "core/gen_kin.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 98,
+    "percent_1dp": 0.0
+   }
+  },
+  "core/gen_limits.py": {
+   "summary": {
+    "covered_lines": 31,
+    "num_statements": 102,
+    "percent_1dp": 30.4
+   }
+  },
+  "evalx/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/common.py": {
+   "summary": {
+    "covered_lines": 97,
+    "num_statements": 186,
+    "percent_1dp": 52.2
+   }
+  },
+  "evalx/detectors.py": {
+   "summary": {
+    "covered_lines": 44,
+    "num_statements": 213,
+    "percent_1dp": 20.7
+   }
+  },
+  "evalx/evidence.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 372,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/falsifier.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 73,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/faults.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 257,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/ghost.py": {
+   "summary": {
+    "covered_lines": 20,
+    "num_statements": 72,
+    "percent_1dp": 27.8
+   }
+  },
+  "evalx/helpdata.py": {
+   "summary": {
+    "covered_lines": 16,
+    "num_statements": 78,
+    "percent_1dp": 20.5
+   }
+  },
+  "evalx/helpeval.py": {
+   "summary": {
+    "covered_lines": 72,
+    "num_statements": 220,
+    "percent_1dp": 32.7
+   }
+  },
+  "evalx/helpiq.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 96,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/incidents.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 101,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/recgate.py": {
+   "summary": {
+    "covered_lines": 73,
+    "num_statements": 484,
+    "percent_1dp": 15.1
+   }
+  },
+  "evalx/regress.py": {
+   "summary": {
+    "covered_lines": 49,
+    "num_statements": 126,
+    "percent_1dp": 38.9
+   }
+  },
+  "evalx/retrain.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 38,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/run.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 227,
+    "percent_1dp": 0.0
+   }
+  },
+  "evalx/shadow.py": {
+   "summary": {
+    "covered_lines": 277,
+    "num_statements": 311,
+    "percent_1dp": 89.1
+   }
+  },
+  "lspy/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "lspy/lockstep_c.py": {
+   "summary": {
+    "covered_lines": 369,
+    "num_statements": 395,
+    "percent_1dp": 93.4
+   }
+  },
+  "ml/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "ml/calibrate.py": {
+   "summary": {
+    "covered_lines": 45,
+    "num_statements": 125,
+    "percent_1dp": 36.0
+   }
+  },
+  "ml/common.py": {
+   "summary": {
+    "covered_lines": 80,
+    "num_statements": 98,
+    "percent_1dp": 81.6
+   }
+  },
+  "ml/compare.py": {
+   "summary": {
+    "covered_lines": 14,
+    "num_statements": 36,
+    "percent_1dp": 38.9
+   }
+  },
+  "ml/datagen.py": {
+   "summary": {
+    "covered_lines": 67,
+    "num_statements": 127,
+    "percent_1dp": 52.8
+   }
+  },
+  "ml/export.py": {
+   "summary": {
+    "covered_lines": 66,
+    "num_statements": 87,
+    "percent_1dp": 75.9
+   }
+  },
+  "ml/help_head.py": {
+   "summary": {
+    "covered_lines": 150,
+    "num_statements": 204,
+    "percent_1dp": 73.5
+   }
+  },
+  "ml/help_scores.py": {
+   "summary": {
+    "covered_lines": 53,
+    "num_statements": 101,
+    "percent_1dp": 52.5
+   }
+  },
+  "ml/model.py": {
+   "summary": {
+    "covered_lines": 68,
+    "num_statements": 68,
+    "percent_1dp": 100.0
+   }
+  },
+  "ml/parity.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 109,
+    "percent_1dp": 0.0
+   }
+  },
+  "ml/ref_forward.py": {
+   "summary": {
+    "covered_lines": 127,
+    "num_statements": 134,
+    "percent_1dp": 94.8
+   }
+  },
+  "ml/report.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 122,
+    "percent_1dp": 0.0
+   }
+  },
+  "ml/retrain.py": {
+   "summary": {
+    "covered_lines": 37,
+    "num_statements": 164,
+    "percent_1dp": 22.6
+   }
+  },
+  "ml/rollout.py": {
+   "summary": {
+    "covered_lines": 200,
+    "num_statements": 287,
+    "percent_1dp": 69.7
+   }
+  },
+  "ml/scaling.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 56,
+    "percent_1dp": 0.0
+   }
+  },
+  "ml/select_exec.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 29,
+    "percent_1dp": 0.0
+   }
+  },
+  "ml/train.py": {
+   "summary": {
+    "covered_lines": 133,
+    "num_statements": 173,
+    "percent_1dp": 76.9
+   }
+  },
+  "qnx/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "qnx/codelab_lane.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 123,
+    "percent_1dp": 0.0
+   }
+  },
+  "qnx/cue.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 215,
+    "percent_1dp": 0.0
+   }
+  },
+  "qnx/feature_evidence.py": {
+   "summary": {
+    "covered_lines": 62,
+    "num_statements": 95,
+    "percent_1dp": 65.3
+   }
+  },
+  "qnx/io_agreement.py": {
+   "summary": {
+    "covered_lines": 44,
+    "num_statements": 80,
+    "percent_1dp": 55.0
+   }
+  },
+  "qnx/secpol/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "qnx/secpol/merge.py": {
+   "summary": {
+    "covered_lines": 160,
+    "num_statements": 193,
+    "percent_1dp": 82.9
+   }
+  },
+  "qnx/target_lane.py": {
+   "summary": {
+    "covered_lines": 76,
+    "num_statements": 699,
+    "percent_1dp": 10.9
+   }
+  },
+  "qnx/trace_order.py": {
+   "summary": {
+    "covered_lines": 68,
+    "num_statements": 85,
+    "percent_1dp": 80.0
+   }
+  },
+  "render/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "render/annotate.py": {
+   "summary": {
+    "covered_lines": 115,
+    "num_statements": 121,
+    "percent_1dp": 95.0
+   }
+  },
+  "render/incident.py": {
+   "summary": {
+    "covered_lines": 157,
+    "num_statements": 209,
+    "percent_1dp": 75.1
+   }
+  },
+  "render/incident_io.py": {
+   "summary": {
+    "covered_lines": 87,
+    "num_statements": 98,
+    "percent_1dp": 88.8
+   }
+  },
+  "render/make_clips.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 5,
+    "percent_1dp": 0.0
+   }
+  },
+  "render/replay.py": {
+   "summary": {
+    "covered_lines": 198,
+    "num_statements": 206,
+    "percent_1dp": 96.1
+   }
+  },
+  "render/stage.py": {
+   "summary": {
+    "covered_lines": 44,
+    "num_statements": 62,
+    "percent_1dp": 71.0
+   }
+  },
+  "render/style.py": {
+   "summary": {
+    "covered_lines": 22,
+    "num_statements": 22,
+    "percent_1dp": 100.0
+   }
+  },
+  "render/web_assets.py": {
+   "summary": {
+    "covered_lines": 104,
+    "num_statements": 157,
+    "percent_1dp": 66.2
+   }
+  },
+  "sim/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "sim/bus_client.py": {
+   "summary": {
+    "covered_lines": 60,
+    "num_statements": 63,
+    "percent_1dp": 95.2
+   }
+  },
+  "sim/bus_emulator.py": {
+   "summary": {
+    "covered_lines": 321,
+    "num_statements": 351,
+    "percent_1dp": 91.5
+   }
+  },
+  "sim/cards.py": {
+   "summary": {
+    "covered_lines": 38,
+    "num_statements": 39,
+    "percent_1dp": 97.4
+   }
+  },
+  "sim/env.py": {
+   "summary": {
+    "covered_lines": 356,
+    "num_statements": 366,
+    "percent_1dp": 97.3
+   }
+  },
+  "sim/fetch_assets.py": {
+   "summary": {
+    "covered_lines": 18,
+    "num_statements": 46,
+    "percent_1dp": 39.1
+   }
+  },
+  "sim/oracle.py": {
+   "summary": {
+    "covered_lines": 331,
+    "num_statements": 376,
+    "percent_1dp": 88.0
+   }
+  },
+  "sim/recorder.py": {
+   "summary": {
+    "covered_lines": 31,
+    "num_statements": 68,
+    "percent_1dp": 45.6
+   }
+  },
+  "sim/scene.py": {
+   "summary": {
+    "covered_lines": 48,
+    "num_statements": 63,
+    "percent_1dp": 76.2
+   }
+  },
+  "sim/sts.py": {
+   "summary": {
+    "covered_lines": 126,
+    "num_statements": 144,
+    "percent_1dp": 87.5
+   }
+  },
+  "sim/units.py": {
+   "summary": {
+    "covered_lines": 58,
+    "num_statements": 59,
+    "percent_1dp": 98.3
+   }
+  },
+  "tools/__init__.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 0,
+    "percent_1dp": 0.0
+   }
+  },
+  "tools/badges.py": {
+   "summary": {
+    "covered_lines": 136,
+    "num_statements": 191,
+    "percent_1dp": 71.2
+   }
+  },
+  "tools/common.py": {
+   "summary": {
+    "covered_lines": 76,
+    "num_statements": 84,
+    "percent_1dp": 90.5
+   }
+  },
+  "tools/coverage.py": {
+   "summary": {
+    "covered_lines": 74,
+    "num_statements": 119,
+    "percent_1dp": 62.2
+   }
+  },
+  "tools/demo_driver.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 260,
+    "percent_1dp": 0.0
+   }
+  },
+  "tools/demo_host.py": {
+   "summary": {
+    "covered_lines": 201,
+    "num_statements": 245,
+    "percent_1dp": 82.0
+   }
+  },
+  "tools/gate_envelope.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 103,
+    "percent_1dp": 0.0
+   }
+  },
+  "tools/judge_md.py": {
+   "summary": {
+    "covered_lines": 242,
+    "num_statements": 271,
+    "percent_1dp": 89.3
+   }
+  },
+  "tools/lock_check.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 49,
+    "percent_1dp": 0.0
+   }
+  },
+  "tools/qnx_log_check.py": {
+   "summary": {
+    "covered_lines": 93,
+    "num_statements": 107,
+    "percent_1dp": 86.9
+   }
+  },
+  "tools/qnx_open_vs_secure.py": {
+   "summary": {
+    "covered_lines": 52,
+    "num_statements": 72,
+    "percent_1dp": 72.2
+   }
+  },
+  "tools/readme_numbers.py": {
+   "summary": {
+    "covered_lines": 42,
+    "num_statements": 63,
+    "percent_1dp": 66.7
+   }
+  },
+  "tools/render_devpost.py": {
+   "summary": {
+    "covered_lines": 174,
+    "num_statements": 213,
+    "percent_1dp": 81.7
+   }
+  },
+  "tools/run_tests.py": {
+   "summary": {
+    "covered_lines": 0,
+    "num_statements": 98,
+    "percent_1dp": 0.0
+   }
+  },
+  "tools/sha256sums.py": {
+   "summary": {
+    "covered_lines": 55,
+    "num_statements": 76,
+    "percent_1dp": 72.4
+   }
+  },
+  "tools/test_ledger.py": {
+   "summary": {
+    "covered_lines": 29,
+    "num_statements": 46,
+    "percent_1dp": 63.0
+   }
+  },
+  "tools/verify.py": {
+   "summary": {
+    "covered_lines": 264,
+    "num_statements": 401,
+    "percent_1dp": 65.8
+   }
+  }
+ },
+ "lang": "Python",
+ "platform": "Darwin-arm64",
+ "schema": "lockstep/coverage-report/v1",
+ "scope": "in-process line coverage of the repo's Python under `pytest` ([tool.coverage] in pyproject.toml; tests/, third_party/, web/ excluded; subprocesses not traced)",
+ "tool": "coverage.py 7.6.10 via pytest-cov",
+ "totals": {
+  "covered_lines": 6050,
+  "num_statements": 11712,
+  "percent_1dp": 51.7
+ }
+}

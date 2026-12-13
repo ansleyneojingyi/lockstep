@@ -1,0 +1,86 @@
+# Lockstep requirements & traceability (DEVOPS v1, derived from docs/CONTRACTS.md and the plan).
+# tools/judge_md.py turns this into docs/JUDGE.md. Nothing here is a result: status is computed
+# from the test ledger (evidence/ci/test_ledger.jsonl) and committed evidence only.
+#
+# How a test gets linked to a requirement (either works, both are unioned):
+#   1. list it under `tests:` here — pytest node id (tests/py/x.py::test_y) or C id c:<suite>::<name>
+#      (C ids come from `LSTEST <name> PASS|FAIL` lines printed by the C test runner), or
+#   2. put the tag  REQ-XXX-NNN  in a comment inside (or directly above) the test function.
+# How a QNX feature gets linked to code: put  QNX-EVIDENCE:Fnn <short what>  in a comment at the
+# exact line that implements it (C, shell, buildfile, secpol). judge_md.py records file:line.
+# `qnx_evidence:` globs (relative to repo root) mark a requirement as SHOWN [QNX] when they match
+# committed, scrubbed files under evidence/qnx/.
+
+criteria:  # QNX Global Hackathon judging criteria (Devpost; press release 2026)
+  - id: C-TECH
+    name: Technological implementation
+  - id: C-DESIGN
+    name: Design
+  - id: C-IMPACT
+    name: Potential impact
+  - id: C-IDEA
+    name: Quality of the idea
+  - id: C-QNX
+    name: Best use of QNX-specific technologies
+
+features:  # QNX mechanisms; tag the implementing line with QNX-EVIDENCE:<id>
+  - {id: F01, title: "Boot-to-HOLD (INSTANT-ON): first bus frame is the hold frame", criteria: [C-QNX, C-TECH]}
+  - {id: F02, title: "HELP as a held reply (_RESMGR_NOREPLY, MsgReply on RESOLVE)", criteria: [C-QNX, C-IDEA]}
+  - {id: F03, title: "io_unblock handling for a held policy", criteria: [C-QNX, C-TECH]}
+  - {id: F04, title: "Policy death -> HOLD (disconnect pulse / procmgr_event_notify)", criteria: [C-QNX, C-TECH]}
+  - {id: F05, title: "Wall-clock lease watchdog + epoch/seq lease checks", criteria: [C-QNX, C-TECH]}
+  - {id: F06, title: "secpol types policy_t / console_t / ghost_t and custom class lockstep{takeover}", criteria: [C-QNX, C-DESIGN]}
+  - {id: F07, title: "Custom ability lockstep/takeover (procmgr_ability_create); abilities locked", criteria: [C-QNX]}
+  - {id: F08, title: "Policy spawned with POSIX_SPAWN_HOLD + SETTYPEID + reduced credentials", criteria: [C-QNX]}
+  - {id: F09, title: "Policy weights in sealed shared memory (SHMCTL_SEAL)", criteria: [C-QNX]}
+  - {id: F10, title: "Private channel, pulse pool, priority band, SCHED_SPORADIC policy", criteria: [C-QNX, C-TECH]}
+  - {id: F11, title: "Policy denied socket() and the arm path (EPERM) by secpol", criteria: [C-QNX, C-DESIGN]}
+  - {id: F12, title: "Kernel-trace event-order lane (ordering only, no timestamps)", criteria: [C-QNX]}
+  - {id: F13, title: "Resource manager paths /dev/lockstep/{cmd,takeover,status,ghost,log}", criteria: [C-QNX, C-DESIGN]}
+  - {id: F14, title: "STS bus over a QNX serial driver (devc-ser8250 COM2 on the x86_64 lane; devc-serpl011 on aarch64)", criteria: [C-QNX, C-TECH]}
+  - {id: F15, title: "Quarantine via shm_create_handle + revoke (SHOULD)", criteria: [C-QNX]}
+
+requirements:
+  # ---- rt-core gate (CONTRACTS §4) -------------------------------------------------------
+  - {id: REQ-GATE-001, text: "rt-core asserts HOLD at boot before anything else", source: "CONTRACTS §4", features: [F01], criteria: [C-TECH, C-QNX], qnx_evidence: ["evidence/qnx/*/boot*"]}
+  - {id: REQ-GATE-002, text: "Chunk with epoch != current epoch -> HOLD, reason STALE_EPOCH", source: "CONTRACTS §4", features: [F05], criteria: [C-TECH]}
+  - {id: REQ-GATE-003, text: "Chunk with non-increasing seq -> HOLD, reason REPLAY_SEQ", source: "CONTRACTS §4", features: [F05], criteria: [C-TECH]}
+  - {id: REQ-GATE-004, text: "Chunk with base_tick < tick - H is rejected", source: "CONTRACTS §4", features: [F05], criteria: [C-TECH]}
+  - {id: REQ-GATE-005, text: "Wall-clock watchdog expiry -> HOLD, reason LEASE_EXPIRED", source: "CONTRACTS §4", features: [F05], criteria: [C-TECH, C-QNX], qnx_evidence: ["evidence/qnx/*/fault*", "evidence/qnx/fault_matrix_qnx.json"]}
+  - {id: REQ-GATE-006, text: "Joint targets outside position limits are clamped/rejected", source: "CONTRACTS §4", criteria: [C-TECH]}
+  - {id: REQ-GATE-007, text: "Joint targets exceeding max velocity per tick are clamped/rejected", source: "CONTRACTS §4", criteria: [C-TECH]}
+  - {id: REQ-GATE-008, text: "End-effector targets outside the workspace box (FK) are rejected", source: "CONTRACTS §4", criteria: [C-TECH]}
+  - {id: REQ-GATE-009, text: "HELP -> HELP/HOLD and no reply until console RESOLVE (held reply)", source: "CONTRACTS §4", features: [F02], criteria: [C-IDEA, C-QNX], qnx_evidence: ["evidence/qnx/*/help*", "evidence/qnx/trace_order_*.json"]}
+  - {id: REQ-GATE-010, text: "Policy death while held -> stays HOLD, reason POLICY_DEATH; human may still take over", source: "CONTRACTS §4", features: [F04], criteria: [C-TECH, C-QNX], qnx_evidence: ["evidence/qnx/*/death*", "evidence/qnx/*/fault*", "evidence/qnx/*/plat_events.jsonl"]}
+  - {id: REQ-GATE-011, text: "TAKE requires the takeover permission; the policy never has it", source: "CONTRACTS §4", features: [F06, F07], criteria: [C-DESIGN, C-QNX], qnx_evidence: ["evidence/qnx/*/secpol*", "evidence/qnx/feature_evidence.json"]}
+  - {id: REQ-GATE-012, text: "Epoch increments on policy restart; chunks from the old epoch are refused", source: "CONTRACTS §4", features: [F04, F05], criteria: [C-TECH]}
+  - {id: REQ-GATE-013, text: "ls_gate_step is pure and deterministic (same events -> same outputs)", source: "CONTRACTS §1, §4", criteria: [C-TECH]}
+  # ---- STS bus (CONTRACTS §2) ---------------------------------------------------------------
+  - {id: REQ-STS-001, text: "STS packet encode/decode round-trips; CHK = ~(ID+LEN+INSTR+sum P) & 0xFF", source: "CONTRACTS §2", features: [F14], criteria: [C-TECH]}
+  - {id: REQ-STS-002, text: "Parser rejects bad checksum, bad length, truncated and dropped-byte frames", source: "CONTRACTS §2", features: [F14], criteria: [C-TECH]}
+  - {id: REQ-STS-003, text: "STS parser survives fuzzing under ASan/UBSan (libFuzzer)", source: "plan §3 item 14", criteria: [C-TECH]}
+  - {id: REQ-STS-004, text: "Emulator advances physics exactly one control tick per broadcast SYNC_WRITE", source: "CONTRACTS §2", criteria: [C-TECH], tests: [tests/py/test_sim_emulator.py::test_tick_protocol_and_physics_advance]}
+  - {id: REQ-STS-005, text: "Injected bus faults lead to HOLD with BUS_FAULT, never an unsafe write", source: "CONTRACTS §2, §4", criteria: [C-TECH, C-QNX], qnx_evidence: ["evidence/qnx/*/fault*", "evidence/qnx/fault_matrix_qnx.json"]}
+  # ---- policy / MLP (CONTRACTS §5) -----------------------------------------------------------
+  - {id: REQ-MLP-001, text: ".lsw loader validates magic, dims and sizes; rejects malformed files", source: "CONTRACTS §5", criteria: [C-TECH]}
+  - {id: REQ-MLP-002, text: "C MLP ensemble output matches PyTorch bit-for-bit on the same platform", source: "CONTRACTS §5", criteria: [C-TECH]}
+  - {id: REQ-MLP-003, text: "Help score in C equals the Python definition (mean normalized ensemble variance)", source: "CONTRACTS §5", criteria: [C-IDEA, C-TECH]}
+  # ---- determinism, logs, evidence ------------------------------------------------------------
+  - {id: REQ-DET-001, text: "Same seed + same inputs -> bit-identical simulation results", source: "CONTRACTS §1", criteria: [C-TECH], tests: [tests/py/test_sim_env.py::test_same_seed_bit_identical, tests/py/test_sim_env.py::test_snapshot_restore_bit_exact, tests/py/test_ml_determinism.py::test_train_deterministic]}
+  - {id: REQ-LOG-001, text: "Decision log is hash-chained; any edit/reorder/truncation is detected", source: "CONTRACTS §8", criteria: [C-TECH, C-DESIGN]}
+  - {id: REQ-LOG-002, text: "No wall-clock/timing keys or values in QNX logs (CI-enforced)", source: "CONTRACTS §8, §11", criteria: [C-QNX]}
+  - {id: REQ-CARD-001, text: "Scenario card id = sha256 of canonical JSON without id", source: "CONTRACTS §7", criteria: [C-DESIGN], tests: [tests/py/test_eval_core.py::test_card_id_is_canonical_sha256]}
+  # ---- evaluation (CONTRACTS §9, plan §3 items 6-8) ------------------------------------------
+  - {id: REQ-EVAL-001, text: "Ghost fork yields JUSTIFIED / UNNECESSARY / TOO_LATE / AMBIGUOUS per ask", source: "CONTRACTS intro, plan §3 item 7", criteria: [C-IDEA, C-IMPACT], tests: [tests/py/test_eval_core.py::test_verdict_rules]}
+  - {id: REQ-EVAL-002, text: "Help-score detector compared against random-ask and fixed-clock baselines", source: "plan §3 item 6", criteria: [C-IDEA], tests: [tests/py/test_helpiq_eval.py::test_first_ask_only_and_clock_is_deadline, tests/py/test_helpiq_eval.py::test_metrics_rescue_and_harm]}
+  - {id: REQ-EVAL-003, text: "v1 vs v2 on held-out incidents with exact McNemar + Wilson CIs", source: "plan §3 item 8", criteria: [C-TECH, C-IMPACT], tests: [tests/py/test_eval_core.py::test_wilson_and_mcnemar_match_devops_verifier]}
+  - {id: REQ-EVAL-004, text: "Release gate: a known-bad policy must FAIL", source: "plan §3 item 8", criteria: [C-TECH, C-IMPACT], tests: [tests/py/test_eval_core.py::test_gate_fail_on_regressed_card, tests/py/test_eval_core.py::test_make_broken_changes_only_out_mean]}
+  # ---- QNX target lane --------------------------------------------------------------------------
+  - {id: REQ-QNX-001, text: "On the secure image the policy gets EPERM for socket(), the arm path and takeover", source: "plan §3 item 9", features: [F06, F11], criteria: [C-QNX, C-DESIGN], qnx_evidence: ["evidence/qnx/*/secpol*", "evidence/qnx/*/eperm*", "evidence/qnx/feature_evidence.json"], tests: [tests/py/test_sys_qnx_secpol.py::test_merge_drops_forbidden_rights]}
+  - {id: REQ-QNX-002, text: "Fault matrix passes on the QNX target (logs scrubbed of timing)", source: "plan §3 item 10", criteria: [C-QNX, C-TECH], qnx_evidence: ["evidence/qnx/*/fault_matrix*.json", "evidence/qnx/fault_matrix_qnx.json"], tests: [tests/py/test_qnxsec_lane2.py::test_summary_qnx_matches_sources]}
+  - {id: REQ-QNX-003, text: "Event-order trace shows the policy REPLY-blocked on rt-core during HELP (no timestamps)", source: "plan §3 item 12", features: [F12, F02], criteria: [C-QNX], qnx_evidence: ["evidence/qnx/*/event_order*", "evidence/qnx/trace_order_*.json"], tests: [tests/py/test_sys_qnx_secpol.py::test_trace_order_checks]}
+  # ---- reproducibility / repo hygiene (DEVOPS) ---------------------------------------------------
+  - {id: REQ-DEVOPS-001, text: "Licence guard: no QNX SDP artefacts in repo/evidence; QNX logs carry no timing", source: "CONTRACTS §11, plan §9", criteria: [C-QNX, C-DESIGN]}
+  - {id: REQ-DEVOPS-002, text: "make verify re-checks hash chains, SHA256SUMS and statistics from raw files", source: "CONTRACTS §10", criteria: [C-TECH, C-DESIGN]}
+  - {id: REQ-DEVOPS-003, text: "JUDGE.md regenerates byte-identically from committed inputs", source: "task brief", criteria: [C-DESIGN]}
+  - {id: REQ-DEVOPS-004, text: "make demo-host runs the real multi-process stack over sockets and fails loudly", source: "CONTRACTS §10", criteria: [C-TECH, C-DESIGN]}

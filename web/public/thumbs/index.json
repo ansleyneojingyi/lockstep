@@ -1,0 +1,54 @@
+{
+ "schema": "lockstep/thumbs/v1",
+ "note": "Last-tick stills of the recorded poses, drawn by web/src/ui/still.ts; shown only while the pose hashes match the staged evidence.",
+ "thumbs": {
+  "heldout-620002-ask0": {
+   "real_sha256": "a92fd686b0b7b3f297db409de4d8705de85e0211624bd9f88108b71a7f80a26f",
+   "ghost_sha256": "02472b43e2650c203f3b723c5e5b7a9e4bc7626aaa9c15ec76e8d45c41b63c08"
+  },
+  "heldout-620015-ask0": {
+   "real_sha256": "8f06f8937ff4bb5f858d85515cb6f6c2ed534f12ddaac303fd3ac6607488e657",
+   "ghost_sha256": "8e5c389960afff61b1b76273862daf36e0655b08d8d50858bfe407351d9f34e4"
+  },
+  "heldout-620021-ask0": {
+   "real_sha256": "cd86c0a9d290f69ae51cb5fcc94e39368c188abe072b4ad39f74fcdfd8870622",
+   "ghost_sha256": "5db31a1393dc0dc1ac960149a301af888fad7140f0652b3d1134e602f0f97529"
+  },
+  "heldout-620021-ask1": {
+   "real_sha256": "cd86c0a9d290f69ae51cb5fcc94e39368c188abe072b4ad39f74fcdfd8870622",
+   "ghost_sha256": "4e3cbc814f3dd3d584c976dcf0242ebb5f54935bcdcfed2fe6bbc4868caf292b"
+  },
+  "heldout-620028-ask0": {
+   "real_sha256": "b4c3edf85e61b3c2ace9862b91d675e97b4cead1094ec38cf9784e7404b3d75a",
+   "ghost_sha256": "4a37fa1c35833b2958643d4090430c46c59bfbf423b31aa282e9bfab55759923"
+  },
+  "heldout-620028-ask1": {
+   "real_sha256": "b4c3edf85e61b3c2ace9862b91d675e97b4cead1094ec38cf9784e7404b3d75a",
+   "ghost_sha256": "7bf1e1c159f64ee378596cca5aa8a33388a63fa626dde7df3212e4af30c2957b"
+  },
+  "heldout-620034-ask0": {
+   "real_sha256": "fcdaf207e0f3564012b8455e18200e6da450ccd19a88b1943b6e1e891c634f50",
+   "ghost_sha256": "dcdd74f40ef0c7e5aeaf3350d4b8eeb86879d2c596fd7243bfa5c67c46d9f33e"
+  },
+  "heldout-620034-ask1": {
+   "real_sha256": "fcdaf207e0f3564012b8455e18200e6da450ccd19a88b1943b6e1e891c634f50",
+   "ghost_sha256": "a961dab1038785fd766f728d9e8d75a63bdcfb1dad77aad08a3e0e90ed5cf79c"
+  },
+  "heldout-620040-ask0": {
+   "real_sha256": "2d27771b29eb19ee1b1a6c47a35e8d775cc22d636d686a58ac2b1e01e3b9220f",
+   "ghost_sha256": "7a49e485c4a7d131aac4e7afeb2bfa925d7b8a56a12d7a8458dc49a02d7104bc"
+  },
+  "heldout-620067-ask0": {
+   "real_sha256": "3428e5c0494e607f54e7d25b21531da30cb6b165f46a90950038d77f5ab904c4",
+   "ghost_sha256": "5f119eb4cb7f9c36603095cd0ccacaf9ee9d24f616fd14ceaff942634f59d845"
+  },
+  "heldout-620094-ask0": {
+   "real_sha256": "c661c2d0c85d18e5646e7ee863f14b52a8fe638e6db19c6d52f2af8025c6cdc4",
+   "ghost_sha256": "9288024c26d23b558d14e7e0cac5569c33b9d8b781c996aee03b5641d706f552"
+  },
+  "heldout-620103-ask3": {
+   "real_sha256": "50aa2d1f3fc98eb308d786999455314e37f66ca272f0a29f4d63f3754ea421cc",
+   "ghost_sha256": "624876b52353ea7afb7e3fd750adb29dcba93b5119d5adbd7e0249cbbd868033"
+  }
+ }
+}

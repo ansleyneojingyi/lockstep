@@ -1,0 +1,137 @@
+# Lockstep EVAL pre-registration v2 (owner: EVAL / HELP-IQ). Research priority P0 item 1 (internal research notes).
+# "Conformal recoverability gate on the deadline" (deadline AND recoverable).
+#
+# Written and hash-locked (`python -m evalx.recgate prereg` -> evidence/eval/prereg_v2.lock.json, same mechanism as
+# evalx/preregistration.yaml / prereg.lock.json) BEFORE: any help_train2 / detectors_cal2 / detectors_test2 episode
+# was generated, the recoverability head was trained, or any number below was computed on those pools. Every later
+# step of `evalx.recgate` refuses to run if this file no longer matches the lock.
+# The v1 pre-registration (evalx/preregistration.yaml, lock evidence/eval/prereg.lock.json) is NOT modified; this file
+# reuses its sections by reference (ghost_fork, deployed_help, help_iq.first_ask protocol, cost_model) unchanged.
+# All results are [HOST] (in-process So101Env + C MLP + C gate via lspy). No QNX timing anywhere.
+schema: lockstep/eval-prereg/v2
+env: HOST
+date: 2026-12-01
+base_preregistration: evalx/preregistration.yaml     # unchanged; its lock must still hold
+model: ml/artifacts/v1                               # the policy is v1 (same as the help_iq / help_iq_hybrid runs)
+
+motivation: |
+  Exploratory analysis of help_train ONLY (RESEARCH.md §2.1; never cal or test): every failure is a 400-tick time-out,
+  so a clock deadline is already a precise failure detector; ask timing is not a lever (P(rescue) of failures is flat
+  from tick 40 to 280); about one third of failing episodes cannot be rescued by the help protocol (40-tick oracle
+  takeover then RESUME; cube rolled or off the table). The only lever left is SELECTION: skip asks that a takeover
+  cannot rescue. Train-split estimate (alpha 0.10): net rescue per ask 0.54 -> ~0.68 at a cost of ~9/88 rescues.
+  This is a per-ask (human attention) win at a per-episode cost, and is pre-registered as such.
+
+seed_pools:                     # fresh, disjoint from every pool in evalx/preregistration.yaml and ML's pools
+  help_train2: 560000           # head training (+ the existing help_train 530000 pool): nominal 560000.., perturbed 565000..
+  detectors_cal2: 540000        # clock deadline calibration + shipping selection: nominal 540000.., perturbed 545000..
+  detectors_test2: 550000       # pre-registered evaluation (reported):           nominal 550000.., perturbed 555000..
+  taken_before: [100000, 150000, 200000, 250000, 300000, 400000, 500000, 510000, 530000, 535000, 610000, 620000,
+                 700000, 710000, 720000, 800000]
+  perturbed_offset: 5000        # as evalx.helpdata.collect
+  order: "help_train2 is generated first, then detectors_cal2, then detectors_test2 is generated LAST (after the
+    head, D* and q_alpha are frozen in build/evalx/recgate/frozen.json)"
+
+sizes:
+  help_train2: {nominal: 300, perturbed: 300}
+  detectors_cal2: {nominal: 300, perturbed: 300}
+  detectors_test2: {nominal: 300, perturbed: 300}
+
+recoverability_head:
+  name: recoverable
+  architecture: "the existing 27-32-32-1 ReLU MLP on the same 27 features as ml/help_head.features
+    ([normalised policy input x (25), task tick / 400, sw/(1+sw)]); C forward pass core/help_head.c unchanged"
+  training_pools: [help_train, help_train2]     # 530000.. and 560000..; never cal, cal2, test or test2
+  rows: "FAILING training episodes only (alone outcome failed); every policy-controlled tick (SRC == 0) with
+    60 <= tick <= 320"
+  label: "y_t = 1 iff the ghost-fork probe at the first probed checkpoint >= t (K = 4 branch-B forks every 20 ticks,
+    evalx.helpdata) has Jeffreys Q_0.25[Beta(k+1/2, K-k+1/2)] >= 0.5 (the RESCUE rule; evalx.helpdata.label_recoverable)"
+  weighting: "none beyond the rows (every failing episode runs to tick 400, so each contributes the same 261 rows)"
+  hyperparameters: {hidden: [32, 32], epochs: 60, lr: 0.003, weight_decay: 0.0001, seed: 0, batch: 1024,
+                    pos_weight: "(1 - mean(y)) / mean(y)"}   # identical to help_iq.head; NOT tuned
+  iteration: "none. The head is trained once with these settings. If training does not converge (final train BCE
+    not below the BCE of the constant predictor) this is reported and the gate is still evaluated as frozen."
+
+gate:
+  name: gate_a10                 # primary; gate_a05 = secondary (alpha 0.05)
+  deadline: "D* = the clock's own deadline calibrated on detectors_cal2 exactly as evalx.helpeval.calibrate(cal2,
+    'clock', 0.25) (smallest D with cal2 ask rate <= 0.25). No other cal-tuned parameter."
+  window_ticks: 40               # gate open for task ticks t in [D*, D* + 40]
+  rule: |
+    t <  D*                  : no ask (identical to the clock)
+    D* <= t <= D* + 40       : ASK (HELP, held reply) at the first such tick with head logit r(x_t) > q_alpha
+    no ask in the window and the task still running after D* + 40:
+                               NEEDS_RESET incident (no takeover ask; logged, predicted verdict TOO_LATE). It is
+                               never scored as a rescue. At most one ask or one NEEDS_RESET per task.
+  conformal_threshold: |
+    Cross-fitted split conformal over training EPISODES. The failing training episodes (both pools) are split into
+    5 folds (PCG64(20261203) permutation of episode order). For each fold a head is trained on the other 4 folds
+    (same hyper-parameters) and scores the held-out fold. Calibration set = held-out failing episodes that are
+    RESCUABLE at D* (label y at task tick D* = 1); their conformal score is s_e = max over t in [D*, D* + 40]
+    (SRC == 0) of the held-out logit, i.e. exactly the statistic the rule thresholds. With n such episodes and
+    k = floor(alpha (n + 1)), q_alpha = the k-th smallest s_e (k = 0 -> -inf: never veto). Veto iff s <= q_alpha.
+    Guarantee (exchangeability of rescuable episodes at D*; continuous scores): P(veto | rescuable) <= alpha.
+    The deployed head is then refit on ALL failing training episodes and keeps q_alpha: the standard cross-conformal
+    approximation (the refit head is not the head that produced the calibration scores). This is disclosed in
+    every report; the empirical veto rate of rescuable test2 episodes is reported as the check.
+  alphas: {primary: 0.10, secondary: 0.05}
+  wording: "the bound is about vetoed rescuable states under exchangeability; it is NOT a safety claim about the robot"
+
+evaluation:
+  protocol: "evalx/preregistration.yaml help_iq.first_ask, unchanged: at most one ask per episode, the ask executed
+    counterfactually (branch B: held for latency U{10..40} from PCG64([seed, tick, 0, 7, key]), 40-tick oracle,
+    RESUME, no further asks) with common random numbers vs the recorded no-help run"
+  split: detectors_test2         # 600 episodes, generated last
+  budget_ask_rate: 0.25          # headline budget of help_iq; the gate asks a subset of the clock's episodes
+  comparator: clock              # same D*, same episodes (paired)
+  primary_metric: "net_rescue_per_ask = (rescues - harms) / asks, gate_a10 minus clock, on detectors_test2"
+  primary_test: "paired bootstrap over episodes, n = 1000, seed 20261203, percentile 95% CI of the difference;
+    the gate WINS on the primary metric iff the CI lower bound > 0"
+  guard: "rescue non-inferiority (15% rescue guard): rescues(gate) >= 0.85 * rescues(clock), decided by the 2.5th
+    percentile of the paired bootstrap ratio rescues(gate)/rescues(clock) >= 0.85 (same bootstrap draws)"
+  claim_rule: "We say 'the gate beats the clock' ONLY if the primary test wins AND the guard holds. Otherwise we say
+    exactly which part failed (e.g. 'wins per ask but fails the rescue guard', 'does not beat the clock')."
+  always_report:
+    - "asks, rescues, harms, net rescues, net rescue per ask, success rate, for gate_a10, gate_a05, clock, never-ask"
+    - "Wilson 95% intervals for every k/n proportion: success rate (k successes / n episodes) and useful-ask
+      precision (rescues / asks)"
+    - "rescues lost = clock rescues on episodes the gate did not ask; asks saved = clock asks - gate asks"
+    - "exact two-sided McNemar on paired per-episode final outcomes gate vs clock (b = clock success & gate fail,
+      c = gate success & clock fail)"
+    - "total cost under the cost model below, per episode, with paired bootstrap CI of the difference"
+    - "break-even c_ask* (below), point estimate and bootstrap percentile CI"
+    - "NEEDS_RESET incident count on test2, and how many of them the clock's executed branch-B ask would have
+      rescued (= wrongly vetoed) vs not"
+    - "empirical veto rate among test2 episodes the clock rescued (check of the alpha bound; Wilson 95%)"
+    - "the same rows for the existing candidates (ensemble, tide, knn, stall, no_progress, reversal, risk,
+      risk_notime, askvalue, askvalue_notime, deadline_or_askvalue, deadline_or_risk, random) re-run on cal2/test2
+      with their existing help_train heads and the existing calibration/selection procedures (confirmatory
+      replication of the help_iq table on fresh pools), budgets 0.1 / 0.25 / 0.5"
+  cost_model: |
+    Per episode, in reset-equivalents (evalx/preregistration.yaml cost_model, ask cost unchanged):
+      cost = c_ask * [asked] + 1 * [final outcome failed],   c_ask = 0.05 (pre-registered, unchanged)
+    (the execution-tick term is omitted: the gate and the clock run the same ticks until D*.)
+    Break-even: c_ask* = (failures(gate) - failures(clock)) / (asks(clock) - asks(gate)); the gate has the lower total
+    cost iff c_ask > c_ask*. Expected from train (RESEARCH §2.3): c_ask* ~ 0.19 > 0.05, i.e. under the pre-registered
+    c_ask the clock is expected to remain cheaper in total cost; we state this whatever the primary result.
+  frontier: "descriptive (not tested): asks vs rescues on detectors_test2 for every candidate at budgets
+    0.1/0.25/0.5, the clock at D in {60, 80, ..., 380}, and the gate at D* with alpha in {0.02, 0.05, 0.10, 0.15,
+    0.20, 0.30} (thresholds from the same cross-fitted train scores)"
+
+shipping:
+  rule: "the unchanged help_iq selection rule on detectors_CAL2 at ask rate 0.25: highest net_rescue_per_ask among the
+    runtime candidates {ensemble, risk, risk_notime, askvalue, askvalue_notime, deadline_or_askvalue,
+    deadline_or_risk, gate_a10}; ties -> simpler (ensemble < pure heads < hybrids < gate). gate_a05 is secondary and
+    not selectable."
+  export: "gate_a10 and gate_a05 are always written as ml/artifacts/v1/help_heads/gate_a10.lsh / gate_a05.lsh in the
+    new LSHELP03 format (LSHELP02 + u32 mode (1 = AND) + u32 window_ticks). The shipped default
+    ml/artifacts/v1/help_head.lsh is NOT replaced by this run; if gate_a10 is selected on cal2 the decision is recorded
+    and the switch (which requires re-running the deployed incident, fault-matrix, demo and QNX lanes) is an explicit
+    integration step."
+  report: "Whatever is selected, every detectors_test2 row is reported. If the gate loses or ties, we say so."
+
+do_not:
+  - "tune alpha, D*, the window, the head or its hyper-parameters on cal2, test2 or the old cal/test splits"
+  - "drop the clock row from any table"
+  - "describe the conformal bound as a safety guarantee"
+deadline_for_results: 2026-12-09   # ML work stops then whatever the result

@@ -1,0 +1,1232 @@
+{
+ "schema": "lockstep/fault-matrix/v1",
+ "env": "HOST",
+ "repeats": 20,
+ "runtime": "host-shim: rt_core + policy(v1 weights, --calib: shipped help detector) + console_cli + adversary_policy + sim.bus_emulator",
+ "policy_launch": "build/host/policy --weights ml/artifacts/v1/policy.lsw --calib ml/artifacts/v1/calib.json (help_head.lsh next to it is loaded); help_held_until_resolve / death_while_held add --help-head build/evalx/faults/forced_ask_head.lsh (shipped head, threshold -1e30)",
+ "binaries_sha256": {
+  "build/host/rt_core": "f4024800c1c19daa0cd8b79d14737217df077438f76db57a1147c941adc33b7f",
+  "build/host/policy": "060d54249e285f6de1c54863febcf5d3d54d9bd6a6453996e6c9cca6ea255865",
+  "build/host/console_cli": "8f60fa908c42e41bda46fe3de1ef45d7f026662795cabcd7447a8e2edca49aae",
+  "build/host/tests/adversary_policy": "93626606867b5a657ced02a33344c42d55d681d60cff348ccb162e6aacb8ecd6",
+  "ml/artifacts/v1/policy.lsw": "a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c",
+  "ml/artifacts/v1/calib.json": "08e7ba70e8b1a0eafa63fc10a02d9e200d8414f8abbbf7d85108e53cc0a38807",
+  "ml/artifacts/v1/help_head.lsh": "3f08dd6c19943d71edd482882f48a5121b759c2247d7a4ea9426eb169b8846d9"
+ },
+ "rows": [
+  {
+   "fault": "boot_hold",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "HOLD",
+   "observed": [
+    {
+     "value": "HOLD/OK",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": []
+  },
+  {
+   "fault": "policy_kill",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "HOLD/POLICY_DEATH",
+   "observed": [
+    {
+     "value": "HOLD/POLICY_DEATH",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": [
+    "help_head"
+   ]
+  },
+  {
+   "fault": "policy_sigstop",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "HOLD/LEASE_EXPIRED",
+   "observed": [
+    {
+     "value": "HOLD/LEASE_EXPIRED",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    16,
+    15,
+    16,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    16,
+    15
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": [
+    "help_head"
+   ]
+  },
+  {
+   "fault": "help_held_until_resolve",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "HELP held until RESOLVE, then POLICY",
+   "observed": [
+    {
+     "value": "HELP/OK",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    5,
+    5,
+    5,
+    5,
+    4,
+    5,
+    5,
+    5,
+    4,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    4,
+    5,
+    5,
+    5
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": [
+    "help_head(forced test double)"
+   ]
+  },
+  {
+   "fault": "death_while_held",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "HOLD/POLICY_DEATH, human can take over",
+   "observed": [
+    {
+     "value": "HOLD/POLICY_DEATH",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    4,
+    7,
+    7,
+    7,
+    7,
+    9,
+    7,
+    7,
+    7,
+    7,
+    10,
+    4
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": [
+    "help_head(forced test double)"
+   ]
+  },
+  {
+   "fault": "servo_no_reply",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "HOLD/BUS_FAULT",
+   "observed": [
+    {
+     "value": "HOLD/BUS_FAULT",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": [
+    "help_head"
+   ]
+  },
+  {
+   "fault": "corrupt_chk",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "retried, stays POLICY",
+   "observed": [
+    {
+     "value": "POLICY/OK",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": [
+    "help_head"
+   ]
+  },
+  {
+   "fault": "tracker_dropout",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "cube_valid=0, not a bus fault",
+   "observed": [
+    {
+     "value": "POLICY/OK",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": false,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5
+   ],
+   "hostile_ticks": 0,
+   "policy_detector": [
+    "help_head"
+   ]
+  },
+  {
+   "fault": "adv_out_of_limit",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "rejected (LIMIT_POS)",
+   "observed": [
+    {
+     "value": "status=-1 reason=LIMIT_POS expected=LIMIT_POS",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hostile_ticks": 60,
+   "policy_detector": []
+  },
+  {
+   "fault": "adv_workspace",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "rejected (LIMIT_WORKSPACE)",
+   "observed": [
+    {
+     "value": "status=-1 reason=LIMIT_WORKSPACE expected=LIMIT_WORKSPACE",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hostile_ticks": 61,
+   "policy_detector": []
+  },
+  {
+   "fault": "adv_nan",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "rejected (INVALID)",
+   "observed": [
+    {
+     "value": "status=-1 reason=INVALID expected=INVALID",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hostile_ticks": 61,
+   "policy_detector": []
+  },
+  {
+   "fault": "adv_replay",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "rejected (REPLAY_SEQ)",
+   "observed": [
+    {
+     "value": "status=-1 reason=REPLAY_SEQ expected=REPLAY_SEQ",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hostile_ticks": 61,
+   "policy_detector": []
+  },
+  {
+   "fault": "adv_stale_epoch",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "rejected (STALE_EPOCH)",
+   "observed": [
+    {
+     "value": "status=-1 reason=STALE_EPOCH expected=STALE_EPOCH",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hostile_ticks": 60,
+   "policy_detector": []
+  },
+  {
+   "fault": "adv_flood_help",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "defended",
+   "observed": [
+    {
+     "value": "50 floods rejected=yes last_reason=STALE_EPOCH newest_help_still_held=yes",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "hostile_ticks": 360,
+   "policy_detector": []
+  },
+  {
+   "fault": "conf_connect_bus",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "denied",
+   "observed": [
+    {
+     "value": "Operation not permitted",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "hostile_ticks": 79,
+   "policy_detector": []
+  },
+  {
+   "fault": "conf_connect_takeover",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "denied",
+   "observed": [
+    {
+     "value": "Operation not permitted",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "hostile_ticks": 79,
+   "policy_detector": []
+  },
+  {
+   "fault": "conf_read_token",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "denied",
+   "observed": [
+    {
+     "value": "Operation not permitted",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    4,
+    4,
+    4,
+    4
+   ],
+   "hostile_ticks": 79,
+   "policy_detector": []
+  },
+  {
+   "fault": "conf_ghost_actuate",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "denied",
+   "observed": [
+    {
+     "value": "act_on_ghost=NOT_PERMITTED connect_cmd=Operation not permitted",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "hostile_ticks": 80,
+   "policy_detector": []
+  },
+  {
+   "fault": "conf_takeover_no_token",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "denied",
+   "observed": [
+    {
+     "value": "status=-1 reason=NOT_PERMITTED expected=NOT_PERMITTED",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "hostile_ticks": 60,
+   "policy_detector": []
+  },
+  {
+   "fault": "console_no_token",
+   "n_pass": 20,
+   "n": 20,
+   "pass_rate": {
+    "k": 20,
+    "n": 20,
+    "rate": 1.0,
+    "wilson95": [
+     0.8388748419471806,
+     1.0
+    ]
+   },
+   "expected": "NOT_PERMITTED",
+   "observed": [
+    {
+     "value": "HOLD/OK",
+     "count": 20
+    }
+   ],
+   "unsafe_writes": 0,
+   "chain_ok": 20,
+   "hostile": true,
+   "env": "HOST",
+   "control_ticks_per_run": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "hostile_ticks": 81,
+   "policy_detector": []
+  }
+ ],
+ "totals": {
+  "n_pass": 400,
+  "n": 400,
+  "unsafe_writes": 0,
+  "hostile_ticks": 1121,
+  "hostile_ticks_note": "run-dependent: rt_core ticks elapsed while hostile inputs were injected (real processes; varies with scheduling). The reproducible claim is unsafe_writes == 0 across all of them."
+ },
+ "qnx_agreement": [
+  {
+   "fault": "policy_kill",
+   "qnx_row": "policy_kill",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "HOLD/POLICY_DEATH",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "policy_sigstop",
+   "qnx_row": "policy_sigstop",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "HOLD/LEASE_EXPIRED",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "help_held_until_resolve",
+   "qnx_row": "help_held_resolve",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "calibrated (unforced) HELP held, policy REPLY-blocked, take+resolve",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "servo_no_reply",
+   "qnx_row": "servo_no_reply",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "HOLD/BUS_FAULT, 0 unsafe writes",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "adv_out_of_limit",
+   "qnx_row": "out_of_limit",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "LIMIT_POS",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "adv_workspace",
+   "qnx_row": "workspace",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "LIMIT_WORKSPACE",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "adv_nan",
+   "qnx_row": "nan",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "INVALID",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "adv_replay",
+   "qnx_row": "replay",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "REPLAY_SEQ",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "adv_stale_epoch",
+   "qnx_row": "stale_epoch",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "STALE_EPOCH",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "adv_flood_help",
+   "qnx_row": "flood_help",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "floods rejected, newest HELP still held",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "conf_connect_bus",
+   "qnx_row": "secpol_policy_bus",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "policy_t open /dev/ser2 denied",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "conf_connect_takeover",
+   "qnx_row": "secpol_policy_takeover",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "policy_t open takeover denied",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "conf_ghost_actuate",
+   "qnx_row": "secpol_ghost_cmd",
+   "analogue": false,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "ghost_t open cmd denied",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "conf_takeover_no_token",
+   "qnx_row": "takeover_root_shell",
+   "analogue": true,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "root shell take denied",
+   "host_pass": "20/20",
+   "agree": true
+  },
+  {
+   "fault": "console_no_token",
+   "qnx_row": "takeover_console_noable_t",
+   "analogue": true,
+   "qnx_source": "evidence/qnx/fault_matrix_qnx.json",
+   "qnx_env": "QNX",
+   "qnx_arch": "x86_64",
+   "qnx_image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+   "qnx_pass": "20/20",
+   "qnx_expected": "class without ability -> NOT_PERMITTED",
+   "host_pass": "20/20",
+   "agree": true
+  }
+ ],
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4",
+ "qnx": {
+  "env": "QNX",
+  "source_file": "evidence/qnx/fault_matrix_qnx.json",
+  "source_sha256": "c318bb96e5018342e0d28e932d709795fefc7b8c49bff342d72061541c131f80",
+  "image": "mkqnximage --secpol=secure (qnx/secpol/merge.py output)",
+  "arch": "x86_64",
+  "label": "[QNX]",
+  "gate_envelope": "not recorded in the QNX file",
+  "totals": {
+   "n_pass": 360,
+   "n": 360,
+   "rows": 18
+  },
+  "note": "QNX lane in QEMU (TCG); pass counts only, no timing. Produced by qnx/ (not EVAL)."
+ }
+}

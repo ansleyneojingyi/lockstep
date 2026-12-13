@@ -1,0 +1,6 @@
+{
+ "file": "evalx/preregistration.yaml",
+ "sha256": "e585ca1c21ab0ee64fe04c6e91fe3b4bf55c001119f3afef09827cdce616c2c8",
+ "env": "HOST",
+ "note": "written before the final evaluation; every later stage checks it"
+}

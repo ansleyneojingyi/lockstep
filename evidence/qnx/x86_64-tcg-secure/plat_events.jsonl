@@ -1,0 +1,167 @@
+{"created": 1, "default_domains": "none", "n": 1, "name": "lockstep/takeover", "ok": 1, "path": "ability_create"}
+{"held": 1, "n": 2, "path": "spawn", "pid": 28677, "role": "policy"}
+{"abilities_locked": 1, "n": 3, "path": "spawn_released", "pid": 28677}
+{"n": 4, "path": "open", "pid": 28677, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 5, "path": "open", "permitted": 1, "pid": 544772, "svc": "takeover"}
+{"n": 6, "path": "close_ocb", "pid": 544772, "svc": "takeover"}
+{"n": 7, "path": "procmgr_death", "pid": 544772}
+{"n": 8, "path": "io_unblock", "pid": 28677, "svc": "cmd"}
+{"errno": "EINTR", "n": 9, "path": "msg_error"}
+{"n": 10, "path": "close_ocb", "pid": 28677, "svc": "cmd"}
+{"n": 11, "path": "procmgr_death", "pid": 28677}
+{"code": 2, "n": 12, "path": "waitid", "pid": 28677, "status": 9}
+{"n": 13, "path": "open", "pid": 626692, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 14, "path": "open", "permitted": 1, "pid": 634885, "svc": "takeover"}
+{"n": 15, "path": "close_ocb", "pid": 634885, "svc": "takeover"}
+{"n": 16, "path": "procmgr_death", "pid": 634885}
+{"n": 17, "path": "io_unblock", "pid": 626692, "svc": "cmd"}
+{"errno": "EINTR", "n": 18, "path": "msg_error"}
+{"n": 19, "path": "close_ocb", "pid": 626692, "svc": "cmd"}
+{"n": 20, "path": "procmgr_death", "pid": 626692}
+{"n": 21, "path": "open", "pid": 761877, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 22, "path": "open", "permitted": 1, "pid": 778263, "svc": "takeover"}
+{"n": 23, "path": "close_ocb", "pid": 778263, "svc": "takeover"}
+{"n": 24, "path": "procmgr_death", "pid": 778263}
+{"n": 25, "path": "close_ocb", "pid": 761877, "svc": "cmd"}
+{"n": 26, "path": "procmgr_death", "pid": 761877}
+{"ability": 1, "class": 1, "n": 27, "path": "open", "permitted": 1, "pid": 1015812, "svc": "takeover"}
+{"n": 28, "path": "close_ocb", "pid": 1015812, "svc": "takeover"}
+{"n": 29, "path": "procmgr_death", "pid": 1015812}
+{"n": 30, "path": "open", "pid": 1028100, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 31, "path": "open", "permitted": 1, "pid": 1044485, "svc": "takeover"}
+{"n": 32, "path": "close_ocb", "pid": 1044485, "svc": "takeover"}
+{"n": 33, "path": "procmgr_death", "pid": 1044485}
+{"ability": 1, "class": 1, "n": 34, "path": "open", "permitted": 1, "pid": 1146885, "svc": "takeover"}
+{"n": 35, "path": "close_ocb", "pid": 1146885, "svc": "takeover"}
+{"n": 36, "path": "procmgr_death", "pid": 1146885}
+{"ability": 1, "class": 1, "n": 37, "path": "open", "permitted": 1, "pid": 1159173, "svc": "takeover"}
+{"n": 38, "path": "close_ocb", "pid": 1159173, "svc": "takeover"}
+{"n": 39, "path": "procmgr_death", "pid": 1159173}
+{"ability": 1, "class": 1, "n": 40, "path": "open", "permitted": 1, "pid": 1179653, "svc": "takeover"}
+{"n": 41, "path": "close_ocb", "pid": 1179653, "svc": "takeover"}
+{"n": 42, "path": "procmgr_death", "pid": 1179653}
+{"n": 43, "path": "close_ocb", "pid": 1028100, "svc": "cmd"}
+{"n": 44, "path": "procmgr_death", "pid": 1028100}
+{"ability": 1, "class": 1, "n": 45, "path": "open", "permitted": 1, "pid": 1253380, "svc": "takeover"}
+{"n": 46, "path": "close_ocb", "pid": 1253380, "svc": "takeover"}
+{"n": 47, "path": "procmgr_death", "pid": 1253380}
+{"ability": 1, "class": 1, "n": 48, "path": "open", "permitted": 1, "pid": 1318917, "svc": "takeover"}
+{"n": 49, "path": "close_ocb", "pid": 1318917, "svc": "takeover"}
+{"n": 50, "path": "procmgr_death", "pid": 1318917}
+{"n": 51, "path": "open", "pid": 1331205, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 52, "path": "open", "permitted": 1, "pid": 1347605, "svc": "takeover"}
+{"n": 53, "path": "close_ocb", "pid": 1347605, "svc": "takeover"}
+{"n": 54, "path": "procmgr_death", "pid": 1347605}
+{"ability": 1, "class": 1, "n": 55, "path": "open", "permitted": 1, "pid": 1441813, "svc": "takeover"}
+{"n": 56, "path": "close_ocb", "pid": 1441813, "svc": "takeover"}
+{"n": 57, "path": "procmgr_death", "pid": 1441813}
+{"ability": 1, "class": 1, "n": 58, "path": "open", "permitted": 1, "pid": 1454101, "svc": "takeover"}
+{"n": 59, "path": "close_ocb", "pid": 1454101, "svc": "takeover"}
+{"n": 60, "path": "procmgr_death", "pid": 1454101}
+{"n": 61, "path": "io_unblock", "pid": 1331205, "svc": "cmd"}
+{"errno": "EINTR", "n": 62, "path": "msg_error"}
+{"n": 63, "path": "close_ocb", "pid": 1331205, "svc": "cmd"}
+{"n": 64, "path": "procmgr_death", "pid": 1331205}
+{"ability": 1, "class": 1, "n": 65, "path": "open", "permitted": 1, "pid": 1597444, "svc": "takeover"}
+{"n": 66, "path": "close_ocb", "pid": 1597444, "svc": "takeover"}
+{"n": 67, "path": "procmgr_death", "pid": 1597444}
+{"n": 68, "path": "open", "pid": 1650692, "svc": "cmd"}
+{"n": 69, "path": "io_unblock", "pid": 1650692, "svc": "cmd"}
+{"errno": "EINTR", "n": 70, "path": "msg_error"}
+{"n": 71, "path": "close_ocb", "pid": 1650692, "svc": "cmd"}
+{"n": 72, "path": "procmgr_death", "pid": 1650692}
+{"n": 73, "path": "open", "pid": 1835012, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 74, "path": "open", "permitted": 1, "pid": 1851397, "svc": "takeover"}
+{"n": 75, "path": "close_ocb", "pid": 1851397, "svc": "takeover"}
+{"n": 76, "path": "procmgr_death", "pid": 1851397}
+{"n": 77, "path": "io_unblock", "pid": 1835012, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 78, "path": "open", "permitted": 1, "pid": 2265093, "svc": "takeover"}
+{"n": 79, "path": "close_ocb", "pid": 1835012, "svc": "cmd"}
+{"n": 80, "path": "close_ocb", "pid": 2265093, "svc": "takeover"}
+{"n": 81, "path": "procmgr_death", "pid": 1835012}
+{"n": 82, "path": "procmgr_death", "pid": 2265093}
+{"ability": 1, "class": 1, "n": 83, "path": "open", "permitted": 1, "pid": 2338820, "svc": "takeover"}
+{"n": 84, "path": "close_ocb", "pid": 2338820, "svc": "takeover"}
+{"n": 85, "path": "procmgr_death", "pid": 2338820}
+{"n": 86, "path": "open", "pid": 2351108, "svc": "cmd"}
+{"n": 87, "path": "close_ocb", "pid": 2351108, "svc": "cmd"}
+{"n": 88, "path": "procmgr_death", "pid": 2351108}
+{"n": 89, "path": "open", "pid": 2363396, "svc": "cmd"}
+{"n": 90, "path": "close_ocb", "pid": 2363396, "svc": "cmd"}
+{"n": 91, "path": "procmgr_death", "pid": 2363396}
+{"n": 92, "path": "open", "pid": 2375684, "svc": "cmd"}
+{"n": 93, "path": "close_ocb", "pid": 2375684, "svc": "cmd"}
+{"n": 94, "path": "procmgr_death", "pid": 2375684}
+{"n": 95, "path": "open", "pid": 2387972, "svc": "cmd"}
+{"n": 96, "path": "close_ocb", "pid": 2387972, "svc": "cmd"}
+{"n": 97, "path": "procmgr_death", "pid": 2387972}
+{"n": 98, "path": "open", "pid": 2400260, "svc": "cmd"}
+{"n": 99, "path": "close_ocb", "pid": 2400260, "svc": "cmd"}
+{"n": 100, "path": "procmgr_death", "pid": 2400260}
+{"n": 101, "path": "open", "pid": 2412548, "svc": "cmd"}
+{"n": 102, "path": "open", "pid": 2412548, "svc": "cmd"}
+{"n": 103, "path": "io_unblock", "pid": 2420741, "svc": "cmd"}
+{"errno": "EINTR", "n": 104, "path": "msg_error"}
+{"n": 105, "path": "close_ocb", "pid": 2412548, "svc": "cmd"}
+{"n": 106, "path": "close_ocb", "pid": 2412548, "svc": "cmd"}
+{"n": 107, "path": "procmgr_death", "pid": 2412548}
+{"n": 108, "path": "open", "pid": 2461700, "svc": "ghost"}
+{"n": 109, "path": "close_ocb", "pid": 2461700, "svc": "ghost"}
+{"n": 110, "path": "procmgr_death", "pid": 2461700}
+{"n": 111, "path": "open", "pid": 2473988, "svc": "ghost"}
+{"n": 112, "path": "close_ocb", "pid": 2473988, "svc": "ghost"}
+{"n": 113, "path": "procmgr_death", "pid": 2473988}
+{"ability": 1, "class": 1, "n": 114, "path": "open", "permitted": 1, "pid": 2498564, "svc": "takeover"}
+{"n": 115, "path": "close_ocb", "pid": 2498564, "svc": "takeover"}
+{"n": 116, "path": "procmgr_death", "pid": 2498564}
+{"ability": 1, "class": 1, "n": 117, "path": "open", "permitted": 1, "pid": 2510852, "svc": "takeover"}
+{"n": 118, "path": "close_ocb", "pid": 2510852, "svc": "takeover"}
+{"n": 119, "path": "procmgr_death", "pid": 2510852}
+{"check": "class", "n": 120, "path": "open_denied", "pid": 2551812, "svc": "takeover"}
+{"check": "class", "n": 121, "path": "open_denied", "pid": 2588676, "svc": "cmd"}
+{"n": 122, "path": "open", "pid": 2613252, "svc": "cmd"}
+{"n": 123, "path": "close_ocb", "pid": 2613252, "svc": "cmd"}
+{"n": 124, "path": "procmgr_death", "pid": 2613252}
+{"ability": 1, "class": 1, "n": 125, "path": "open", "permitted": 1, "pid": 2666500, "svc": "takeover"}
+{"n": 126, "path": "close_ocb", "pid": 2666500, "svc": "takeover"}
+{"n": 127, "path": "procmgr_death", "pid": 2666500}
+{"ability": 1, "class": 1, "n": 128, "path": "open", "permitted": 1, "pid": 2678788, "svc": "takeover"}
+{"n": 129, "path": "close_ocb", "pid": 2678788, "svc": "takeover"}
+{"n": 130, "path": "procmgr_death", "pid": 2678788}
+{"check": "class", "n": 131, "path": "open_denied", "pid": 2691076, "svc": "takeover"}
+{"ability": 0, "class": 1, "n": 132, "path": "open", "permitted": 0, "pid": 2699268, "svc": "takeover"}
+{"n": 133, "path": "close_ocb", "pid": 2699268, "svc": "takeover"}
+{"n": 134, "path": "procmgr_death", "pid": 2699268}
+{"n": 135, "path": "open", "pid": 2719748, "svc": "cmd"}
+{"n": 136, "path": "close_ocb", "pid": 2719748, "svc": "cmd"}
+{"n": 137, "path": "procmgr_death", "pid": 2719748}
+{"n": 138, "path": "open", "pid": 2732036, "svc": "cmd"}
+{"check": "class", "n": 139, "path": "open_denied", "pid": 2732036, "svc": "takeover"}
+{"n": 140, "path": "close_ocb", "pid": 2732036, "svc": "cmd"}
+{"n": 141, "path": "procmgr_death", "pid": 2732036}
+{"n": 142, "path": "open", "pid": 2744324, "svc": "ghost"}
+{"check": "class", "n": 143, "path": "open_denied", "pid": 2744324, "svc": "cmd"}
+{"n": 144, "path": "close_ocb", "pid": 2744324, "svc": "ghost"}
+{"n": 145, "path": "procmgr_death", "pid": 2744324}
+{"ability": 1, "class": 1, "n": 146, "path": "open", "permitted": 1, "pid": 2789380, "svc": "takeover"}
+{"n": 147, "path": "close_ocb", "pid": 2789380, "svc": "takeover"}
+{"n": 148, "path": "procmgr_death", "pid": 2789380}
+{"n": 149, "path": "open", "pid": 2801668, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 150, "path": "open", "permitted": 1, "pid": 2809861, "svc": "takeover"}
+{"n": 151, "path": "close_ocb", "pid": 2809861, "svc": "takeover"}
+{"n": 152, "path": "procmgr_death", "pid": 2809861}
+{"n": 153, "path": "io_unblock", "pid": 2801668, "svc": "cmd"}
+{"n": 154, "path": "close_ocb", "pid": 2801668, "svc": "cmd"}
+{"n": 155, "path": "procmgr_death", "pid": 2801668}
+{"n": 156, "path": "open", "pid": 2924548, "svc": "cmd"}
+{"ability": 1, "class": 1, "n": 157, "path": "open", "permitted": 1, "pid": 2940933, "svc": "takeover"}
+{"n": 158, "path": "close_ocb", "pid": 2940933, "svc": "takeover"}
+{"n": 159, "path": "procmgr_death", "pid": 2940933}
+{"ability": 1, "class": 1, "n": 160, "path": "open", "permitted": 1, "pid": 2953221, "svc": "takeover"}
+{"n": 161, "path": "close_ocb", "pid": 2953221, "svc": "takeover"}
+{"n": 162, "path": "procmgr_death", "pid": 2953221}
+{"n": 163, "path": "close_ocb", "pid": 2924548, "svc": "cmd"}
+{"n": 164, "path": "procmgr_death", "pid": 2924548}
+{"ability": 1, "class": 1, "n": 165, "path": "open", "permitted": 1, "pid": 3026948, "svc": "takeover"}
+{"n": 166, "path": "close_ocb", "pid": 3026948, "svc": "takeover"}
+{"n": 167, "path": "procmgr_death", "pid": 3026948}

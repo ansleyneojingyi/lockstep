@@ -1,0 +1,359 @@
+{
+ "threshold": 0.4194962680339813,
+ "alpha": 0.1,
+ "n_cal": 161,
+ "budget": 1.115,
+ "budget_meaning": "mean asks per calibration episode at `threshold` (shadow mode, refractory counting)",
+ "score": "ensemble_var_over_out_std2 (CONTRACTS \u00a75), windowed mean",
+ "window": 3,
+ "refractory": 20,
+ "conformal_k": 146,
+ "conformal_rule": "s_(ceil((n+1)(1-alpha))) of per-episode max windowed score over successful calibration episodes",
+ "thresholds_by_budget": {
+  "0.5": 1.0440913438796997,
+  "1.0": 0.4464770257472992,
+  "2.0": 0.2502022981643677
+ },
+ "thresholds_by_alpha": {
+  "0.05": 0.5363599359989166,
+  "0.1": 0.4194962680339813,
+  "0.2": 0.28508705894152325
+ },
+ "cal_dist": "perturbed",
+ "cal_seed0": 250000,
+ "n_cal_episodes": 200,
+ "n_cal_success": 161,
+ "te_m": -0.5,
+ "model_lsw_sha256": "0d192619eff3e11e2bf04df1b70ad76b637216a9f3649028fb3ff600678215a2",
+ "calibration": {
+  "n_episodes": 200,
+  "n_success": 161,
+  "n_fail": 39,
+  "mean_ticks": 128.065,
+  "detectors": {
+   "ensemble": {
+    "auroc_episode_max_fail_vs_success": 0.8131868131868132,
+    "auroc_first50_fail_vs_success": 0.7273451186494665,
+    "conformal": {
+     "0.05": {
+      "threshold": 0.5363599359989166,
+      "k": 154,
+      "n": 161,
+      "success_eps_with_ask": 0.043478260869565216,
+      "fail_eps_with_ask": 0.3333333333333333
+     },
+     "0.1": {
+      "threshold": 0.4194962680339813,
+      "k": 146,
+      "n": 161,
+      "success_eps_with_ask": 0.09316770186335403,
+      "fail_eps_with_ask": 0.48717948717948717
+     },
+     "0.2": {
+      "threshold": 0.28508705894152325,
+      "k": 130,
+      "n": 161,
+      "success_eps_with_ask": 0.19254658385093168,
+      "fail_eps_with_ask": 0.6153846153846154
+     }
+    },
+    "budgets": {
+     "0.5": {
+      "threshold": 1.0440913438796997,
+      "asks_per_episode": 0.5,
+      "success_eps_with_ask": 0.006211180124223602,
+      "fail_eps_with_ask": 0.1794871794871795
+     },
+     "1.0": {
+      "threshold": 0.4464770257472992,
+      "asks_per_episode": 1.0,
+      "success_eps_with_ask": 0.07453416149068323,
+      "fail_eps_with_ask": 0.48717948717948717
+     },
+     "2.0": {
+      "threshold": 0.2502022981643677,
+      "asks_per_episode": 2.0,
+      "success_eps_with_ask": 0.2546583850931677,
+      "fail_eps_with_ask": 0.717948717948718
+     }
+    }
+   },
+   "tide": {
+    "auroc_episode_max_fail_vs_success": 0.8187609491957318,
+    "auroc_first50_fail_vs_success": 0.7228858098423315,
+    "conformal": {
+     "0.05": {
+      "threshold": 0.8274185805823334,
+      "k": 154,
+      "n": 161,
+      "success_eps_with_ask": 0.043478260869565216,
+      "fail_eps_with_ask": 0.28205128205128205
+     },
+     "0.1": {
+      "threshold": 0.5777920423329163,
+      "k": 146,
+      "n": 161,
+      "success_eps_with_ask": 0.09316770186335403,
+      "fail_eps_with_ask": 0.46153846153846156
+     },
+     "0.2": {
+      "threshold": 0.41932593791207573,
+      "k": 130,
+      "n": 161,
+      "success_eps_with_ask": 0.19254658385093168,
+      "fail_eps_with_ask": 0.6153846153846154
+     }
+    },
+    "budgets": {
+     "0.5": {
+      "threshold": 0.5317961582451864,
+      "asks_per_episode": 0.5,
+      "success_eps_with_ask": 0.13664596273291926,
+      "fail_eps_with_ask": 0.48717948717948717
+     },
+     "1.0": {
+      "threshold": 0.21196510596975293,
+      "asks_per_episode": 1.0,
+      "success_eps_with_ask": 0.40372670807453415,
+      "fail_eps_with_ask": 0.8974358974358975
+     },
+     "2.0": {
+      "threshold": 0.08881681618962145,
+      "asks_per_episode": 2.0,
+      "success_eps_with_ask": 0.6770186335403726,
+      "fail_eps_with_ask": 1.0
+     }
+    }
+   },
+   "knn": {
+    "auroc_episode_max_fail_vs_success": 0.8569835961140309,
+    "auroc_first50_fail_vs_success": 0.759993629558847,
+    "conformal": {
+     "0.05": {
+      "threshold": 3.8541436254903885,
+      "k": 154,
+      "n": 161,
+      "success_eps_with_ask": 0.043478260869565216,
+      "fail_eps_with_ask": 0.5384615384615384
+     },
+     "0.1": {
+      "threshold": 3.4737653673695355,
+      "k": 146,
+      "n": 161,
+      "success_eps_with_ask": 0.09316770186335403,
+      "fail_eps_with_ask": 0.6410256410256411
+     },
+     "0.2": {
+      "threshold": 3.1425873786521685,
+      "k": 130,
+      "n": 161,
+      "success_eps_with_ask": 0.19254658385093168,
+      "fail_eps_with_ask": 0.7435897435897436
+     }
+    },
+    "budgets": {
+     "0.5": {
+      "threshold": 6.030060074350487,
+      "asks_per_episode": 0.5,
+      "success_eps_with_ask": 0.012422360248447204,
+      "fail_eps_with_ask": 0.28205128205128205
+     },
+     "1.0": {
+      "threshold": 4.654698070258262,
+      "asks_per_episode": 1.0,
+      "success_eps_with_ask": 0.024844720496894408,
+      "fail_eps_with_ask": 0.48717948717948717
+     },
+     "2.0": {
+      "threshold": 3.189622943644148,
+      "asks_per_episode": 2.0,
+      "success_eps_with_ask": 0.18012422360248448,
+      "fail_eps_with_ask": 0.7435897435897436
+     }
+    }
+   },
+   "stall": {
+    "auroc_episode_max_fail_vs_success": 0.8076923076923077,
+    "auroc_first50_fail_vs_success": 0.5641025641025641,
+    "conformal": {
+     "0.05": {
+      "threshold": 0.0,
+      "k": 154,
+      "n": 161,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.6153846153846154
+     },
+     "0.1": {
+      "threshold": 0.0,
+      "k": 146,
+      "n": 161,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.6153846153846154
+     },
+     "0.2": {
+      "threshold": 0.0,
+      "k": 130,
+      "n": 161,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.6153846153846154
+     }
+    },
+    "budgets": {
+     "0.5": {
+      "threshold": 28.0,
+      "asks_per_episode": 0.5,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.41025641025641024
+     },
+     "1.0": {
+      "threshold": 7.0,
+      "asks_per_episode": 0.995,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.5128205128205128
+     },
+     "2.0": {
+      "threshold": 0.0,
+      "asks_per_episode": 1.37,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.6153846153846154
+     }
+    }
+   },
+   "no_progress": {
+    "auroc_episode_max_fail_vs_success": 0.9998407389711738,
+    "auroc_first50_fail_vs_success": 0.7740086000955566,
+    "conformal": {
+     "0.05": {
+      "threshold": 37.0,
+      "k": 154,
+      "n": 161,
+      "success_eps_with_ask": 0.043478260869565216,
+      "fail_eps_with_ask": 1.0
+     },
+     "0.1": {
+      "threshold": 34.0,
+      "k": 146,
+      "n": 161,
+      "success_eps_with_ask": 0.06832298136645963,
+      "fail_eps_with_ask": 1.0
+     },
+     "0.2": {
+      "threshold": 32.0,
+      "k": 130,
+      "n": 161,
+      "success_eps_with_ask": 0.16149068322981366,
+      "fail_eps_with_ask": 1.0
+     }
+    },
+    "budgets": {
+     "0.5": {
+      "threshold": 319.0,
+      "asks_per_episode": 0.495,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.8974358974358975
+     },
+     "1.0": {
+      "threshold": 262.0,
+      "asks_per_episode": 1.0,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.9230769230769231
+     },
+     "2.0": {
+      "threshold": 159.0,
+      "asks_per_episode": 1.97,
+      "success_eps_with_ask": 0.0,
+      "fail_eps_with_ask": 0.9743589743589743
+     }
+    }
+   },
+   "reversal": {
+    "auroc_episode_max_fail_vs_success": 0.2795031055900621,
+    "auroc_first50_fail_vs_success": 0.335085204650422,
+    "conformal": {
+     "0.05": {
+      "threshold": 0.25,
+      "k": 154,
+      "n": 161,
+      "success_eps_with_ask": 0.037267080745341616,
+      "fail_eps_with_ask": 0.02564102564102564
+     },
+     "0.1": {
+      "threshold": 0.23333333333333334,
+      "k": 146,
+      "n": 161,
+      "success_eps_with_ask": 0.09316770186335403,
+      "fail_eps_with_ask": 0.02564102564102564
+     },
+     "0.2": {
+      "threshold": 0.2222222222222222,
+      "k": 130,
+      "n": 161,
+      "success_eps_with_ask": 0.18012422360248448,
+      "fail_eps_with_ask": 0.05128205128205128
+     }
+    },
+    "budgets": {
+     "0.5": {
+      "threshold": 0.19047619047619047,
+      "asks_per_episode": 0.495,
+      "success_eps_with_ask": 0.4658385093167702,
+      "fail_eps_with_ask": 0.23076923076923078
+     },
+     "1.0": {
+      "threshold": 0.16666666666666666,
+      "asks_per_episode": 0.805,
+      "success_eps_with_ask": 0.7018633540372671,
+      "fail_eps_with_ask": 0.358974358974359
+     },
+     "2.0": {
+      "threshold": 0.13333333333333333,
+      "asks_per_episode": 1.665,
+      "success_eps_with_ask": 0.937888198757764,
+      "fail_eps_with_ask": 0.6666666666666666
+     }
+    }
+   }
+  },
+  "baselines": {
+   "clock": {
+    "0.5": {
+     "period_ticks": 256
+    },
+    "1.0": {
+     "period_ticks": 128
+    },
+    "2.0": {
+     "period_ticks": 64
+    }
+   },
+   "random": {
+    "0.5": {
+     "rate_per_tick": 0.0039042673642291025
+    },
+    "1.0": {
+     "rate_per_tick": 0.007808534728458205
+    },
+    "2.0": {
+     "rate_per_tick": 0.01561706945691641
+    }
+   }
+  }
+ },
+ "cmd": "python ml/calibrate.py --model ml/artifacts/v2",
+ "env": "HOST",
+ "python": "3.12.8",
+ "platform": "macOS-26.6-arm64-arm-64bit",
+ "machine": "arm64",
+ "numpy": "2.5.5",
+ "torch": "2.15.0",
+ "mujoco": "4.0.1",
+ "help_detector": {
+  "name": "deadline_or_askvalue",
+  "file": "help_head.lsh",
+  "sha256": "17e9e80fd616c1cc77e0091f3fbb8b1f2a1fdc3b5b87088eefaebf5dcd47cd8d",
+  "threshold_logit": 9.635074615478516,
+  "budget_first_ask_rate": 0.25,
+  "deadline_ticks": 250.0,
+  "source": "evalx.helpiq (HELP-IQ), selected on detectors_cal"
+ }
+}

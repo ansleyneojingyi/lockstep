@@ -1,0 +1,36 @@
+[
+ {
+  "tick": 359,
+  "type": "HELP",
+  "detail": {
+   "score_w": 0.47804975509643555,
+   "frame0_tick": 0,
+   "latency_ticks": 16,
+   "ask_index": 3
+  }
+ },
+ {
+  "tick": 359,
+  "type": "FORK",
+  "detail": {
+   "K": 32,
+   "alone_success": 0,
+   "help_success": 13,
+   "ghost_start_tick": 359
+  }
+ },
+ {
+  "tick": 375,
+  "type": "TAKEOVER",
+  "detail": {
+   "by": "oracle"
+  }
+ },
+ {
+  "tick": 395,
+  "type": "RECOVERED",
+  "detail": {
+   "outcome": "success"
+  }
+ }
+]

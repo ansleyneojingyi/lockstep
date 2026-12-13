@@ -1,0 +1,1513 @@
+{
+ "schema": "lockstep/frontier/v1",
+ "env": "HOST",
+ "split": "detectors_test2",
+ "episodes": 600,
+ "note": "[HOST] asks vs rescues on detectors_test2 (descriptive, preregistration_v2 evaluation.frontier). series: detector = each candidate at budgets 0.1/0.25/0.5; clock_curve = clock at D 60..380; gate_curve = recoverability gate at D* for alpha 0.02..0.30; never = no asks",
+ "points": [
+  {
+   "series": "detector",
+   "name": "ensemble",
+   "budget": 0.1,
+   "n_asks": 70,
+   "rescues": 7,
+   "harms": 0,
+   "net_rescue_per_ask": 0.1,
+   "success_rate": 0.7866666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[0]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "tide",
+   "budget": 0.1,
+   "n_asks": 58,
+   "rescues": 17,
+   "harms": 0,
+   "net_rescue_per_ask": 0.29310344827586204,
+   "success_rate": 0.8033333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[1]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "knn",
+   "budget": 0.1,
+   "n_asks": 56,
+   "rescues": 14,
+   "harms": 0,
+   "net_rescue_per_ask": 0.25,
+   "success_rate": 0.7983333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[2]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "stall",
+   "budget": 0.1,
+   "n_asks": 64,
+   "rescues": 22,
+   "harms": 0,
+   "net_rescue_per_ask": 0.34375,
+   "success_rate": 0.8116666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[3]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "no_progress",
+   "budget": 0.1,
+   "n_asks": 65,
+   "rescues": 0,
+   "harms": 0,
+   "net_rescue_per_ask": 0.0,
+   "success_rate": 0.775,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[4]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "reversal",
+   "budget": 0.1,
+   "n_asks": 50,
+   "rescues": 7,
+   "harms": 2,
+   "net_rescue_per_ask": 0.1,
+   "success_rate": 0.7833333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[5]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "risk",
+   "budget": 0.1,
+   "n_asks": 70,
+   "rescues": 13,
+   "harms": 0,
+   "net_rescue_per_ask": 0.18571428571428572,
+   "success_rate": 0.7966666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[6]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "risk_notime",
+   "budget": 0.1,
+   "n_asks": 65,
+   "rescues": 20,
+   "harms": 2,
+   "net_rescue_per_ask": 0.27692307692307694,
+   "success_rate": 0.805,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[7]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "askvalue",
+   "budget": 0.1,
+   "n_asks": 66,
+   "rescues": 48,
+   "harms": 0,
+   "net_rescue_per_ask": 0.7272727272727273,
+   "success_rate": 0.855,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[8]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "askvalue_notime",
+   "budget": 0.1,
+   "n_asks": 64,
+   "rescues": 31,
+   "harms": 2,
+   "net_rescue_per_ask": 0.453125,
+   "success_rate": 0.8233333333333334,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[9]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "clock",
+   "budget": 0.1,
+   "n_asks": 0,
+   "rescues": 0,
+   "harms": 0,
+   "net_rescue_per_ask": null,
+   "success_rate": 0.775,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[10]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "random",
+   "budget": 0.1,
+   "n_asks": 49,
+   "rescues": 14,
+   "harms": 1,
+   "net_rescue_per_ask": 0.2653061224489796,
+   "success_rate": 0.7966666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[11]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "deadline_or_askvalue",
+   "budget": 0.1,
+   "n_asks": 66,
+   "rescues": 48,
+   "harms": 0,
+   "net_rescue_per_ask": 0.7272727272727273,
+   "success_rate": 0.855,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[12]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "deadline_or_risk",
+   "budget": 0.1,
+   "n_asks": 70,
+   "rescues": 13,
+   "harms": 0,
+   "net_rescue_per_ask": 0.18571428571428572,
+   "success_rate": 0.7966666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[13]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "ensemble",
+   "budget": 0.25,
+   "n_asks": 157,
+   "rescues": 19,
+   "harms": 1,
+   "net_rescue_per_ask": 0.11464968152866242,
+   "success_rate": 0.805,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[14]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "tide",
+   "budget": 0.25,
+   "n_asks": 142,
+   "rescues": 34,
+   "harms": 1,
+   "net_rescue_per_ask": 0.2323943661971831,
+   "success_rate": 0.83,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[15]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "knn",
+   "budget": 0.25,
+   "n_asks": 158,
+   "rescues": 65,
+   "harms": 4,
+   "net_rescue_per_ask": 0.3860759493670886,
+   "success_rate": 0.8766666666666667,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[16]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "stall",
+   "budget": 0.25,
+   "n_asks": 98,
+   "rescues": 41,
+   "harms": 0,
+   "net_rescue_per_ask": 0.41836734693877553,
+   "success_rate": 0.8433333333333334,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[17]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "no_progress",
+   "budget": 0.25,
+   "n_asks": 155,
+   "rescues": 86,
+   "harms": 2,
+   "net_rescue_per_ask": 0.5419354838709678,
+   "success_rate": 0.915,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[18]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "reversal",
+   "budget": 0.25,
+   "n_asks": 166,
+   "rescues": 22,
+   "harms": 5,
+   "net_rescue_per_ask": 0.10240963855421686,
+   "success_rate": 0.8033333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[19]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "risk",
+   "budget": 0.25,
+   "n_asks": 158,
+   "rescues": 85,
+   "harms": 4,
+   "net_rescue_per_ask": 0.5126582278481012,
+   "success_rate": 0.91,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[20]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "risk_notime",
+   "budget": 0.25,
+   "n_asks": 147,
+   "rescues": 74,
+   "harms": 3,
+   "net_rescue_per_ask": 0.48299319727891155,
+   "success_rate": 0.8933333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[21]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "askvalue",
+   "budget": 0.25,
+   "n_asks": 150,
+   "rescues": 68,
+   "harms": 5,
+   "net_rescue_per_ask": 0.42,
+   "success_rate": 0.88,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[22]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "askvalue_notime",
+   "budget": 0.25,
+   "n_asks": 142,
+   "rescues": 54,
+   "harms": 6,
+   "net_rescue_per_ask": 0.3380281690140845,
+   "success_rate": 0.855,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[23]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "clock",
+   "budget": 0.25,
+   "n_asks": 150,
+   "rescues": 82,
+   "harms": 1,
+   "net_rescue_per_ask": 0.54,
+   "success_rate": 0.91,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[24]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "random",
+   "budget": 0.25,
+   "n_asks": 130,
+   "rescues": 37,
+   "harms": 1,
+   "net_rescue_per_ask": 0.27692307692307694,
+   "success_rate": 0.835,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[25]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "deadline_or_askvalue",
+   "budget": 0.25,
+   "n_asks": 151,
+   "rescues": 79,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5231788079470199,
+   "success_rate": 0.9066666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[26]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "deadline_or_risk",
+   "budget": 0.25,
+   "n_asks": 160,
+   "rescues": 92,
+   "harms": 1,
+   "net_rescue_per_ask": 0.56875,
+   "success_rate": 0.9266666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[27]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "ensemble",
+   "budget": 0.5,
+   "n_asks": 300,
+   "rescues": 34,
+   "harms": 2,
+   "net_rescue_per_ask": 0.10666666666666667,
+   "success_rate": 0.8283333333333334,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[28]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "tide",
+   "budget": 0.5,
+   "n_asks": 280,
+   "rescues": 63,
+   "harms": 4,
+   "net_rescue_per_ask": 0.21071428571428572,
+   "success_rate": 0.8733333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[29]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "knn",
+   "budget": 0.5,
+   "n_asks": 308,
+   "rescues": 93,
+   "harms": 12,
+   "net_rescue_per_ask": 0.262987012987013,
+   "success_rate": 0.91,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[30]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "stall",
+   "budget": 0.5,
+   "n_asks": 98,
+   "rescues": 41,
+   "harms": 0,
+   "net_rescue_per_ask": 0.41836734693877553,
+   "success_rate": 0.8433333333333334,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[31]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "no_progress",
+   "budget": 0.5,
+   "n_asks": 261,
+   "rescues": 88,
+   "harms": 3,
+   "net_rescue_per_ask": 0.32567049808429116,
+   "success_rate": 0.9166666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[32]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "reversal",
+   "budget": 0.5,
+   "n_asks": 274,
+   "rescues": 36,
+   "harms": 11,
+   "net_rescue_per_ask": 0.09124087591240876,
+   "success_rate": 0.8166666666666667,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[33]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "risk",
+   "budget": 0.5,
+   "n_asks": 306,
+   "rescues": 87,
+   "harms": 7,
+   "net_rescue_per_ask": 0.26143790849673204,
+   "success_rate": 0.9083333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[34]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "risk_notime",
+   "budget": 0.5,
+   "n_asks": 285,
+   "rescues": 79,
+   "harms": 9,
+   "net_rescue_per_ask": 0.24561403508771928,
+   "success_rate": 0.8916666666666667,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[35]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "askvalue",
+   "budget": 0.5,
+   "n_asks": 305,
+   "rescues": 76,
+   "harms": 9,
+   "net_rescue_per_ask": 0.21967213114754097,
+   "success_rate": 0.8866666666666667,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[36]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "askvalue_notime",
+   "budget": 0.5,
+   "n_asks": 296,
+   "rescues": 74,
+   "harms": 8,
+   "net_rescue_per_ask": 0.22297297297297297,
+   "success_rate": 0.885,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[37]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "clock",
+   "budget": 0.5,
+   "n_asks": 287,
+   "rescues": 87,
+   "harms": 1,
+   "net_rescue_per_ask": 0.29965156794425085,
+   "success_rate": 0.9183333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[38]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "random",
+   "budget": 0.5,
+   "n_asks": 293,
+   "rescues": 76,
+   "harms": 5,
+   "net_rescue_per_ask": 0.24232081911262798,
+   "success_rate": 0.8933333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[39]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "deadline_or_askvalue",
+   "budget": 0.5,
+   "n_asks": 282,
+   "rescues": 78,
+   "harms": 8,
+   "net_rescue_per_ask": 0.24822695035460993,
+   "success_rate": 0.8916666666666667,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[40]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "detector",
+   "name": "deadline_or_risk",
+   "budget": 0.5,
+   "n_asks": 305,
+   "rescues": 90,
+   "harms": 7,
+   "net_rescue_per_ask": 0.2721311475409836,
+   "success_rate": 0.9133333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.detectors[41]"
+   },
+   "fields": [
+    "name",
+    "budget",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 60,
+   "n_asks": 386,
+   "rescues": 89,
+   "harms": 4,
+   "net_rescue_per_ask": 0.22020725388601037,
+   "success_rate": 0.9166666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[0]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 80,
+   "n_asks": 157,
+   "rescues": 85,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5414012738853503,
+   "success_rate": 0.9166666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[1]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 100,
+   "n_asks": 150,
+   "rescues": 82,
+   "harms": 1,
+   "net_rescue_per_ask": 0.54,
+   "success_rate": 0.91,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[2]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 120,
+   "n_asks": 147,
+   "rescues": 82,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5578231292517006,
+   "success_rate": 0.9116666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[3]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 140,
+   "n_asks": 146,
+   "rescues": 82,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5616438356164384,
+   "success_rate": 0.9116666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[4]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 160,
+   "n_asks": 143,
+   "rescues": 80,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5594405594405595,
+   "success_rate": 0.9083333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[5]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 180,
+   "n_asks": 142,
+   "rescues": 79,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5563380281690141,
+   "success_rate": 0.9066666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[6]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 200,
+   "n_asks": 141,
+   "rescues": 82,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5815602836879432,
+   "success_rate": 0.9116666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[7]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 220,
+   "n_asks": 140,
+   "rescues": 80,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5714285714285714,
+   "success_rate": 0.9083333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[8]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 240,
+   "n_asks": 140,
+   "rescues": 81,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5785714285714286,
+   "success_rate": 0.91,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[9]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 260,
+   "n_asks": 139,
+   "rescues": 76,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5467625899280576,
+   "success_rate": 0.9016666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[10]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 280,
+   "n_asks": 138,
+   "rescues": 78,
+   "harms": 0,
+   "net_rescue_per_ask": 0.5652173913043478,
+   "success_rate": 0.905,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[11]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 300,
+   "n_asks": 138,
+   "rescues": 70,
+   "harms": 1,
+   "net_rescue_per_ask": 0.5,
+   "success_rate": 0.89,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[12]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 320,
+   "n_asks": 137,
+   "rescues": 32,
+   "harms": 0,
+   "net_rescue_per_ask": 0.23357664233576642,
+   "success_rate": 0.8283333333333334,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[13]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 340,
+   "n_asks": 137,
+   "rescues": 4,
+   "harms": 0,
+   "net_rescue_per_ask": 0.029197080291970802,
+   "success_rate": 0.7816666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[14]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 360,
+   "n_asks": 135,
+   "rescues": 3,
+   "harms": 0,
+   "net_rescue_per_ask": 0.022222222222222223,
+   "success_rate": 0.78,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[15]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "clock_curve",
+   "name": "clock",
+   "D": 380,
+   "n_asks": 135,
+   "rescues": 1,
+   "harms": 0,
+   "net_rescue_per_ask": 0.007407407407407408,
+   "success_rate": 0.7766666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.clock_curve[16]"
+   },
+   "fields": [
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "gate_curve",
+   "name": "gate",
+   "alpha": 0.02,
+   "D": 100,
+   "n_asks": 122,
+   "rescues": 79,
+   "harms": 1,
+   "net_rescue_per_ask": 0.639344262295082,
+   "success_rate": 0.905,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.gate_curve[0]"
+   },
+   "fields": [
+    "alpha",
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "gate_curve",
+   "name": "gate",
+   "alpha": 0.05,
+   "D": 100,
+   "n_asks": 113,
+   "rescues": 79,
+   "harms": 1,
+   "net_rescue_per_ask": 0.6902654867256637,
+   "success_rate": 0.905,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.gate_curve[1]"
+   },
+   "fields": [
+    "alpha",
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "gate_curve",
+   "name": "gate",
+   "alpha": 0.1,
+   "D": 100,
+   "n_asks": 102,
+   "rescues": 74,
+   "harms": 1,
+   "net_rescue_per_ask": 0.7156862745098039,
+   "success_rate": 0.8966666666666666,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.gate_curve[2]"
+   },
+   "fields": [
+    "alpha",
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "gate_curve",
+   "name": "gate",
+   "alpha": 0.15,
+   "D": 100,
+   "n_asks": 94,
+   "rescues": 68,
+   "harms": 1,
+   "net_rescue_per_ask": 0.7127659574468085,
+   "success_rate": 0.8866666666666667,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.gate_curve[3]"
+   },
+   "fields": [
+    "alpha",
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "gate_curve",
+   "name": "gate",
+   "alpha": 0.2,
+   "D": 100,
+   "n_asks": 87,
+   "rescues": 63,
+   "harms": 1,
+   "net_rescue_per_ask": 0.7126436781609196,
+   "success_rate": 0.8783333333333333,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.gate_curve[4]"
+   },
+   "fields": [
+    "alpha",
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "gate_curve",
+   "name": "gate",
+   "alpha": 0.3,
+   "D": 100,
+   "n_asks": 76,
+   "rescues": 56,
+   "harms": 1,
+   "net_rescue_per_ask": 0.7236842105263158,
+   "success_rate": 0.8666666666666667,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.gate_curve[5]"
+   },
+   "fields": [
+    "alpha",
+    "D",
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  },
+  {
+   "series": "never",
+   "name": "never",
+   "n_asks": 0,
+   "rescues": 0,
+   "harms": 0,
+   "net_rescue_per_ask": null,
+   "success_rate": 0.775,
+   "source": {
+    "file": "evidence/eval/recgate.json",
+    "path": "frontier.never"
+   },
+   "fields": [
+    "n_asks",
+    "rescues",
+    "harms",
+    "net_rescue_per_ask",
+    "success_rate"
+   ]
+  }
+ ]
+}

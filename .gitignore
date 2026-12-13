@@ -1,0 +1,23 @@
+# environments / build outputs
+.venv
+venv/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+web/dist/
+third_party
+qnx800/
+*.ifs
+*.qcow2
+*.img
+.DS_Store
+
+# ML: large or regenerable artefacts (kept: policy.lsw, calib.json, metrics.json, card.md, small json/npz refs)
+ml/artifacts/**/runs/
+ml/artifacts/**/model.pt
+ml/data/*.npz
+
+# coverage data file (make coverage)
+.coverage

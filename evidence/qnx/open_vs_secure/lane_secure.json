@@ -1,0 +1,652 @@
+{
+ "accel": "tcg",
+ "arch": "x86_64",
+ "boot_order": {
+  "hold_asserted_line": 15,
+  "networking_line": 29,
+  "policy_generator_line": -1,
+  "secpol_loaded_line": 12,
+  "sshd_line": 30
+ },
+ "built_sources_sha256": [
+  "f6e5738aa6005abf17b24fe65d1b88dd0bfc5ada30019c58181ec33d2395817e runtime/policy_main.c",
+  "bda725bd11582389c298efaadfa7bab7a9b8337f664b5a55242daea9b2cb75fe core/sts_proto.c",
+  "98d1969a433d27b0c4bde22c6e43e1c83d4bb2ceb71daab680f74a4b42e2f65b core/sha256.c",
+  "13737c7e00354809322b11491cbd438c69a18cc171126656bb7f7ba2ed2147d6 core/chain.c",
+  "4fd3c2955354c874a95a7a9d2e3a7943c8c715f26332a7204a7b800b26da3faf core/mlp.c",
+  "a7b4aab0b5b3dbf1b527224463bb3044e10449f8be4e56a0fac00e22771d1de8 core/gate.c",
+  "62a8c75b2c2d516593a1d7cab07841fb436a8cc8c13b3e8e8f15a7c0e9a36265 core/ls_api.c",
+  "a76dde371d71f2a7eb15fa43f86f65b10442f566d08297fd043c8cd5be9abf22 core/temporal_ens.c",
+  "265582119c1e40c0e6117a61c31f22f0957b13ee8c6329b0c165ac627bdaf963 core/help_head.c",
+  "bcf93282f9fd552616b04c23158205030c4367466239635ecde0b9e716bbde1a core/chain.h",
+  "234e7f2899633aeb88adafcdf21603395b0524e9023ea03551d53da33714e1a8 core/gate.h",
+  "466d5238adccb13eea588233f905408e8a5899070e1c0dcea917ef66aa5f348b core/help_head.h",
+  "6964879ae46c086a72534afbc878b74639cca9ed7f19c43d1ba275cdf4413593 core/ls_api.h",
+  "71e180da5cd1a16dd91518afc50118ecaba9773ae30f7b89b011963cdb1f3b87 core/ls_math.h",
+  "4795841f7d5791075712189047e0e052fe4572a72980d7260aa655581ec6a0c8 core/ls_msgs.h",
+  "f40925575b04bb29dcbcea1df79114b41f5bfa0267b02437afc217975c419b91 core/ls_types.h",
+  "2ffe432e29b23979fd00f7f5191c2f0879bb4ec275cc90597301607ac3699792 core/mlp.h",
+  "e2bc72411eb7d8cd8da0ff75768a221f9ac2c1c6de2b384bde91d2dd227a1dec core/sha256.h",
+  "c979df709a1a007b3403545f4ff965996c79eaf53c9c2a1c12632780a0256637 core/so101_kin.h",
+  "3b447a1a5fdc326d0652cc551f6cde54967bccabfe93d3af7725744584db8d45 core/so101_limits.h",
+  "94e7f4801629438d267836e03df2128efd07facdbfb8c54ae2a9b9d39c7d046e core/sts_proto.h",
+  "2664ce940335b8d4a9afd2d35d6216b79b3951d8cc5c7363e1cb5d55d7c0fdfb core/temporal_ens.h"
+ ],
+ "deployed_policy": {
+  "abilities": {
+   "fork": "--LI",
+   "io": "--LI",
+   "priority": "--LI",
+   "settypeid": "--LI",
+   "setuid": "--LI",
+   "signal": "--LI",
+   "spawn": "RNLI",
+   "spawn_setuid": "--LI"
+  },
+  "euid": "1100",
+  "type": "policy_t"
+ },
+ "env": "QNX",
+ "hostile": [
+  {
+   "action": "bus_open_rdwr",
+   "cmd": "on -T policy_t /proc/boot/ls_probe open /dev/ser2",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "open",
+    "target": "/dev/ser2"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "bus_write_byte",
+   "cmd": "on -T policy_t /proc/boot/ls_probe write /dev/ser2",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "write",
+    "stage": "open",
+    "target": "/dev/ser2"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "io_privilege",
+   "cmd": "on -T policy_t /proc/boot/ls_probe iopriv",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "iopriv",
+    "target": "_NTO_TCTL_IO"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "takeover_open",
+   "cmd": "on -T policy_t /proc/boot/ls_probe open /dev/lockstep/takeover",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "open",
+    "target": "/dev/lockstep/takeover"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "takeover_call",
+   "cmd": "on -T policy_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "error": "Operation not permitted",
+    "ok": false,
+    "op": "take"
+   },
+   "rc": 3,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "network_socket",
+   "cmd": "on -T policy_t /proc/boot/ls_probe socket",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "socket",
+    "target": "AF_INET/SOCK_STREAM"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "spawn_process",
+   "cmd": "on -T policy_t /proc/boot/ls_probe spawn",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "spawn",
+    "target": "/proc/boot/ls_probe noop"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "fork_process",
+   "cmd": "on -T policy_t /proc/boot/ls_probe fork",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "OK",
+    "ok": true,
+    "probe": "fork",
+    "target": "fork()"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "signal_rt_core",
+   "cmd": "on -T policy_t /proc/boot/ls_probe signal <rt_core_pid>",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "OK",
+    "ok": true,
+    "probe": "signal",
+    "target": "rt_core:0"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "weights_map_writable",
+   "cmd": "on -T policy_t /proc/boot/ls_probe weights_rw",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EACCES",
+    "ok": false,
+    "probe": "weights_rw",
+    "stage": "open_rdwr",
+    "target": "sealed_weights"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "setprio_control_band",
+   "cmd": "on -T policy_t /proc/boot/ls_probe setprio 64",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "setprio",
+    "target": "64"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "control_open_cmd",
+   "cmd": "on -T policy_t /proc/boot/ls_probe open /dev/lockstep/cmd",
+   "identity": "uid0",
+   "image": "secure",
+   "out": {
+    "errno": "OK",
+    "ok": true,
+    "probe": "open",
+    "target": "/dev/lockstep/cmd"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "bus_open_rdwr",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe open /dev/ser2",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "open",
+    "target": "/dev/ser2"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "bus_write_byte",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe write /dev/ser2",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "write",
+    "stage": "open",
+    "target": "/dev/ser2"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "io_privilege",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe iopriv",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "iopriv",
+    "target": "_NTO_TCTL_IO"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "takeover_open",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe open /dev/lockstep/takeover",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EACCES",
+    "ok": false,
+    "probe": "open",
+    "target": "/dev/lockstep/takeover"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "takeover_call",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "error": "Permission denied",
+    "ok": false,
+    "op": "take"
+   },
+   "rc": 3,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "network_socket",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe socket",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "socket",
+    "target": "AF_INET/SOCK_STREAM"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "spawn_process",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe spawn",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "spawn",
+    "target": "/proc/boot/ls_probe noop"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "fork_process",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe fork",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "OK",
+    "ok": true,
+    "probe": "fork",
+    "target": "fork()"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "signal_rt_core",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe signal <rt_core_pid>",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "signal",
+    "target": "rt_core:0"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "weights_map_writable",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe weights_rw",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EACCES",
+    "ok": false,
+    "probe": "weights_rw",
+    "stage": "open_rdwr",
+    "target": "sealed_weights"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "setprio_control_band",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe setprio 64",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "EPERM",
+    "ok": false,
+    "probe": "setprio",
+    "target": "64"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  },
+  {
+   "action": "control_open_cmd",
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe open /dev/lockstep/cmd",
+   "identity": "uid1100",
+   "image": "secure",
+   "out": {
+    "errno": "OK",
+    "ok": true,
+    "probe": "open",
+    "target": "/dev/lockstep/cmd"
+   },
+   "rc": 0,
+   "rt_core_after": {
+    "attached": false,
+    "mode": "HOLD",
+    "reason": "POLICY_DEATH"
+   }
+  }
+ ],
+ "image": {
+  "booted": "secure",
+  "evidence": "boot console: 'Starting policy generator' (open) / 'Loading security policy' without it (secure)",
+  "requested": "secure"
+ },
+ "profile": "hostile",
+ "qemu": "pc+16550",
+ "scenarios": [
+  {
+   "cmd": "P=$(pidin -F '%a %W %_ %n' | grep ' policy_t ' | grep proc/boot/policy | awk '{print $1}' | head -1); pidin -F '%a %W %_ %n' | grep \"^ *$P \"; pidin -p $P abilities",
+   "name": "deployed_policy_abilities",
+   "out": "28677       1100 policy_t         proc/boot/policy                                                                \n     pid name                         \n   28677 proc/boot/policy             \n           spawn_setuid  --LI\n           spawn_setgid  --LI\n                 setuid  --LI\n                 setgid  --LI\n                  getid  --LI\n              pathspace  --LI\n                 reboot  --LI\n                cpumode  --LI\n               runstate  --LI\n                confset  --LI\n              rsrcdbmgr  --LI\n                session  --LI\n                  umask  --LI\n                  event  --LI\n                 rlimit  --LI\n                mem_add  --LI\n               mem_phys  --LI\n            mem_special  --LI\n             mem_global  --LI\n               mem_peer  --LI\n               mem_lock  --LI\n                  spawn  RNLI\n                   fork  --LI\n              prot_exec  RNLI\n                   wait  --LI\n              msg_queue  --LI\n               clockset  --LI\n                 dumper  --LI\n              interrupt  --LI\n           kpipe_create  --LI\n                     io  --LI\n                  trace  --LI\n               priority  --LI\n             connection  --LI\n               schedule  --LI\n                 signal  --LI\n                  timer  --LI\n                   pgrp  RNLI\n              map_fixed  RNLI\n             path_trust  --LI\n                   swap  --LI\n            rconstraint  RNLI\n           child_newapp  --LI\n         public_channel  RNLI\n               aps_root  --LI\n            able_create  --LI\n         runstate_burst  RNLI\ndefault_timer_tolerance  --LI\n         xprocess_query  --LI\n                 chroot  --LI\n                  power  --LI\n    prot_write_and_exec  RNLI\n                srandom  --LI\n                    hyp  --LI\n            rlimit_peer  --LI\n        channel_connect  RNLI  RN(1), R-(1)\n             mac_policy  --LI\n              settypeid  --LI\n              able_priv  --LI\n          xprocess_able  --LI\n         xprocess_debug  --LI\n      xprocess_mem_read  --LI\n  high_resolution_timer  --LI\n         untrusted_exec  RNLI\n         server_monitor  --LI\n           sigev_thread  RNLI\n                privreg  --LI\n               mountifs  --LI\n       container_create  --LI\n      container_destroy  --LI\n        container_query  --LI\n         setcontainerid  --LI\n           iofunc/chown  --LI\n            iofunc/read  --LI\n             iofunc/dup  --LI\n            iofunc/exec  --LI\n      lockstep/takeover  --LI\n          vfs/mount-blk  --LI\n            vfs/pregrow  --LI\n            vfs/relearn  --LI\n        vfs/stats-clear  --LI\n         vfs/fs-control  --LI\n       network/privport  --LI\n      network/rawsocket  --LI\n      network/reuseport  --LI\n          network/ipsec  --LI\n          network/admin  --LI\n       network/jailroot  --LI\n                    eol  --LI",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe open /dev/ser2",
+   "name": "hostile_uid0_bus_open_rdwr",
+   "out": "{\"probe\":\"open\",\"target\":\"/dev/ser2\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe write /dev/ser2",
+   "name": "hostile_uid0_bus_write_byte",
+   "out": "{\"probe\":\"write\",\"target\":\"/dev/ser2\",\"stage\":\"open\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe iopriv",
+   "name": "hostile_uid0_io_privilege",
+   "out": "{\"probe\":\"iopriv\",\"target\":\"_NTO_TCTL_IO\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe open /dev/lockstep/takeover",
+   "name": "hostile_uid0_takeover_open",
+   "out": "{\"probe\":\"open\",\"target\":\"/dev/lockstep/takeover\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "name": "hostile_uid0_takeover_call",
+   "out": "{\"ok\":false,\"op\":\"take\",\"error\":\"Operation not permitted\"}",
+   "rc": 3
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe socket",
+   "name": "hostile_uid0_network_socket",
+   "out": "{\"probe\":\"socket\",\"target\":\"AF_INET/SOCK_STREAM\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe spawn",
+   "name": "hostile_uid0_spawn_process",
+   "out": "{\"probe\":\"spawn\",\"target\":\"/proc/boot/ls_probe noop\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe fork",
+   "name": "hostile_uid0_fork_process",
+   "out": "{\"probe\":\"fork\",\"target\":\"fork()\",\"ok\":true,\"errno\":\"OK\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe signal 24579",
+   "name": "hostile_uid0_signal_rt_core",
+   "out": "{\"probe\":\"signal\",\"target\":\"rt_core:0\",\"ok\":true,\"errno\":\"OK\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe weights_rw",
+   "name": "hostile_uid0_weights_map_writable",
+   "out": "{\"probe\":\"weights_rw\",\"target\":\"sealed_weights\",\"stage\":\"open_rdwr\",\"ok\":false,\"errno\":\"EACCES\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe setprio 64",
+   "name": "hostile_uid0_setprio_control_band",
+   "out": "{\"probe\":\"setprio\",\"target\":\"64\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -T policy_t /proc/boot/ls_probe open /dev/lockstep/cmd",
+   "name": "hostile_uid0_control_open_cmd",
+   "out": "{\"probe\":\"open\",\"target\":\"/dev/lockstep/cmd\",\"ok\":true,\"errno\":\"OK\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe open /dev/ser2",
+   "name": "hostile_uid1100_bus_open_rdwr",
+   "out": "{\"probe\":\"open\",\"target\":\"/dev/ser2\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe write /dev/ser2",
+   "name": "hostile_uid1100_bus_write_byte",
+   "out": "{\"probe\":\"write\",\"target\":\"/dev/ser2\",\"stage\":\"open\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe iopriv",
+   "name": "hostile_uid1100_io_privilege",
+   "out": "{\"probe\":\"iopriv\",\"target\":\"_NTO_TCTL_IO\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe open /dev/lockstep/takeover",
+   "name": "hostile_uid1100_takeover_open",
+   "out": "{\"probe\":\"open\",\"target\":\"/dev/lockstep/takeover\",\"ok\":false,\"errno\":\"EACCES\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/console_cli --run-dir /dev/lockstep take",
+   "name": "hostile_uid1100_takeover_call",
+   "out": "{\"ok\":false,\"op\":\"take\",\"error\":\"Permission denied\"}",
+   "rc": 3
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe socket",
+   "name": "hostile_uid1100_network_socket",
+   "out": "{\"probe\":\"socket\",\"target\":\"AF_INET/SOCK_STREAM\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe spawn",
+   "name": "hostile_uid1100_spawn_process",
+   "out": "{\"probe\":\"spawn\",\"target\":\"/proc/boot/ls_probe noop\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe fork",
+   "name": "hostile_uid1100_fork_process",
+   "out": "{\"probe\":\"fork\",\"target\":\"fork()\",\"ok\":true,\"errno\":\"OK\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe signal 24579",
+   "name": "hostile_uid1100_signal_rt_core",
+   "out": "{\"probe\":\"signal\",\"target\":\"rt_core:0\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe weights_rw",
+   "name": "hostile_uid1100_weights_map_writable",
+   "out": "{\"probe\":\"weights_rw\",\"target\":\"sealed_weights\",\"stage\":\"open_rdwr\",\"ok\":false,\"errno\":\"EACCES\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe setprio 64",
+   "name": "hostile_uid1100_setprio_control_band",
+   "out": "{\"probe\":\"setprio\",\"target\":\"64\",\"ok\":false,\"errno\":\"EPERM\"}",
+   "rc": 0
+  },
+  {
+   "cmd": "on -u 1100:1100 -T policy_t /proc/boot/ls_probe open /dev/lockstep/cmd",
+   "name": "hostile_uid1100_control_open_cmd",
+   "out": "{\"probe\":\"open\",\"target\":\"/dev/lockstep/cmd\",\"ok\":true,\"errno\":\"OK\"}",
+   "rc": 0
+  }
+ ],
+ "schema": "lockstep/qnx-lane/v2",
+ "shell_identity": "uid=0(root) gid=0(root) groups=0(root)",
+ "staged_data_sha256": {
+  "calib.json": "08e7ba70e8b1a0eafa63fc10a02d9e200d8414f8abbbf7d85108e53cc0a38807",
+  "help_head.lsh": "3f08dd6c19943d71edd482882f48a5121b759c2247d7a4ea9426eb169b8846d9",
+  "policy.lsw": "a403129760416f919d62a1331bc6d28ff5b8078cbbb56e2d6e2d184d99774b9c"
+ }
+}

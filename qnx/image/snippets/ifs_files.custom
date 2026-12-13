@@ -1,0 +1,15 @@
+# local/snippets/ifs_files.custom — Lockstep binaries and data in the IFS (/proc/boot). __STAGE__ is replaced by
+# qnx/mkimage.sh with the absolute staging directory.
+[perms=0555] rt_core=__STAGE__/rt_core
+[perms=0555] policy=__STAGE__/policy
+# policy_main.c with its message interface recorded (qnx/probe/ls_io_tap.c; host<->QNX agreement lane)
+[perms=0555] policy_io=__STAGE__/policy_io
+[perms=0555] console_cli=__STAGE__/console_cli
+[perms=0555] adversary_policy=__STAGE__/adversary_policy
+[perms=0444] policy.lsw=__STAGE__/policy.lsw
+[perms=0444] calib.json=__STAGE__/calib.json
+# HELP-IQ-1 learned help head: the policy loads <dir of --calib>/help_head.lsh
+[perms=0444] help_head.lsh=__STAGE__/help_head.lsh
+[perms=0555] ls_probe=__STAGE__/ls_probe
+# kernel-trace event-order lane (qnx/trace_order.py): traceprinter runs on the target so no raw .kev leaves the guest
+[perms=0555] traceprinter=usr/bin/traceprinter

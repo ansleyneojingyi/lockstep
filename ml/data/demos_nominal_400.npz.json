@@ -1,0 +1,31 @@
+{
+ "file": "ml/data/demos_nominal_400.npz",
+ "arrays_sha256": "a3651a88cd0b0c9509a76ee39409c5e2af79942c2950a242b8a7da25dcce901e",
+ "provenance": {
+  "kind": "oracle_demos",
+  "dist": "nominal",
+  "dart_sigma": 0.01,
+  "seed0": 100000,
+  "n_episodes": 400,
+  "n_steps": 33024,
+  "post_ticks": 10,
+  "horizon": 10,
+  "seeds_tried": 420,
+  "n_rejected": 2,
+  "rejected": [
+   {
+    "seed": 100015,
+    "reason": "cube_not_on_table(z=0.0571m)"
+   },
+   {
+    "seed": 100095,
+    "reason": "cube_not_in_target(dist=0.1898m)"
+   }
+  ],
+  "mean_regrasps": 0.0675,
+  "kept_still_success_after_post": 394,
+  "mean_ep_len": 82.56,
+  "label": "clean oracle label (Oracle.act_with_label), executed = label + DART noise",
+  "input": "ml.ref_forward.obs_to_input (CONTRACTS \u00a75 25-d)"
+ }
+}

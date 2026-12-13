@@ -1,0 +1,24 @@
+# local/snippets/ifs_start.70.custom — Lockstep INSTANT-ON. mkqnximage concatenates the ifs_start group in C-locale
+# glob order (qnx/mkimage.sh forces LC_ALL=C): 00.opt_policy, 50.builtin, 60.opt_secpol (secpolpush / secpolgenerate),
+# 70.custom (this), ~30.builtin (startup.sh: devb, networking, sshd), ~80.builtin. So rt_core starts AFTER the
+# security policy is loaded (it runs as rtcore_t and its secpol permission lookups see the policy) and BEFORE
+# devb/networking/sshd. Order: bus UART -> rt_core asserts HOLD and spawns its policy (held, typed) -> continue.
+# QNX-EVIDENCE:F01 boot-to-HOLD ordering: rt_core runs before io-sock / sshd are started
+#if defined(OPT_ARCH_aarch64le)
+    display_msg "lockstep: starting STS bus UART (PL011 #2, 0x09040000, GIC intid 40) as /dev/ser2"
+# aarch64 (not run yet: no QEMU-virt BSP installed): second PL011 of QEMU virt as /dev/ser2 (-E raw, -F no flow control)
+    START_P(sts_t) devc-serpl011 -E -F -u2 0x09040000,40
+#else
+    display_msg "lockstep: starting STS bus UART (16550 COM2, 0x2f8, IRQ 3) as /dev/ser2"
+# QNX-EVIDENCE:F14 x86_64 (the lane all evidence/qnx comes from): COM2 of QEMU pc, devc-ser8250 -> /dev/ser2
+    START_P(sts_t) devc-ser8250 -E -F -u2 0x2f8,3
+#endif
+    waitfor /dev/ser2 5
+    display_msg "lockstep: rt_core (first bus write = HOLD frame, then /dev/lockstep/* appear)"
+# --bus-timeout-ms 100 (default 20): under QEMU TCG with a busy host, the round trip guest UART -> QEMU chardev ->
+# Python emulator sometimes exceeded 3 x 20 and tripped spurious BUS_FAULTs (decision log FAULT rows with no injected
+# fault). A liveness parameter for this emulated lane, not a measurement; servo_no_reply still trips BUS_FAULT.
+# QNX-EVIDENCE:F08 rt_core spawns the policy itself after `--`: POSIX_SPAWN_HOLD + derived type policy_t + uid 1100
+    START_P(rtcore_t) /proc/boot/rt_core --bus /dev/ser2 --bus-timeout-ms 100 --log /dev/shmem/lockstep_decision_log.jsonl --status-file /dev/shmem/lockstep_status.json --period-ms 50 --weights /proc/boot/policy.lsw -- /proc/boot/policy --weights /proc/boot/policy.lsw --run-dir /dev/lockstep --calib /proc/boot/calib.json &
+    waitfor /dev/lockstep/status 10
+    display_msg "lockstep: HOLD asserted; continuing normal start-up"

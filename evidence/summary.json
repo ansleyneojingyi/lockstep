@@ -1,0 +1,920 @@
+{
+ "schema": "lockstep/summary/v1",
+ "env_note": "env HOST = in-process sim + host-shim C on macOS/arm64; env QNX = QNX 8.0 lane in QEMU (sources under evidence/qnx/, produced by qnx/, not by EVAL). See evidence/README.md.",
+ "preregistration_sha256": "e585ca1c21ab0ee64fe04c6e91fe3b4bf55c001119f3afef09827cdce616c2c8",
+ "gate_cfg_sha256": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4",
+ "headline": [
+  {
+   "id": "firstask_net_rescue_per_ask_ensemble",
+   "group": "help detector",
+   "label": "ensemble disagreement (variance of the 5 policy heads; our first detector): net rescues per ask at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.105,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[0].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_net_rescue_per_ask_clock",
+   "group": "help detector",
+   "label": "fixed-step clock / deadline (ask at task tick D; RESCUE's mandatory decoy baseline): net rescues per ask (baseline) at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.603,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[10].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_lowbudget_net_rescue_per_ask_askvalue",
+   "group": "help detector",
+   "label": "fork-trained askvalue head (same MLP; label = failed AND ghost forks show held help recovers it): net rescues per ask at ask rate <= 0.1 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.69,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.low_budget_test[8].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_lowbudget_net_rescue_per_ask_random",
+   "group": "help detector",
+   "label": "random asking at the same ask rate: net rescues per ask (baseline) at ask rate <= 0.1 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.19,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.low_budget_test[11].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_lowbudget_askvalue_minus_random_ci95",
+   "group": "help detector",
+   "label": "askvalue minus random, net rescues per ask at ask rate <= 0.1: paired-bootstrap 95% CI (excludes 0 = significant)",
+   "value": [
+    0.298,
+    0.698
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.low_budget_test[8].net_rescue_per_ask_diff_vs_random_ci95_3dp"
+   }
+  },
+  {
+   "id": "firstask_lowbudget_net_rescue_per_ask_clock",
+   "group": "help detector",
+   "label": "clock at ask rate <= 0.1: null = the clock cannot ask that rarely (failures run to the end, so any deadline exceeds the budget)",
+   "value": null,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.low_budget_test[10].net_rescue_per_ask"
+   }
+  },
+  {
+   "id": "help_detector_shipped",
+   "group": "help detector",
+   "label": "help detector shipped in runtime/policy_main.c + help_head.lsh (pre-registered selection on the cal split at ask rate <= 0.25)",
+   "value": "deadline_or_risk",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.selection.selected"
+   }
+  },
+  {
+   "id": "help_detector_shipped_description",
+   "group": "help detector",
+   "label": "what the shipped detector is",
+   "value": "hybrid: deadline OR risk head; logit threshold set on the disjoint cal split for a first-ask rate <= 0.25, plus a deadline at task tick 275; selected by the pre-registered rule on cal",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.shipped_description"
+   }
+  },
+  {
+   "id": "firstask_net_rescue_per_ask_deadline_or_risk",
+   "group": "help detector",
+   "label": "hybrid: deadline OR risk head: net rescues per ask (SHIPPED) at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.608,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[13].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_shipped_minus_clock_ci95",
+   "group": "help detector",
+   "label": "shipped (deadline_or_risk) minus clock, net rescues per ask at ask rate <= 0.25: paired-bootstrap 95% CI (includes 0 = no detectable difference)",
+   "value": [
+    -0.068,
+    0.078
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[13].net_rescue_per_ask_diff_vs_clock_ci95_3dp"
+   }
+  },
+  {
+   "id": "firstask_shipped_minus_random_ci95",
+   "group": "help detector",
+   "label": "shipped (deadline_or_risk) minus random, net rescues per ask at ask rate <= 0.25: paired-bootstrap 95% CI",
+   "value": [
+    0.306,
+    0.519
+   ],
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[13].net_rescue_per_ask_diff_vs_random_ci95_3dp"
+   }
+  },
+  {
+   "id": "firstask_net_rescue_per_ask_random",
+   "group": "help detector",
+   "label": "random asking at the same ask rate: net rescues per ask (baseline) at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.198,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[11].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_net_rescue_per_ask_deadline_or_askvalue",
+   "group": "help detector",
+   "label": "hybrid: deadline OR askvalue head: net rescues per ask at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.594,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[12].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_net_rescue_per_ask_askvalue",
+   "group": "help detector",
+   "label": "fork-trained askvalue head (same MLP; label = failed AND ghost forks show held help recovers it): net rescues per ask at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.413,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[8].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_net_rescue_per_ask_risk",
+   "group": "help detector",
+   "label": "learned risk head (27-32-32-1 MLP on policy input + task clock + ensemble score; label = episode failed): net rescues per ask at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.527,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[6].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "firstask_net_rescue_per_ask_no_progress",
+   "group": "help detector",
+   "label": "no-progress heuristic: net rescues per ask at ask rate <= 0.25 (net rescues per ask = (rescued - harmed episodes) / asks; counterfactual first-ask protocol, test split)",
+   "value": 0.595,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_test[4].net_rescue_per_ask_3dp"
+   }
+  },
+  {
+   "id": "hybrid_selected_on_cal",
+   "group": "help detector",
+   "label": "pre-registered EVAL-2 question: did a hybrid (deadline OR head) win the cal selection and ship?",
+   "value": true,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.selection.hybrid_question.hybrid_selected"
+   }
+  },
+  {
+   "id": "ask_budget",
+   "group": "help detector",
+   "label": "pre-registered headline ask-rate budget (fraction of episodes with an ask)",
+   "value": 0.25,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "path": "models.v1.headline_budget"
+   }
+  },
+  {
+   "id": "detector_table_ref",
+   "group": "help detector",
+   "label": "help detectors compared under the corrected first-ask protocol (evidence/eval/helpiq.json)",
+   "value": 14,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/helpiq.json",
+    "len": "models.v1.headline_test"
+   }
+  },
+  {
+   "id": "justified_share",
+   "group": "verdicts",
+   "label": "share of deployed help asks judged JUSTIFIED by ghost forks (shipped detector, v1, 350 perturbed episodes)",
+   "value": 0.42857142857142855,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "path": "justified_share.rate"
+   }
+  },
+  {
+   "id": "verdict_justified",
+   "group": "verdicts",
+   "label": "deployed help asks judged JUSTIFIED",
+   "value": 72,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "verdict": "JUSTIFIED"
+    }
+   }
+  },
+  {
+   "id": "verdict_unnecessary",
+   "group": "verdicts",
+   "label": "deployed help asks judged UNNECESSARY",
+   "value": 16,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "verdict": "UNNECESSARY"
+    }
+   }
+  },
+  {
+   "id": "verdict_too_late",
+   "group": "verdicts",
+   "label": "deployed help asks judged TOO_LATE",
+   "value": 70,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "verdict": "TOO_LATE"
+    }
+   }
+  },
+  {
+   "id": "verdict_ambiguous",
+   "group": "verdicts",
+   "label": "deployed help asks judged AMBIGUOUS",
+   "value": 10,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "verdict": "AMBIGUOUS"
+    }
+   }
+  },
+  {
+   "id": "asks_by_deadline",
+   "group": "verdicts",
+   "label": "deployed help asks fired by the shipped hybrid's deadline arm",
+   "value": 19,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "trigger": "deadline"
+    }
+   }
+  },
+  {
+   "id": "verdict_too_late_by_deadline",
+   "group": "verdicts",
+   "label": "deployed help asks fired by the deadline arm and judged TOO_LATE",
+   "value": 2,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "trigger": "deadline",
+     "verdict": "TOO_LATE"
+    }
+   }
+  },
+  {
+   "id": "verdict_justified_by_deadline",
+   "group": "verdicts",
+   "label": "deployed help asks fired by the deadline arm and judged JUSTIFIED",
+   "value": 10,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "trigger": "deadline",
+     "verdict": "JUSTIFIED"
+    }
+   }
+  },
+  {
+   "id": "asks_by_head",
+   "group": "verdicts",
+   "label": "deployed help asks fired by the shipped hybrid's head arm",
+   "value": 149,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "trigger": "head"
+    }
+   }
+  },
+  {
+   "id": "verdict_too_late_by_head",
+   "group": "verdicts",
+   "label": "deployed help asks fired by the head arm and judged TOO_LATE",
+   "value": 68,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "trigger": "head",
+     "verdict": "TOO_LATE"
+    }
+   }
+  },
+  {
+   "id": "verdict_justified_by_head",
+   "group": "verdicts",
+   "label": "deployed help asks fired by the head arm and judged JUSTIFIED",
+   "value": 62,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "list": "asks",
+    "count_where": {
+     "trigger": "head",
+     "verdict": "JUSTIFIED"
+    }
+   }
+  },
+  {
+   "id": "replay_fidelity",
+   "group": "verdicts",
+   "label": "bit-exact replays (deployed episodes + ghost forks)",
+   "value": "518/518",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/verdicts.json",
+    "path": "replay_fidelity.label"
+   }
+  },
+  {
+   "id": "release_gate",
+   "group": "release gate",
+   "label": "release gate v1 -> v2 (PASS = no card regressed and no significant decrease; it does NOT mean v2 is better overall)",
+   "value": "PASS",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "gate.verdict"
+   }
+  },
+  {
+   "id": "heldout_fixed",
+   "group": "release gate",
+   "label": "held-out incident cards fixed v1 -> v2 (v1 <= 30%, v2 >= 70% over 10 seeds)",
+   "value": 5,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "list": "cards",
+    "count_where": {
+     "split": "heldout",
+     "verdict": "fixed"
+    }
+   }
+  },
+  {
+   "id": "heldout_regressed",
+   "group": "release gate",
+   "label": "held-out incident cards regressed v1 -> v2",
+   "value": 0,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "list": "cards",
+    "count_where": {
+     "split": "heldout",
+     "verdict": "regressed"
+    }
+   }
+  },
+  {
+   "id": "heldout_cards",
+   "group": "release gate",
+   "label": "held-out incident cards",
+   "value": 20,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "list": "cards",
+    "count_where": {
+     "split": "heldout"
+    }
+   }
+  },
+  {
+   "id": "control_heldout_fixed",
+   "group": "release gate",
+   "label": "held-out cards fixed by the data-matched control (same extra data, no verdict keying): v2's gain is NOT shown to come from the verdicts",
+   "value": 5,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "list": "control.cards",
+    "count_where": {
+     "split": "heldout",
+     "verdict": "fixed"
+    }
+   }
+  },
+  {
+   "id": "control_gate",
+   "group": "release gate",
+   "label": "release gate v1 -> data-matched control",
+   "value": "FAIL",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "control.gate.verdict"
+   }
+  },
+  {
+   "id": "control_heldout_regressed",
+   "group": "release gate",
+   "label": "held-out incident cards the data-matched control regressed (v2 regressed none: the gate tells the two apart, on one card)",
+   "value": 1,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "list": "control.cards",
+    "count_where": {
+     "split": "heldout",
+     "verdict": "regressed"
+    }
+   }
+  },
+  {
+   "id": "control_regressed_heldout_seed",
+   "group": "release gate",
+   "label": "scenario seed of the first held-out card the data-matched control regressed",
+   "value": 620002,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "control.regressed_heldout_seeds[0]"
+   }
+  },
+  {
+   "id": "control_regressed_card_v1_k",
+   "group": "release gate",
+   "label": "v1 successes on that card (of n seeds)",
+   "value": 8,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "cards[20].v1.k"
+   }
+  },
+  {
+   "id": "control_regressed_card_v2_k",
+   "group": "release gate",
+   "label": "v2 successes on that card (of n seeds): v2 also lost ground, short of the pre-registered regression threshold (v2 <= 0.3)",
+   "value": 5,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "cards[20].v2.k"
+   }
+  },
+  {
+   "id": "control_regressed_card_n",
+   "group": "release gate",
+   "label": "seeds per card",
+   "value": 10,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "cards[20].v2.n"
+   }
+  },
+  {
+   "id": "control_regressed_card_v2_verdict",
+   "group": "release gate",
+   "label": "v2's verdict on that card",
+   "value": "unchanged",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "cards[20].verdict"
+   }
+  },
+  {
+   "id": "control_regressed_card_control_k",
+   "group": "release gate",
+   "label": "data-matched control successes on that card (of n seeds)",
+   "value": 0,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "control.cards[20].control.k"
+   }
+  },
+  {
+   "id": "known_bad_gate",
+   "group": "release gate",
+   "label": "release gate on a deliberately broken policy (must FAIL)",
+   "value": "FAIL",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "known_bad.gate.verdict"
+   }
+  },
+  {
+   "id": "v1_perturbed_success",
+   "group": "release gate",
+   "label": "v1 success rate, 200 fresh perturbed cards",
+   "value": 0.77,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "splits[1].v1.rate"
+   }
+  },
+  {
+   "id": "v2_perturbed_success",
+   "group": "release gate",
+   "label": "v2 success rate, 200 fresh perturbed cards",
+   "value": 0.79,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "splits[1].v2.rate"
+   }
+  },
+  {
+   "id": "mcnemar_p",
+   "group": "release gate",
+   "label": "exact McNemar p, v1 vs v2 on 200 fresh perturbed cards: no detectable change unless < 0.05 (this is NOT the test of the held-out fixes)",
+   "value": 0.6271025701571489,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "splits[1].mcnemar.p_exact"
+   }
+  },
+  {
+   "id": "mcnemar_p_bh",
+   "group": "release gate",
+   "label": "same test, Benjamini-Hochberg adjusted",
+   "value": 1.0,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "splits[1].bh.p_adj"
+   }
+  },
+  {
+   "id": "mcnemar_p_heldout_pooled",
+   "group": "release gate",
+   "label": "exact McNemar p, held-out card x seed pairs pooled (pairs within a card are correlated: optimistic)",
+   "value": 2.0495153187175896e-11,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/ci/v1_vs_v2.json",
+    "path": "pooled.heldout.p_exact"
+   }
+  },
+  {
+   "id": "qnx_fault_matrix_pass",
+   "group": "fault matrix",
+   "label": "[QNX] fault-injection runs ending in the expected outcome (QNX 8.0 in QEMU)",
+   "value": 360,
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/fault_matrix_qnx.json",
+    "list": "rows",
+    "sum": "n_pass"
+   }
+  },
+  {
+   "id": "qnx_fault_matrix_total",
+   "group": "fault matrix",
+   "label": "[QNX] fault-injection runs",
+   "value": 360,
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/fault_matrix_qnx.json",
+    "list": "rows",
+    "sum": "n"
+   }
+  },
+  {
+   "id": "qnx_fault_rows",
+   "group": "fault matrix",
+   "label": "[QNX] fault-matrix rows (scenarios)",
+   "value": 18,
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/fault_matrix_qnx.json",
+    "len": "rows"
+   }
+  },
+  {
+   "id": "qnx_fault_matrix_arch",
+   "group": "fault matrix",
+   "label": "[QNX] architecture of the QNX lane",
+   "value": "x86_64",
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/fault_matrix_qnx.json",
+    "path": "arch"
+   }
+  },
+  {
+   "id": "qnx_features_shown",
+   "group": "fault matrix",
+   "label": "[QNX] QNX mechanisms shown in target logs",
+   "value": 15,
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/feature_evidence.json",
+    "dict": "summary",
+    "count_values": "SHOWN [QNX]"
+   }
+  },
+  {
+   "id": "qnx_features_total",
+   "group": "fault matrix",
+   "label": "[QNX] QNX mechanisms tagged",
+   "value": 15,
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/feature_evidence.json",
+    "len": "summary"
+   }
+  },
+  {
+   "id": "qnx_help_trigger",
+   "group": "fault matrix",
+   "label": "[QNX] what triggered the HELP on the secure QNX lane (calibrated_help_head = the shipped detector, not forced)",
+   "value": "calibrated_help_head",
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "path": "help_held.help_trigger"
+   }
+  },
+  {
+   "id": "qnx_help_seed",
+   "group": "fault matrix",
+   "label": "[QNX] scenario seed of that HELP",
+   "value": 400119,
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/x86_64-tcg-secure/lane.json",
+    "path": "help_held.help_seed"
+   }
+  },
+  {
+   "id": "qnx_host_io_agreement",
+   "group": "fault matrix",
+   "label": "[QNX] vs [HOST]: policy_main.c output messages identical byte for byte on QNX and on the host build, fed the same recorded inputs (per-tick outputs agreeing / compared; the claim is k == n: how many ticks a lane run covers depends on the asynchronous emulator)",
+   "value": "97/97",
+   "env": "QNX",
+   "source": {
+    "file": "evidence/qnx/io_agreement.json",
+    "path": "per_tick_outputs_agree",
+    "run_dependent": "k_equals_n"
+   }
+  },
+  {
+   "id": "fault_matrix_pass",
+   "group": "fault matrix",
+   "label": "[HOST] host-shim fault-matrix runs passed (real processes, shipped detector loaded via --calib)",
+   "value": 400,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/faults/fault_matrix.json",
+    "path": "totals.n_pass"
+   }
+  },
+  {
+   "id": "fault_matrix_total",
+   "group": "fault matrix",
+   "label": "[HOST] host-shim fault-matrix runs",
+   "value": 400,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/faults/fault_matrix.json",
+    "path": "totals.n"
+   }
+  },
+  {
+   "id": "unsafe_bus_writes",
+   "group": "fault matrix",
+   "label": "[HOST] unsafe bus writes across the host fault matrix",
+   "value": 0,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/faults/fault_matrix.json",
+    "path": "totals.unsafe_writes"
+   }
+  },
+  {
+   "id": "hostile_ticks",
+   "group": "fault matrix",
+   "label": "[HOST] control ticks run under hostile inputs in the committed host fault matrix (sum of the per-row counts; run-dependent, real processes: the reproducible claim is 0 unsafe writes across all of them)",
+   "value": 1121,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/faults/fault_matrix.json",
+    "list": "rows",
+    "sum": "hostile_ticks"
+   }
+  },
+  {
+   "id": "help_precision_lift",
+   "group": "original metric",
+   "label": "ORIGINAL metric (flaw F1: multi-counts asks): head part (risk) of the shipped hybrid (deadline_or_risk) timely-ask precision / random's, 1 ask per episode; below 1 = worse than random",
+   "value": 0.53,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/detectors.json",
+    "path": "detectors[8].lift_vs_random_2dp"
+   },
+   "unit": "x"
+  },
+  {
+   "id": "ensemble_precision_lift",
+   "group": "original metric",
+   "label": "ORIGINAL metric: ensemble timely-ask precision / random's at 1 ask per episode (below 1 = worse than random)",
+   "value": 0.48,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/detectors.json",
+    "path": "detectors[0].lift_vs_random_2dp"
+   },
+   "unit": "x"
+  },
+  {
+   "id": "ensemble_precision",
+   "group": "original metric",
+   "label": "ORIGINAL metric: ensemble timely-ask precision at 1 ask per episode",
+   "value": 0.1491395793499044,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/detectors.json",
+    "path": "detectors[0].precision_at_budget"
+   }
+  },
+  {
+   "id": "clock_precision",
+   "group": "original metric",
+   "label": "ORIGINAL metric: fixed-step clock timely-ask precision at 1 ask per episode",
+   "value": 0.4703476482617587,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/detectors.json",
+    "path": "detectors[10].precision_at_budget"
+   }
+  },
+  {
+   "id": "parity_check",
+   "group": "other",
+   "label": "C MLP vs numpy reference",
+   "value": "bit-identical on 500/500 inputs",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/parity.json",
+    "path": "parity_check"
+   }
+  },
+  {
+   "id": "falsifier_cem_per_500",
+   "group": "other",
+   "label": "v1 failures per 500 sims, CEM search",
+   "value": 176.0,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/falsifier.json",
+    "path": "cem.failures_per_500"
+   }
+  },
+  {
+   "id": "falsifier_uniform_per_500",
+   "group": "other",
+   "label": "v1 failures per 500 sims, uniform sampling",
+   "value": 134.0,
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/falsifier.json",
+    "path": "uniform.failures_per_500"
+   }
+  },
+  {
+   "id": "gate_cfg_sha256",
+   "group": "other",
+   "label": "sha256 of the gate configuration every [HOST] number was produced with",
+   "value": "03d2d6f418be4255c73ac61a434e8ce7d015e19c822416c28403966ee6243ed4",
+   "env": "HOST",
+   "source": {
+    "file": "evidence/eval/gate_integration.json",
+    "path": "gate_cfg_sha256"
+   }
+  }
+ ],
+ "incidents": [
+  {
+   "id": "heldout-620002-ask0",
+   "verdict": "TOO_LATE",
+   "card_id": "sha256:e1a6db51102c998ae66c51b3bec458be69b611e868e4356f45c32aa99b63e3eb"
+  },
+  {
+   "id": "heldout-620015-ask0",
+   "verdict": "UNNECESSARY",
+   "card_id": "sha256:9964b5ac2c0d73e43b86b6b928eb4658498b140aa6e3786b1fa4b2e8f590d1af"
+  },
+  {
+   "id": "heldout-620021-ask0",
+   "verdict": "JUSTIFIED",
+   "card_id": "sha256:0cc0a710cd1a9f86e0e4da69aa3a4a79f4eca1515baaffee24c9ba1c2ace4b77"
+  },
+  {
+   "id": "heldout-620021-ask1",
+   "verdict": "JUSTIFIED",
+   "card_id": "sha256:0cc0a710cd1a9f86e0e4da69aa3a4a79f4eca1515baaffee24c9ba1c2ace4b77"
+  },
+  {
+   "id": "heldout-620028-ask0",
+   "verdict": "JUSTIFIED",
+   "card_id": "sha256:f3e4264d4eb01bf3d265a80ce9138298b24fa314893f36886c9cc9bf7ed9af6a"
+  },
+  {
+   "id": "heldout-620028-ask1",
+   "verdict": "UNNECESSARY",
+   "card_id": "sha256:f3e4264d4eb01bf3d265a80ce9138298b24fa314893f36886c9cc9bf7ed9af6a"
+  },
+  {
+   "id": "heldout-620034-ask0",
+   "verdict": "JUSTIFIED",
+   "card_id": "sha256:04604db9b3788671c0de4b8cf14bec42bada4b748cc6d870aa4796aefd717581"
+  },
+  {
+   "id": "heldout-620034-ask1",
+   "verdict": "UNNECESSARY",
+   "card_id": "sha256:04604db9b3788671c0de4b8cf14bec42bada4b748cc6d870aa4796aefd717581"
+  },
+  {
+   "id": "heldout-620040-ask0",
+   "verdict": "TOO_LATE",
+   "card_id": "sha256:94846390665520a69fb3eaa9381bb600ce19175fc7559843e81914ba58b7d9b6"
+  },
+  {
+   "id": "heldout-620067-ask0",
+   "verdict": "TOO_LATE",
+   "card_id": "sha256:4768eeaf22007eaf1bf6d3137e34844d76c29b67c747c2a1b845c6901ccf0368"
+  },
+  {
+   "id": "heldout-620094-ask0",
+   "verdict": "AMBIGUOUS",
+   "card_id": "sha256:24065b312e1bda79a4ee0b78ca22abfd9163be01280c3429e56e56d68deb3918"
+  },
+  {
+   "id": "heldout-620103-ask3",
+   "verdict": "AMBIGUOUS",
+   "card_id": "sha256:7966b435130ea913dfa63243908bb80784379dd717e3c84fdb50dd6c8ed68051"
+  }
+ ]
+}

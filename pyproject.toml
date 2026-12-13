@@ -1,0 +1,27 @@
+[project]
+name = "lockstep"
+version = "0.1.0"
+description = "Ask. Fork. Test. — counterfactually scored help requests and incident-to-regression CI for learned robot controllers on a QNX target"
+requires-python = ">=3.11,<3.14"
+license = "Apache-2.0"
+dependencies = [
+  "numpy>=1.26", "scipy>=1.11", "mujoco>=3.2", "torch>=2.3", "pyyaml>=6", "jsonschema>=4.21",
+  "matplotlib>=3.8", "imageio>=2.34", "imageio-ffmpeg>=0.5", "pytest>=8", "tqdm>=4.66", "trimesh>=4",
+]
+[tool.pytest.ini_options]
+testpaths = ["tests/py"]
+# Repo root on sys.path for package-style imports (sim.env, tools.verify, ...). Run pytest with
+# `python -P -m pytest` (or `make test`): the repo-root dir `py/` would otherwise shadow
+# pytest's internal `py` shim (DEVOPS-1).
+pythonpath = ["."]
+
+[tool.setuptools]
+packages = []
+
+# `make coverage` (tools/coverage.py): in-process line coverage of the repo's own Python.
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", "third_party/*", "web/*", "build/*", ".venv/*", "*/__pycache__/*"]
+
+[tool.coverage.report]
+skip_empty = true

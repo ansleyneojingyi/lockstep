@@ -1,0 +1,127 @@
+1
+00:00:00,000 --> 00:00:04,321
+So this robot just asked for help.
+
+2
+00:00:04,421 --> 00:00:09,374
+Okay, but was it actually right to ask?
+
+3
+00:00:09,474 --> 00:00:12,000
+That's what Lockstep answers.
+
+4
+00:00:12,000 --> 00:00:17,317
+The AI runs on QNX 8, but it never touches the arm directly.
+
+5
+00:00:17,417 --> 00:00:22,733
+Everything goes through rt-core, a QNX resource manager that owns the servo bus.
+
+6
+00:00:22,833 --> 00:00:27,000
+So the AI only ever sends messages, never motor commands.
+
+7
+00:00:27,000 --> 00:00:28,591
+Now watch this.
+
+8
+00:00:28,691 --> 00:00:34,227
+The AI's help detector fires on its own, nothing forced.
+
+9
+00:00:34,327 --> 00:00:39,864
+It sends a HELP message, and rt-core just doesn't answer.
+
+10
+00:00:39,964 --> 00:00:47,191
+So the kernel literally holds the AI in place and the arm stops.
+
+11
+00:00:47,291 --> 00:00:58,000
+Only the operator console, with the takeover permission, can step in, steer the arm, and then hand control back. [QNX]
+
+12
+00:00:58,000 --> 00:01:00,095
+Then Lockstep forks that moment.
+
+13
+00:01:00,195 --> 00:01:03,607
+In the ghost branch, nobody comes to help.
+
+14
+00:01:03,707 --> 00:01:08,437
+Here the robot fails on its own, so asking was justified.
+
+15
+00:01:08,537 --> 00:01:16,000
+Here it would've been totally fine, so the ask was unnecessary, and we call that out too.
+
+16
+00:01:16,000 --> 00:01:19,974
+Because every ask gets graded, we can train on those grades.
+
+17
+00:01:20,074 --> 00:01:26,641
+Our asker rescues 0.69 failures per ask at a ten percent ask rate, and random asking gets 0.19. [HOST]
+
+18
+00:01:26,741 --> 00:01:31,085
+We also pre-registered a gate to do better than a fixed timer.
+
+19
+00:01:31,185 --> 00:01:36,000
+It failed our own rule, so we report it as not a win. [HOST]
+
+20
+00:01:36,000 --> 00:01:40,987
+And every justified ask becomes a test the next model has to pass.
+
+21
+00:01:41,087 --> 00:01:44,509
+Version two fixed 5 held-out incidents and broke 0. [HOST]
+
+22
+00:01:44,609 --> 00:01:51,161
+But a control model fixed 5 too, and the coverage view shows exactly what's still not fixed. [HOST]
+
+23
+00:01:51,261 --> 00:01:54,000
+So the gate doesn't just flatter us. [HOST]
+
+24
+00:01:54,000 --> 00:01:58,264
+And this is why it's built on QNX.
+
+25
+00:01:58,364 --> 00:02:02,627
+Kill the AI process, and the arm holds.
+
+26
+00:02:02,727 --> 00:02:11,900
+Try to reach the servo bus, a socket, or the takeover, and our security policy says no.
+
+27
+00:02:12,000 --> 00:02:17,355
+The same attacks on an open image mostly get through.
+
+28
+00:02:17,455 --> 00:02:24,000
+On QNX, 360 of 360 fault runs ended in the expected hold. [QNX]
+
+29
+00:02:24,000 --> 00:02:27,384
+And none of this is pre-recorded.
+
+30
+00:02:27,484 --> 00:02:42,000
+I hit run, and it computes the whole episode, the forks and the verdict live, then checks it's bit-for-bit identical to the evidence we committed.
+
+31
+00:02:42,000 --> 00:02:43,614
+So that's Lockstep.
+
+32
+00:02:43,714 --> 00:02:50,000
+Every time the robot asks for help, it becomes a test.
