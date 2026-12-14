@@ -39,7 +39,7 @@
 >
 > For the QNX Global Hackathon we built **Lockstep**. When a simulated robot arm asks for help, a real-time core on QNX 8 holds the model (literally: it's blocked in the kernel until a human answers). Then we fork the moment in simulation, let the robot carry on alone, and see what would have happened. Each ask gets a verdict (justified, unnecessary, too late), and every justified ask becomes a regression test the next model has to pass.
 >
-> 3-minute demo: {{link.video}} · Code (Apache-2.0): https://github.com/ansleyneojingyi/lockstep
+> 3-minute demo: https://youtu.be/TfWIpu4L-UQ · Code (Apache-2.0): https://github.com/ansleyneojingyi/lockstep
 > Everything is simulated, and every number is labelled with where it was produced.
 
 ### LinkedIn / X — January 15 (voting open)
@@ -48,7 +48,7 @@
 ### X / Bluesky thread (3 posts)
 > 1/ When a robot's AI asks for help, was it right to ask? We built a way to check, on QNX 8. [ghost-fork GIF]
 > 2/ At the moment of the ask we fork the simulation: the ghost robot carries on alone. If it fails, the ask was JUSTIFIED. If it would have been fine, the ask was UNNECESSARY, and we say so.
-> 3/ Justified asks become regression tests for the next model. Demo: {{link.video}} · code: https://github.com/ansleyneojingyi/lockstep. (Jan 15–29: community voting is open at {{link.devpost}} if you think it deserves a vote.)
+> 3/ Justified asks become regression tests for the next model. Demo: https://youtu.be/TfWIpu4L-UQ · code: https://github.com/ansleyneojingyi/lockstep. (Jan 15–29: community voting is open at {{link.devpost}} if you think it deserves a vote.)
 
 ### Personal message (people who know us)
 > Hi! I spent the last few weeks on a QNX hackathon project about robots asking for help. There's a 3-minute video here: {{link.devpost}}. If you like it, public voting is open until Jan 29 (one vote per person, needs a Devpost login). No pressure at all, and thanks for looking.

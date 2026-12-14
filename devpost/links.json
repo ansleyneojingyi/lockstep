@@ -3,8 +3,8 @@
  "site": "https://ansleyneojingyi.github.io/lockstep/",
  "judge_md": "https://github.com/ansleyneojingyi/lockstep/blob/main/docs/JUDGE.md",
  "business_md": "https://github.com/ansleyneojingyi/lockstep/blob/main/devpost/business.md",
- "hero_gif": "https://github.com/ansleyneojingyi/lockstep/blob/main/docs/media/live-run.gif",
- "video": "",
+ "hero_gif": "https://raw.githubusercontent.com/ansleyneojingyi/lockstep/main/docs/media/live-run.gif",
+ "video": "https://youtu.be/TfWIpu4L-UQ",
  "devpost": "",
- "sts_video": ""
+ "sts_video": "https://youtu.be/7qJ0crbUODw"
 }

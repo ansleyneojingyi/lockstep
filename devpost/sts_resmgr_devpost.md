@@ -85,7 +85,7 @@ It comes with three other pieces:
 | An unplugged servo gives the client an error, not a hang [QNX] | transcript: `cat: /dev/sts/servo3: Connection timed out` |
 | Killing the driver under an open client kills only the driver [QNX] | transcript: `servo_wave: GET_STATE: No such process`, then `target still answering` |
 
-The transcript is `evidence/qnx/codelab-x86_64/transcript.json` in the repository. All counts above are our own pass/fail and packet counters, not timings; we publish no QNX timing or performance figures.
+The transcript is `evidence/qnx-x86_64/transcript.json` in the sts-resmgr repository. All counts above are our own pass/fail and packet counters, not timings; we publish no QNX timing or performance figures.
 
 ## Challenges we ran into
 - **QEMU's plain `-serial tcp:` does not reconnect.** For the "break the bus" step the emulator has to restart with a fault option. We found (and the codelab now says) that with `-serial tcp:` every later `cat` times out, while `-chardev socket,…,reconnect-ms=1000` reconnects by itself and the driver keeps the same `/dev/ser2`.

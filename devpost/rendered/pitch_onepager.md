@@ -17,4 +17,4 @@
 | **Status** | Working prototype, simulated SO-101 arm, QNX 8.0 (x86_64 guest in QEMU); reproducible with `make demo-host` / `make verify`. Not certified; no QNX timing published. |
 | **Also from us** | sts-resmgr: an open-source Feetech STS servo-bus driver for QNX 8 + codelab "Drive a robot arm's servo bus from QNX 8.0, no robot needed". |
 
-Repo: https://github.com/ansleyneojingyi/lockstep · Video: {{link.video}} · Judge's guide: https://github.com/ansleyneojingyi/lockstep/blob/main/docs/JUDGE.md
+Repo: https://github.com/ansleyneojingyi/lockstep · Video: https://youtu.be/TfWIpu4L-UQ · Judge's guide: https://github.com/ansleyneojingyi/lockstep/blob/main/docs/JUDGE.md
